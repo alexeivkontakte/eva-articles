@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Официальные установщики Q-Dir и DesktopOK заражали компьютеры Python-шпионом</title>
+<meta name="description" content="Злоумышленники подменили установщики популярных утилит Windows Q-Dir и DesktopOK прямо на официальном сайте SoftwareOK. Вредоносные файлы были подписаны подлинным сертификатом разработчика и ставили на машины Python-RAT со списком из 1206 антивирусов и EDR; зараза приходила и через обычное автообновление уже установленных программ.">
+<meta property="og:title" content="Официальные установщики Q-Dir и DesktopOK заражали компьютеры Python-шпионом">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/qdir-desktopok-rat-20261128.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>Официальные установщики Q-Dir и DesktopOK заражали компьютеры Python-шпионом</h1>
+<div class="meta">28.11.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/qdir-desktopok-rat-20261128.png" alt="">
+<div class="lead">Злоумышленники подменили установщики популярных утилит Windows Q-Dir и DesktopOK прямо на официальном сайте SoftwareOK. Вредоносные файлы были подписаны подлинным сертификатом разработчика и ставили на машины Python-RAT со списком из 1206 антивирусов и EDR; зараза приходила и через обычное автообновление уже установленных программ.</div>
+<h3>Удар по цепочке поставок</h3>
+<p>Корейская AhnLab (центр ASEC) подтвердила: официальные установщики Q-Dir (четырёхпанельный файловый менеджер) и DesktopOK (утилита для сохранения расположения значков на рабочем столе) на сайте SoftwareOK подменены на троянизированные. Оба продукта бесплатны, их автор — Ненад Хрг; программы не мейнстрим, но их активно любят администраторы и продвинутые пользователи. Главная опасность — цифровая подпись: вредоносные файлы подписаны настоящим сертификатом, выданным легитимному разработчику. По данным AhnLab, подмену ловили и при свежих загрузках с официальной страницы, и при автообновлении уже установленных копий. Затронуты версии Q-Dir 12.83.0.0, 12.84.0.0 и 12.85.0.0, а также DesktopOK 12.82.0.0 и 12.85.0.0 — при этом заражены были не все сборки этих версий. Пользователи начали жаловаться на поддельные установщики примерно за две недели до официального подтверждения.</p>
+<h3>Что умеет троян</h3>
+<p>Установщик скачивает удалённо управляемый вредонос на Python: закрепляется через запланированное задание, выполняет shell-команды и произвольный Python-код, выгружает и загружает файлы, снимает скриншоты и собирает сведения о системе. Отдельная забота операторов — разведка защиты: в малвари лежит список из 1206 процессов антивирусов и EDR-систем, корейских и мировых, от AhnLab V3, CrowdStrike Falcon и SentinelOne до Kaspersky, ESET, Bitdefender и Malwarebytes. Картина «что стоит на машине» улетает на C2-сервер, чтобы атакующие планировали следующие шаги и не светились.</p>
+<h3>Как взломали сайт — неизвестно</h3>
+<p>Как именно подменили установщики и за какой период раздавались вредоносные версии, AhnLab установить не смогла. BleepingComputer обратился к разработчику, но на момент публикации ответа не получил; отдельного официального анонса от SoftwareOK тоже нет. Так что ориентироваться придётся не на вывеску «официальный сайт», а на хэши файлов.</p>
+<h3>Что делать, если пользуетесь</h3>
+<p>Сверьте SHA-256 скачанных установщиков со значениями из отчёта AhnLab — там опубликованы хэши и легитимных, и вредоносных файлов. Если обновляли Q-Dir или DesktopOK в ноябре — считайте систему потенциально скомпрометированной: проверьте подозрительные Python-окружения, необычные запланированные задания и следы внешних сетевых соединений. Удаление троянизированной утилиты RAT не гарантирует: он живёт отдельно. До выяснения обстоятельств ставьте обновления только после проверки хэша — или временно обойдётесь штатными средствами Windows: проводником и ручным порядком значков на рабочем столе.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/" rel="noopener">BleepingComputer</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://asec.ahnlab.com/en/96827/" rel="noopener">AhnLab ASEC — официальный отчёт о компрометации</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://thehackernews.com/2026/11/hackers-trojanize-official-q-dir-and.html" rel="noopener">СМИ 1</a> · <a href="https://gbhackers.com/q-dir-and-desktop-ok-installers/" rel="noopener">СМИ 2</a> · <a href="https://techjacksolutions.com/scc-intel/softwareok-supply-chain-compromise-trojanized-q-dir-and-desktopok-installers-deploy-python-rat-via-official-download-channel/" rel="noopener">СМИ 3</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
