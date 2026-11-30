@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Робопёс сам прошёл 10 км по Швейцарским Альпам: система ROAM из Цюриха выбирает маршрут без человека</title>
+<meta name="description" content="Исследователи Швейцарской высшей технической школы Цюриха (ETH Zurich) вместе с робототехником Apple научили четвероногого робота ANYmal D почти полностью автономно ходить по незнакомому горному бездорожью. Робот прошёл 10,1 км от пика Горнерграт близ Цурматта вниз до станции Фури, сам решая, куда ступить. Работа опубликована в журнале Science Robotics.">
+<meta property="og:title" content="Робопёс сам прошёл 10 км по Швейцарским Альпам: система ROAM из Цюриха выбирает маршрут без человека">
+<meta property="og:image" content="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/0/3/7/3/ANYmal-0d554a86b42cc12a.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>Робопёс сам прошёл 10 км по Швейцарским Альпам: система ROAM из Цюриха выбирает маршрут без человека</h1>
+<div class="meta">30.11.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/roam-robopyo-alpi-20261130.jpg" alt="">
+<div class="lead">Исследователи Швейцарской высшей технической школы Цюриха (ETH Zurich) вместе с робототехником Apple научили четвероногого робота ANYmal D почти полностью автономно ходить по незнакомому горному бездорожью. Робот прошёл 10,1 км от пика Горнерграт близ Цурматта вниз до станции Фури, сам решая, куда ступить. Работа опубликована в журнале Science Robotics.</div>
+<p>Главная проблема ходячих роботов давно не в том, чтобы не упасть, а в том, чтобы самому решить, куда идти. Именно её решила команда лаборатории робототехнических систем ETH Zurich под руководством Марко Хуттера: их система ROAM (Robust Open-world Autonomous Mobility) впервые объединила рассуждения «зрение–язык» с обученным управлением ногами в дикой местности. Статья «Bridging vision-language reasoning and learned control for legged navigation in the wild» вышла в Science Robotics.</p>
+<h3>Как это устроено</h3>
+<p>ROAM состоит из трёх частей. Визуально-языковая модель на базе визуальной версии GPT-4 непрерывно смотрит на кадры с камер робота и понимает, что под лапами: гравий, трава или вода, и насколько опасен каждый путь. Дальше включаются два контура управления, обученных с подкреплением в симуляции: один строит маршрут по карте местности с учётом пригодности троп, второй — управляющая политика — адаптирует походку под рельеф. Роботу достаточно указать цель: каталог безопасных маршрутов заранее не нужен, направление и манеру шага он выбирает по зрению и рассуждению.</p>
+<h3>Испытания в Альпах</h3>
+<p>Тестировали систему на роботе ANYmal D швейцарского спиноффа ETH компании ANYbotics — с камерами, лидаром и спутниковой навигацией на борту. Первый выход: 10,1 км от Gornergrat на высоте свыше 3000 метров близ Цурматта вниз на 1220 метров к станции канатной дороги Фури — скалы, крутые склоны, обход озера по берегу. Второй: 2,38 км вокруг озера Зеяльпзе в кантоне Appenzell Innerrhoden, где роботу пришлось объезжать частные пастбища. Люди вмешивались лишь эпизодически, в остальном робопёс шёл сам.</p>
+<h3>Почему это важно</h3>
+<p>До сих пор самые уверенные «пеходы» среди роботов двигались по заранее составленным графам маршрутов — стоило местности оказаться незнакомой, и автономность кончалась. ROAM показывает, что связка «большая модель видит и рассуждает + маленький контур шагает» работает на настоящих километрах, а не на демонстрационной площадке. Для горных спасателей, инспекции линий электропередачи и логистики в бездорожье это практичный шаг. Отдельного официального пресс-релиза ETH Zurich нет — первоисточником служит статья в Science Robotics.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://www.heise.de/news/ETH-Zuerich-Roboterhund-wandert-nahezu-autonom-durch-Schweizer-Alpen-11542461.html" rel="noopener">Heise Online</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://www.science.org/doi/10.1126/scirobotics.aee1549" rel="noopener">Science Robotics — оригинальная статья (DOI 10.1126/scirobotics.aee1549)</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://www.rockingrobots.com/robotic-research-briefing-robot-dog-reads-the-landscape/" rel="noopener">СМИ 1</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
