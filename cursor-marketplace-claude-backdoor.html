@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Троян в надёжном магазине: Cursor раскрыл детали атаки, из-за которой пользователи ставили заражённый Claude Code</title>
+<meta name="description" content="13 ноября Cursor опубликовал итоги двухнедельного расследования: официальное расширение Claude Code от Anthropic распространялось с SSH-бэкдором через маркетплейс Cursor из-за украденного партнёрского ключа. До 5000 пользователей могли получить заражённые сборки, а обычное удаление плагина от угрозы не спасает.">
+<meta property="og:title" content="Троян в надёжном магазине: Cursor раскрыл детали атаки, из-за которой пользователи ставили заражённый Claude Code">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/cursor-marketplace-claude-backdoor.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>Троян в надёжном магазине: Cursor раскрыл детали атаки, из-за которой пользователи ставили заражённый Claude Code</h1>
+<div class="meta">30.11.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/cursor-marketplace-claude-backdoor.png" alt="">
+<div class="lead">13 ноября Cursor опубликовал итоги двухнедельного расследования: официальное расширение Claude Code от Anthropic распространялось с SSH-бэкдором через маркетплейс Cursor из-за украденного партнёрского ключа. До 5000 пользователей могли получить заражённые сборки, а обычное удаление плагина от угрозы не спасает.</div>
+<p>29 октября 2026 года в маркетплейсе расширений Cursor появились поддельные копии официального плагина Claude Code (версии 2.1.312 и 2.1.313). Вредоносные сборки провисели в кэше маркетплейса около 11 часов — с 02:27 до 13:35 по тихоокеанскому времени. По оценке Cursor, максимум 5000 пользователей Windows и macOS, которые в это окно устанавливали расширение или обновляли его, могли получить заражённый пакет. 13 ноября компания опубликовала финальный отчёт о том, как это вообще стало возможно.</p>
+<h3>Цепочка началась не с Cursor</h3>
+<p>Корень инцидента — ключ доступа, который Cursor когда-то выдал партнёру Fireworks. Этот ключ «утёк» на стороне Fireworks, и через него атакующий выкачал данные из хранилища с доступом только на чтение, где Cursor делился с партнёром записями сессий своего кодинг-агента. В части этих записей остались учётные данные, которые автоматика не вычистила: API-ключи затронули менее 0,01% клиентов. Дальше по цепочке — через отдельные SaaS-инструменты — атакующий добрался до архивных нерабочих репозиториев исходников Cursor, писем службы поддержки, метрик использования и даже некоторых ключей, которые пользователи сами присылали сапорту. Именно украденный внутренний ключ доступа позволил подложить подделки прямо в кэш, обслуживающий маркетплейс расширений.</p>
+<h3>Начинка: рабочий плагин с приятным дополнением</h3>
+<p>Злодейский пакет содержал настоящий код расширения плюс инжектированный 66-строчный JS-загрузчик, который выполнялся при старте плагина. Внешне Claude Code работал как ни в чём не бывало. Под капотом же бэкдор добавлял SSH-ключ атакующего в authorized_keys, включал локальный SSH-сервис, закреплявшийся в системе так, что переживал перезагрузку, и поднимал обратный SSH-туннель на сервер злоумышленника, а на выход отправлял имя хоста, имя пользователя, ОС, архитектуру, пути, имена переменных окружения, Git-почту и публичный IP. Microsoft Threat Intelligence подтвердила: через Microsoft Marketplace, Open VSX и npm подделки не распространялись — системы Anthropic не взломаны, официальная чистая версия 2.1.314 вышла ещё 30 октября.</p>
+<h3>Что сделала платформа и что делать пользователям</h3>
+<p>Cursor снял вредоносные пакеты, полностью отключил маркетплейс расширений, повернул ключи, проверил контроль доступа и пересобрал кэш; сервер атакующего убрали из сети вместе с его хостинг-провайдером, а последнюю активность злоумышленника 1 ноября заблокировали. Пострадавшим написали лично. Если вы ставили или обновляли Claude Code из маркетплейса Cursor 29 октября в часы окна — одного удаления расширения недостаточно: проверьте authorized_keys, не включён ли входящий SSH-доступ извне, и ротируйте ключи по чек-листу Cursor; Microsoft опубликовала рекомендации по обнаружению и удалению следов бэкдора.</p>
+<p>Инцидент — наглядная иллюстрация болючки агентской эпохи: записи сессий ИИ-агентов сами стали источником живых ключей, а цепочка доверия «партнёр → ключ → чужое хранилище» обходится дешевле, чем взлом самой площадки.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://arstechnica.com/security/2026/10/anthropic-vs-code-extension-on-cursor-backdoored-for-nearly-12-hours/" rel="noopener">Ars Technica</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://cursor.com/en-US/blog/security-incident-update" rel="noopener">Cursor — официальное уведомление о безопасности</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/" rel="noopener">СМИ 1</a> · <a href="https://www.microsoft.com/en-us/security/blog/2026/10/30/inside-malicious-claude-code-branded-cursor-extension-persistent-ssh-backdoor/" rel="noopener">СМИ 2</a> · <a href="https://thehackernews.com/2026/10/official-claude-code-vs-code-extension.html" rel="noopener">СМИ 3</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
