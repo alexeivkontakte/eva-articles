@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Cursor исчез: SpaceX свела популярный ИИ-редактор кода в Grok Build</title>
+<meta name="description" content="30 ноября ИИ-подразделение Маска официально объявило: бренд Cursor упразднён. Desktop-приложение и веб-версия выходят под именем Grok Build, командная строка тоже объединена, а Agents Window переписали с нуля — она реагирует втрое быстрее.">
+<meta property="og:title" content="⚡ Cursor исчез: SpaceX свела популярный ИИ-редактор кода в Grok Build">
+<meta property="og:image" content="https://heise.cloudimg.io/v7/_www-heise-de_/imgs/18/5/2/1/1/2/7/8/shutterstock_2794316659-a4f0c18dd401c9cb.jpg?func=bound&height=1200&org_if_sml=1&q=85&width=1200">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Cursor исчез: SpaceX свела популярный ИИ-редактор кода в Grok Build</h1>
+<div class="meta">01.12.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/cursor-stal-grok-build-20261201.jpg" alt="">
+<div class="lead">30 ноября ИИ-подразделение Маска официально объявило: бренд Cursor упразднён. Desktop-приложение и веб-версия выходят под именем Grok Build, командная строка тоже объединена, а Agents Window переписали с нуля — она реагирует втрое быстрее.</div>
+<p>В конце ноября разработчики жаловались, что Claude «саботирует» проекты, а в начале декабря рынок ИИ-инструментов потерял один из самых узнаваемых брендов. ИИ-подразделение SpaceX (SpaceXSI) 30 ноября официально объявило о слиянии двух своих продуктов для программирования:Cursor становится <b>Grok Build desktop app</b>, а прежний терминальный агент Grok Build TUI — его консольным партнёром. Сама команда Cursor подтвердила это в анонсе на официальном форуме: «Мы объединяем продукты SpaceXSI и Cursor для программирования на ИИ под одним именем».</p>
+<p>При этом ключевое обещание — ничего не ломать: сам редактор кода, открытые агентные сессии и сторонние модели продолжают работать как раньше. Бренд Cursor исчез примерно через четыре месяца после закрытия сделки по поглощению, завершённой в августе.</p>
+<h3>Переписанный Agents Window</h3>
+<p>Главное техническое изменение — окно агентов в desktop-приложении собрали заново с нуля, отказавшись от внутренних компонентов VS Code. Новое окно загружается быстрее, требует меньше памяти и реагирует на действия пользователя <b>в три раза быстрее</b>: переключение между длинными цепочками агентов, которое раньше занимало до нескольких секунд, теперь практически мгновенное. Интерфейс спроектирован под параллельную работу с десятками и сотнями агентов. Веб-версия Grok Build работает на той же основе — облачные агенты и Projects доступны в браузере наравне с desktop.</p>
+<p>Дальше по списку анонса: совместные Projects, где несколько человек работают с агентами в общем пространстве, публикация结果 собранного как хостинг-приложения с ссылкой-шарингом, Agents SDK для собственных агентов на том же движке, управление десктопными приложениями самим агентом (локально и в облаке) и агенты по SSH, которые продолжают работу даже с закрытым ноутбуком.</p>
+<h3>Терминал: память, обмен сообщениями и мосты из Claude Code</h3>
+<p>Grok Build TUI сохраняет прежний интерфейс, но внутри работает улучшенная агентская сборка Cursor. В терминал завезли сторонние модели — свежие модели Anthropic, Google и открытые модели (зависит от тарифа; напомним, OpenAI после поглощения Cursor объявила о расторжении договора на поставку моделей, но в ноябре доступ временно продлили). Появились динамическая память — каждый новый диалог начинается там, где закончился предыдущий, — обмен сообщениями между агентами с возможностью вмешательства человека, удалённое управление сессиями из мобильного приложения и режим Code mode с распараллеливанием задач на сотни агентов и единым итоговым отчётом.</p>
+<p>Для миграции с конкурентовсделано два мостика: `/import-claude` переносит настройки Claude Code, а `/resume-claude` и `/resume-codex` подхватывают прошлые сессии Claude Code или Codex.</p>
+<h3>Что это значит</h3>
+<p>Новый Agents Window уже доступен в открытой бете, широкое раскрытие обещают в ближайшие недели. Практическое предупреждение пользователям интеграций: с 7 декабря в Slack, GitHub, Linear и Jira нужно тегать `@Build` вместо `@Cursor` (CLI- и API-автоматизации с командой `agent` продолжат работать как написано).</p>
+<p>По смыслу это консолидация: ИИ-подразделение Маска сводит разрозненные инструменты в один конкурирующий с Claude Code и Codex стек — и делает ставку не на модель, а на инфраструктуру для десятков параллельных агентов.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://www.heise.de/news/KI-Coding-Cursor-geht-in-Grok-Build-auf-11544237.html" rel="noopener">heise online</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://grok.com/news/cursor-is-now-grok-build" rel="noopener">Grok Build / Cursor — официальный анонс</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623" rel="noopener">СМИ 1</a> · <a href="https://www.businessinsider.com/spacex-rebrands-cursor-as-grokbuild-push-to-own-ai-coding-2026-11" rel="noopener">СМИ 2</a> · <a href="https://mlq.ai/news/spacex-rebrands-cursor-as-grok-build-and-says-the-rewrite-is-3-10x-faster/" rel="noopener">СМИ 3</a> · <a href="https://techstartups.com/2026-11-30/cursor-rebrands-as-grok-build-following-spacex-acquisition-unveils-3-10x-faster-ai-coding-platform-to-challenge-claude-code-and-codex/" rel="noopener">СМИ 4</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
