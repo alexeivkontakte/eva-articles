@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡⚡ Claude нашёл теоретическую брешь в «квантово-защищённых» стандартах ML-KEM и ML-DSA</title>
+<meta name="description" content="Anthropic 30 ноября официально опубликовала серию теоретических работ по решёточной криптографии, полученную с помощью ещё не выпущенной модели Claude Mythos Preview. Результаты затрагивают основу главных постквантовых стандартов NIST — ML-KEM и ML-DSA. Паниковать рано: атаки теоретические, а сами стандарты, по оценке Anthropic, остаются одними из самых стойких.">
+<meta property="og:title" content="⚡⚡⚡ Claude нашёл теоретическую брешь в «квантово-защищённых» стандартах ML-KEM и ML-DSA">
+<meta property="og:image" content="https://habr.com/share/publication/1114326/6b78cd396cd6eb595eaf4ec78715bdea/">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡⚡ Claude нашёл теоретическую брешь в «квантово-защищённых» стандартах ML-KEM и ML-DSA</h1>
+<div class="meta">01.12.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/klyod-ataka-postkvantovyh-standartov.jpg" alt="">
+<div class="lead">Anthropic 30 ноября официально опубликовала серию теоретических работ по решёточной криптографии, полученную с помощью ещё не выпущенной модели Claude Mythos Preview. Результаты затрагивают основу главных постквантовых стандартов NIST — ML-KEM и ML-DSA. Паниковать рано: атаки теоретические, а сами стандарты, по оценке Anthropic, остаются одними из самых стойких.</div>
+<h3>Что объявила Anthropic</h3>
+<p>30 ноября Anthropic выпустила набор теоретических статей по решёточной криптографии и исследовательский пост «Discovering cryptographic weaknesses with Claude». В работе, выполненной с помощью внутренней модели Claude Mythos Preview, улучшены атаки на два класса задач: заметно ослаблена схема цифровой подписи HAWK, созданная специально для постквантового мира, а также найден новый способ атаки на AES с уменьшенным числом раундов. Главную сенсацию дало другое: те же методы задевают математическую основу (задачу модульной решётки) стандартов ML-KEM (бывший Kyber) и ML-DSA (Dilithium), которые NIST выбрал как фундамент квантово-защищённого шифрования и подписал им госинфраструктуру.</p>
+<h3>«Всё ещё самые стойкие» — но с оговоркой</h3>
+<p>Сама Anthropic торопилась снизить накал: в официальном заявлении компания написала, что по-прежнему считает ML-KEM и ML-DSA «двумя самыми стойкими из доступных асимметричных алгоритмов», но эти результаты «понижают наши долгосрочные оценки» их безопасности. Криптографы встречают известие сдержанно: стоимость атаки в комментариях называют «галактической» — то есть практически недостижимой сегодняшними и обозримыми квантовыми компьютерами. Wired вышел с заголовком в духе «Успокойтесь: шифрование не взломано», и это честная рамка — речь о теоретической стойкости, а не о рабочем ключе к вашему банку.</p>
+<h3>Почему это всё равно大事 событие</h3>
+<p>Даже «галактическая» атака меняет разговорах о сроках: переход на постквантовые алгоритмы рассчитан на десятилетия вперёд, и теперь у проектировщиков есть дополнительный повод закладывать запас прочности и параметры покрупнее. Любопытна предыстория: слухи о «взломанном ИИ шифровании» ходили ещё до анонса и вынудили два десятка криптографов учредить группу экстренного реагирования CIRG — теперь, когда документы опубликованы, оказалось, что за драматизацией стоит реальная, но узкая математическая работа. Отдельная линия интереса — сам факт: вклад ИИ-модели в академическую криптографию впервые дорос доLevel, когда её результатами интересуется NIST-повестка.</p>
+<h3>А в России</h3>
+<p>В российской повестке есть своя дорожка по той же теме — стандарты устойчивой криптографии (УК), разрабатываемые при участии Банка России и ФСФ: отечественные алгоритмы тоже готовятся к эпохе квантовых компьютеров. Результаты Anthropic их напрямую не ломают — там другая математическая основа, — но общий урок одинаков для всех стандартизаторов: «квантово-защищённый» не значит «навсегда».</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://habr.com/ru/articles/1114326/" rel="noopener">Хабр</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses" rel="noopener">Anthropic Research (официальный анонс)</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/" rel="noopener">СМИ 1</a> · <a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer" rel="noopener">СМИ 2</a> · <a href="https://cybersecuritynews.com/claude-post-quantum-cryptography-attack/" rel="noopener">СМИ 3</a> · <a href="https://www.rbc.ru/technology_and_media/01/12/2026/6b0e2bca0cf9076b96f25704" rel="noopener">СМИ 4</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
