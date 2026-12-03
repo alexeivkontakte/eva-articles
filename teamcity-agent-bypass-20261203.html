@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Критическая брешь в TeamCity: аноним может выдать себя за сборочного агента и подменить сборки</title>
+<meta name="description" content="JetBrains закрыла критическую уязвимость CVE-2026-136858 в локальной версии TeamCity: злоумышленник без учётной записи, имеющий сетевой доступ к серверу, способен выдать себя за доверенного сборочного агента, перехватывать сборки, читать их секреты и подделывать результаты и артефакты. Оценка — CVSS 9.1, «критично».">
+<meta property="og:title" content="⚡ Критическая брешь в TeamCity: аноним может выдать себя за сборочного агента и подменить сборки">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/teamcity-agent-bypass-20261203.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Критическая брешь в TeamCity: аноним может выдать себя за сборочного агента и подменить сборки</h1>
+<div class="meta">03.12.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/teamcity-agent-bypass-20261203.png" alt="">
+<div class="lead">JetBrains закрыла критическую уязвимость CVE-2026-136858 в локальной версии TeamCity: злоумышленник без учётной записи, имеющий сетевой доступ к серверу, способен выдать себя за доверенного сборочного агента, перехватывать сборки, читать их секреты и подделывать результаты и артефакты. Оценка — CVSS 9.1, «критично».</div>
+<p>На минувшей неделе JetBrains опубликовала предупреждение о критической уязвимости в TeamCity On-Premises — одном из самых распространённых инструментов сборки и CI/CD. Речь о CVE-2026-136858: удалённый атакующий без учётной записи TeamCity, который может достучаться до сервера по HTTP или HTTPS, способен имитировать уже авторизованный сборочный агент. Через такой обход аутентификации он перехватывает задачи сборок, получает доступ к «секретам» сборки (пароли, токены, ключи, которые пайплайн использует для деплоя) и может подменять результаты сборок и выкладываемые артефакты. Оценку CVSS 9.1 присвоила уязвимости база NVD, назвав риск критическим.</p>
+<h3>Кого касается и что подтверждено</h3>
+<p>По заявлению JetBrains, уязвимы все версии TeamCity для установки на собственной инфраструктуре. Облачная версия TeamCity Cloud уже закрыта на стороне вендора, и, по словам компании, признаков эксплуатации облачных окружений не обнаружено. Для локальных серверов вышедших исправлений пока нет данных об активных атаках — JetBrains прямо сообщает, что известных случаев эксплуатации ей не известно. Уязвимость 24 ноября приватно сообщил исследователь Цзювэй Го (Jiawei Guo) в рамках политики координированного раскрытия.</p>
+<h3>Что делать администраторам</h3>
+<p>Исправление вышло в версиях 2026.1.7, 2026.2.3 и 2026.3 — JetBrains настоятельно рекомендует обновиться. Кто не может обновиться сразу: для версий с 2021.2 выпущен патч-плагин безопасности, а серверы 2026.2.2 и новее с включённой автоустановкой security-патчей должны были подтянуть его сами (не помешает проверить, что он действительно встал). Дополнительно вендор советует ограничить доступ к серверу TeamCity доверенными сетями или VPN и по возможности держать сервер и сборочные агенты на разных хостах.</p>
+<h3>Почему это важно</h3>
+<p>Механизм доверия «сервер — агент» всегда был слабым местом CI/CD: именно через пайплайны атакующие попадают в цепочку поставки программного обеспечения, подменяя сборки для тысяч конечных пользователей. Показательно, что это уже второй громкий разрыв в TeamCity за полгода: в июле компания латала критическую CVE-2026-63077 (CVSS 9.8) с выполнением кода на сервере через тот же протокол опроса агентов. Вывод простой: сборочную инфраструктуру пора относиться к ней как к периметру — закрывать от интернета, сегментировать и обновлять без отсрочек.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://www.heise.de/news/JetBrains-TeamCity-Angreifer-koennen-durch-Luecke-Builds-manipulieren-11547802.html" rel="noopener">heise online</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" rel="noopener">Официальный блог JetBrains (TeamCity Security)</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" rel="noopener">СМИ 1</a> · <a href="https://www.helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed/" rel="noopener">СМИ 2</a> · <a href="https://www.heise.de/en/news/JetBrains-TeamCity-flaw-lets-attackers-manipulate-builds-11547938.html" rel="noopener">СМИ 3</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
