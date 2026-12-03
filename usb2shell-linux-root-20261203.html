@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ USB2SHELL: зловредная флешка даёт root в Linux, а ошибку в ядре сначала нашёл ИИ-обзорщик</title>
+<meta name="description" content="Итальянская команда Drivesec показала, как специально собранное USB-устройство заставляет неремонтированный Linux выполнить команду атакующего с правами root — без входа в систему, монтирования диска и единого клика. Уязвимость получила имя USB2SHELL и номер CVE-2026-98232; патчи уже в ядре, а первее людей о ней сообщил автоматический ИИ-ревью ядра.">
+<meta property="og:title" content="⚡ USB2SHELL: зловредная флешка даёт root в Linux, а ошибку в ядре сначала нашёл ИИ-обзорщик">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/usb2shell-linux-root-20261203.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ USB2SHELL: зловредная флешка даёт root в Linux, а ошибку в ядре сначала нашёл ИИ-обзорщик</h1>
+<div class="meta">03.12.2026 · по материалам первоисточника</div>
+<img class="cover" src="img/usb2shell-linux-root-20261203.png" alt="">
+<div class="lead">Итальянская команда Drivesec показала, как специально собранное USB-устройство заставляет неремонтированный Linux выполнить команду атакующего с правами root — без входа в систему, монтирования диска и единого клика. Уязвимость получила имя USB2SHELL и номер CVE-2026-98232; патчи уже в ядре, а первее людей о ней сообщил автоматический ИИ-ревью ядра.</div>
+<p>Речь о недостающей проверке длин в функции `scsi_cdl_enable()` — части SCSI-подсистемы ядра Linux. Когда система автоматически сканирует новое USB-накопительное устройство, она обменивается с ним служебными запросами MODE SENSE. Хитрое устройство указывает в ответе длины меньше реальных, беззнаковое вычитание уходит в отрицательную область, и указатели вылезают за границы 64-байтного буфера в стеке. В итоге ядро сначала отдаёт устройству до 64 байт чужого содержимого стека, а затем при извлечении устройства выполняет подсунутую команду с правами root, обойдя рандомизацию памяти KASLR и запрет исполнения NX. Всё это происходит на этапе автоопределения железа — до входа пользователя в систему.</p>
+<h3>Охота на открытые порты</h3>
+<p>Эксплуатация требует лишь на секунду прикоснуться к USB-порту, и это превращает в цель то, что раньше считалось «полумифическим» железом: мультимедиа и телематика автомобилей, зарядки электромобилей, терминалы оплаты, киоски, бортовая разводка в самолётах, промышленные панели и «умные» хабы. Авторы продемонстрировали атаку на обычном Debian с ядром 6.12.22: в их ролике первые две попытки проходят бесследно, без падения системы, а третья执行的 команды `whoami` и `uname` от имени root.</p>
+<p>Любопытна и сама история находки: как сообщает Heise, о баге первым сообщил автоматический ИИ-ревьюер Sashiko, и уже потом исследователи под никами Z3r0n37 и Alberto247 из Drivesec довели его до рабочего эксплойта. Получается наглядный сюжет сезона: машинный обзор кода находит дыру в ядре, человек превращает её в атаку.</p>
+<h3>Кого это касается</h3>
+<p>Под ударом — системы на ядре Linux 6.5 и новее без исправления, с поддержкой USB-накопителей (`usb-storage` или `uas`). На Android, по данным авторов, ограничивается утечкой: там компиляторные проверки границ не дают вырваться записи за буфер, но содержимое стека устройство всё равно получает. Исправления уже вошли в стабильные ветки 6.6.158, 6.12.112, 6.18.54, 7.2.8 и mainline 7.3, дистрибутивы рассылают свои сборки с бэкпортом. Оценки строгости разошлись: Red Hat даёт CVSS 8.4 и статус Important, Canonical — 5.4 и «средний» уровень.</p>
+<h3>Что делать прямо сейчас</h3>
+<p>Первое и главное — обновить ядро и перезагрузиться; проверить себя можно официальным скриптом авторов usb2shell-check.sh, помня, что он смотрит только версию и не видит бэкпорты дистрибутива. Если обновиться срочно нельзя — ограничить USB в allow-лист через USBGuard (или `authorized_default=0`), а на машинах, где флешки не нужны вообще, не собирать и не подгружать модули `usb-storage` и `uas`. И да: версии ядра само по себе теперь мало — корректнее сверяться с advisory вашего дистрибутива по CVE-2026-98232.</p>
+<div class="src">🔗 <b>Оригинал</b> (СМИ, откуда собран материал): <a href="https://www.heise.de/news/USB2SHELL-Manipulierter-USB-Stick-fuehrt-zu-Root-Rechten-in-Linux-11545801.html" rel="noopener">Heise online</a><br>
+🏛 <b>Первоисточник</b> (официальный анонс разработчика): <a href="https://usb2shell.com/" rel="noopener">Drivesec — официальный сайт раскрытия USB2SHELL (CVE-2026-98232)</a>
+<br>📰 Подхватили официальные СМИ: <a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html" rel="noopener">СМИ 1</a> · <a href="https://blog.ostorlab.co/usb2shell-linux-kernel-root-cve-2026-98232.html" rel="noopener">СМИ 2</a> · <a href="https://www.heise.de/en/news/USB2SHELL-Manipulated-USB-drive-grants-root-access-on-Linux-11546200.html" rel="noopener">СМИ 3</a><br>Наш канал: <a href="https://t.me/Zero_day_newss">t.me/Zero_day_newss</a></div>
+</body></html>
