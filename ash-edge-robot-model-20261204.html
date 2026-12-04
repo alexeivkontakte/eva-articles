@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Multiverse представила Ash: компактные робототехнические модели для одноплатных компьютеров</title>
+<meta name="description" content="Испанская компания Multiverse Computing выпустила Ash — сжатые версии открытой модели π0.5 для управления роботами. Модели Ash-Droid и Ash-Libero примерно на 60% меньше оригинала и, по данным разработчика, демонстрируют лучшие результаты на публичных бенчмарках, работая на устройствах вроде Raspberry Pi, где исходная модель не помещается в память.">
+<meta property="og:title" content="⚡ Multiverse представила Ash: компактные робототехнические модели для одноплатных компьютеров">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/ash-edge-robot-model-20261204.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Multiverse представила Ash: компактные робототехнические модели для одноплатных компьютеров</h1>
+<div class="meta">04.12.2026 · публикация</div>
+<img class="cover" src="ash-edge-robot-model-20261204.cover.png" alt="">
+<div class="lead">Испанская компания Multiverse Computing выпустила Ash — сжатые версии открытой модели π0.5 для управления роботами. Модели Ash-Droid и Ash-Libero примерно на 60% меньше оригинала и, по данным разработчика, демонстрируют лучшие результаты на публичных бенчмарках, работая на устройствах вроде Raspberry Pi, где исходная модель не помещается в память.</div>
+<p>Multiverse Computing представила Ash — компактные версии VLA-модели (vision-language-action) π0.5, разработанной лабораторией Physical Intelligence. VLA-модели служат «мозгом» робота, получая данные с камер и текстовые инструкции для генерации движений. Оригинальная π0.5 имеет 3,62 млрд параметров и требует мощных GPU, что затрудняет её использование на борту робота из-за ограничений памяти и задержек при облачных вычислениях.</p>
+<p>Новые модели Ash-Droid (1,51 млрд параметров) и Ash-Libero (1,46 млрд параметров) созданы с помощью технологии CompactifAI. Файл весов занимает около 3 ГБ вместо 7,47 ГБ у оригинала. По собственным замерам Multiverse, Ash-Droid показывает лучшие результаты на бенчмарках MolmoSpaces (30,8% против 20,5% у оригинала) и RoboLab (41,8% против 30,6%), а Ash-Libero превосходит оригинал на LIBERO-PRO (58,1% против 53,7%). <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" rel="noopener">Multiverse Computing Blog</a> <a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID" rel="noopener">Ash-Droid Model Card</a></p>
+<p>Ключевым преимуществом является возможность работы на edge-устройствах. Исходная π0.5 не запускается на NVIDIA Jetson Orin Nano Super с 8 ГБ памяти, тогда как обе модели Ash работают там успешно. На Raspberry Pi 5 с использованием INT8-квантования Ash-Droid принимает решение за 7,1 секунды против 16,9 секунды у уменьшенного оригинала. <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" rel="noopener">Multiverse Computing Blog</a> <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO" rel="noopener">Ash-Libero Model Card</a></p>
+<p>Важно отметить, что все сравнительные данные предоставлены самой Multiverse Computing и пока не подтверждены независимыми источниками. Разработчик также указывает, что абсолютные показатели успешности остаются низкими, и модели требуют дообучения и валидации перед использованием на реальных роботах. <a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID" rel="noopener">Ash-Droid Model Card</a></p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Multiverse Computing Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Все бенчмаркинг-данные и сравнения производительности предоставлены разработчиком (Multiverse Computing) и не имеют независимого подтверждения. Модели требуют дообучения для конкретных задач и не готовы к автономному использованию.</p>
+<p>Дата события — 2026-12-04.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" rel="noopener">Multiverse Computing Blog</a></li>
+<li>Карточка модели — <a href="https://huggingface.co/MultiverseComputingCAI/Ash-DROID" rel="noopener">Ash-Droid Model Card</a></li>
+<li>Карточка модели — <a href="https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO" rel="noopener">Ash-Libero Model Card</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
