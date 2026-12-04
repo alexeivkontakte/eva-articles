@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Google представила MedGemma 2: открытые модели с нативными вызовами медицинских инструментов</title>
+<meta name="description" content="Google выпустила MedGemma 2 — семейство открытых медицинских моделей на базе Gemma 4. Ключевое нововведение — нативная поддержка вызовов инструментов: модель может самостоятельно формировать SQL- и FHIR-запросы к медкартам, писать код для клинических расчётов и ссылаться на медицинские протоколы. Релиз включает серверную версию 26B MoE и компактную E4B для мобильных устройств.">
+<meta property="og:title" content="⚡ Google представила MedGemma 2: открытые модели с нативными вызовами медицинских инструментов">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/medgemma-2-health-tools-20261204.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Google представила MedGemma 2: открытые модели с нативными вызовами медицинских инструментов</h1>
+<div class="meta">04.12.2026 · публикация</div>
+<img class="cover" src="medgemma-2-health-tools-20261204.cover.png" alt="">
+<div class="lead">Google выпустила MedGemma 2 — семейство открытых медицинских моделей на базе Gemma 4. Ключевое нововведение — нативная поддержка вызовов инструментов: модель может самостоятельно формировать SQL- и FHIR-запросы к медкартам, писать код для клинических расчётов и ссылаться на медицинские протоколы. Релиз включает серверную версию 26B MoE и компактную E4B для мобильных устройств.</div>
+<h3>Что нового</h3>
+<p>Google объявила о доступности MedGemma 2, открытой модели для разработчиков медицинских ИИ-приложений <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a>. В отличие от предыдущих версий, ориентированных на простой вопрос-ответ, MedGemma 2 поддерживает сложные агентные сценарии. Модель умеет распознавать нехватку данных, вызывать соответствующие инструменты (например, для поиска в электронной медицинской карте или расчёта клинических шкал) и обрабатывать полученные результаты <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a><a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" rel="noopener">Google Blog</a>.</p>
+<h3>Версии и требования к железу</h3>
+<p>Модель доступна в двух вариантах:</p>
+<p>1. <b>MedGemma 2 26B MoE</b>: смесь экспертов с 26 млрд параметров, из которых на токен активируется только 4 млрд. Это обеспечивает высокую производительность при меньших вычислительных затратах. В 16-битной точности модель требует GPU с 80 ГБ памяти (например, H100 или RTX PRO 6000) <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a>.</p>
+<p>2. <b>MedGemma 2 E4B</b>: компактная версия для мобильных устройств и офлайн-станций. В 16-битной точности работает на картах с 24 ГБ памяти или MacBook Pro, а в 4-битной сборке (LiteRT-LM) запускается на смартфонах вроде Pixel 11 Pro <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a>.</p>
+<h3>Результаты тестов</h3>
+<p>Google провела сравнение с базовой Gemma 4 в изолированном тестовом окружении (не клинические испытания):</p>
+<p>*   <b>MedAgentBench</b> (запросы к виртуальной медкарте): прирост точности на 6% (26B) и 9% (E4B).</p>
+<p>*   <b>AgentEHR</b> (SQL-запросы): прирост F1-меры на 31% для версии 26B.</p>
+<p>*   <b>MedCalc-Bench</b> (генерация кода для расчётов): прирост точности на 10% (26B) и 56% (E4B) <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a>.</p>
+<h3>Важные ограничения</h3>
+<p>Google подчёркивает, что MedGemma 2 не является медицинским устройством и не предназначена для самостоятельной постановки диагнозов. Модель служит фундаментом для разработчиков, которые должны самостоятельно валидировать приложения и нести ответственность за их клиническое применение и соответствие регуляторным требованиям <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" rel="noopener">Google Blog</a><a href="https://developers.google.com/health-ai-developer-foundations/medgemma" rel="noopener">Google for Developers</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Google Research Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Результаты бенчмарков получены в технических тестовых средах, а не в клинических испытаниях. Модель требует валидации разработчиком перед использованием в медицинских целях.</p>
+<p>Дата события — 2026-12-03.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/" rel="noopener">Google Research Blog</a></li>
+<li>Официальный анонс — <a href="https://blog.google/innovation-and-ai/technology/health/medgemma-2/" rel="noopener">Google Blog</a></li>
+<li>Документация — <a href="https://developers.google.com/health-ai-developer-foundations/medgemma" rel="noopener">Google for Developers</a></li>
+<li>Репозиторий — <a href="https://huggingface.co/collections/google/medgemma-2" rel="noopener">Hugging Face</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
