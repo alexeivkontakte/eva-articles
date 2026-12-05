@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SPbCiv v0.1 — интерактивная геоаналитическая карта Санкт-Петербурга: режимы, карточки районов, поиск, источники." />
+    <title>SPbCiv — Санкт-Петербург v0.1</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/main-CufvwRyE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Cmfa8nPk.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#map">Перейти к карте</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <h1>SPbCiv <span class="brand-ver">v0.1</span></h1>
+      </div>
+      <nav aria-label="Просмотры">
+        <a href="./" data-nav="map">Карта</a>
+        <a href="#/sources" data-nav="sources">Источники</a>
+      </nav>
+      <div id="search" class="search" role="search" aria-label="Поиск районов">
+        <input
+          id="search-input"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Поиск района (например: Невский)"
+          aria-label="Поиск района"
+          aria-expanded="false"
+          aria-controls="search-list"
+          aria-autocomplete="list"
+          role="combobox" />
+        <ul id="search-list" role="listbox" aria-label="Результаты поиска района"></ul>
+      </div>
+    </header>
+
+    <nav id="modebar" class="modebar" aria-label="Режимы карты"></nav>
+    <div id="banner" class="banner" role="status" hidden></div>
+
+    <main class="layout">
+      <div class="mapwrap">
+        <div id="map" tabindex="0" role="application" aria-label="Карта Санкт-Петербурга. Управление: перетаскивание, клавиши со стрелками, плюс и минус для масштаба."></div>
+        <div id="map-fallback" class="map-fallback" role="alert" hidden>
+          WebGL недоступен в этом браузере. Интерактивная карта недоступна, но таблицы районов, лидеры и источники доступны на странице «Источники» и в боковой панели.
+        </div>
+        <div id="legend" class="legend panel" aria-label="Легенда текущего слоя"></div>
+      </div>
+
+      <aside id="sidebar" class="sidebar panel" aria-label="Панель района и рейтингов">
+        <section id="card" aria-label="Карточка выбранного района" class="card">
+          <p class="hint">Выберите район на карте или найдите его через поиск.</p>
+        </section>
+        <section id="leaders" aria-label="Районные лидеры" class="leaders"></section>
+      </aside>
+    </main>
+
+    <section id="sources-view" class="sources-view" hidden aria-label="Источники данных"></section>
+
+    <noscript>
+      <p class="banner">Для работы карты нужен JavaScript. Данные доступны в каталоге <code>data/</code>.</p>
+    </noscript>
+  </body>
+</html>
