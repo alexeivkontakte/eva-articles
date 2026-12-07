@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ TeamViewer закрыла критическую уязвимость с CVSS 10.0, позволяющую взломать клиент без пароля</title>
+<meta name="description" content="7 декабря TeamViewer опубликовала бюллетень TV-2026-1017 о критической цепочке уязвимостей (CVE-2026-125690) с максимальной оценкой CVSS 10.0. Уязвимость позволяет неаутентифицированному атакующему выполнить код на устройствах с клиентами удаленного доступа без участия пользователя. Патчи уже доступны, технические детали скрыты для предотвращения атак.">
+<meta property="og:title" content="⚡ TeamViewer закрыла критическую уязвимость с CVSS 10.0, позволяющую взломать клиент без пароля">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/teamviewer-rce-chain-cvss10-20261207.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ TeamViewer закрыла критическую уязвимость с CVSS 10.0, позволяющую взломать клиент без пароля</h1>
+<div class="meta">07.12.2026 · публикация</div>
+<img class="cover" src="teamviewer-rce-chain-cvss10-20261207.cover.png" alt="">
+<div class="lead">7 декабря TeamViewer опубликовала бюллетень TV-2026-1017 о критической цепочке уязвимостей (CVE-2026-125690) с максимальной оценкой CVSS 10.0. Уязвимость позволяет неаутентифицированному атакующему выполнить код на устройствах с клиентами удаленного доступа без участия пользователя. Патчи уже доступны, технические детали скрыты для предотвращения атак.</div>
+<h3>Суть угрозы</h3>
+<p>В бюллетене TV-2026-1017 от 7 декабря TeamViewer сообщает об устранении критической цепочки уязвимостей, найденной через программу bug bounty. Ей присвоен единый идентификатор CVE-2026-125690 и максимальная оценка CVSS 10.0. Это означает, что атакующий может выполнить произвольный код на целевом устройстве по сети, не имея учетных данных и не требуя действий со стороны жертвы <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a>.</p>
+<p>Затронуты основные продукты удаленного доступа: TeamViewer Remote, Tensor и ONE. Список уязвимых компонентов включает десктопные клиенты (Full Client, Host, Quick Support, Portable) для Windows, Linux и macOS, мобильные приложения для Android и iOS, а также SDK. Продукты TeamViewer DEX, Frontline и Engage не затронуты <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a><a href="https://www.heise.de/en/news/TeamViewer-flaw-chain-enables-code-execution-without-login-11551768.html" rel="noopener">heise online</a>.</p>
+<h3>Меры защиты и статус эксплуатации</h3>
+<p>Компания намеренно не раскрывает технические детали уязвимости, чтобы дать пользователям время на обновление. До публикации бюллетеня уязвимость не была публично известна, и свидетельств её эксплуатации в дикой природе нет <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener">BleepingComputer</a>.</p>
+<p>В качестве временной меры TeamViewer активировала серверную защиту: устройства с уязвимыми версиями теперь принимают входящие соединения только от партнеров, с которыми ранее уже устанавливалось успешное соединение. Новые подключения к таким устройствам блокируются до установки обновления. Эта мера не заменяет патч <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a><a href="https://www.heise.de/en/news/TeamViewer-flaw-chain-enables-code-execution-without-login-11551768.html" rel="noopener">heise online</a>.</p>
+<h3>Что делать пользователям</h3>
+<p>Необходимо немедленно обновить все клиенты до последних версий. Для десктопных приложений (Full Client, Host, Quick Support) исправленная версия — 15.84.7 (для некоторых старых веток 14.7.48883). Если немедленное обновление невозможно, TeamViewer рекомендует полностью остановить приложения и службы TeamViewer на затронутых устройствах <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a><a href="https://www.heise.de/en/news/TeamViewer-flaw-chain-enables-code-execution-without-login-11551768.html" rel="noopener">heise online</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — TeamViewer Security Bulletin TV-2026-1017. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>CVSS 10.0 указывает на максимальную критичность, но отсутствие публичных PoC и свидетельств эксплуатации на момент публикации снижает непосредственную угрозу для тех, кто быстро обновится. Технические детали эксплуатации скрыты вендором.</p>
+<p>Дата события — 2026-12-07.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" rel="noopener">TeamViewer Security Bulletin TV-2026-1017</a></li>
+<li>Пересказ — <a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" rel="noopener">BleepingComputer</a></li>
+<li>Пересказ — <a href="https://www.heise.de/en/news/TeamViewer-flaw-chain-enables-code-execution-without-login-11551768.html" rel="noopener">heise online</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
