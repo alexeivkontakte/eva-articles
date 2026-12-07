@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Microsoft Exchange: критическая уязвимость в OWA эксплуатируется, патча нет</title>
+<meta name="description" content="Microsoft подтвердила активную эксплуатацию критической уязвимости CVE-2026-145693 (CVSS 9.3) в Outlook on the Web локальных серверов Exchange. Постоянного исправления пока нет; администраторам необходимо срочно активировать временные митигации, которые имеют известные функциональные ограничения.">
+<meta property="og:title" content="⚡⚡ Microsoft Exchange: критическая уязвимость в OWA эксплуатируется, патча нет">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/exchange-owa-zero-day-20261207.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Microsoft Exchange: критическая уязвимость в OWA эксплуатируется, патча нет</h1>
+<div class="meta">07.12.2026 · публикация</div>
+<img class="cover" src="exchange-owa-zero-day-20261207.cover.png" alt="">
+<div class="lead">Microsoft подтвердила активную эксплуатацию критической уязвимости CVE-2026-145693 (CVSS 9.3) в Outlook on the Web локальных серверов Exchange. Постоянного исправления пока нет; администраторам необходимо срочно активировать временные митигации, которые имеют известные функциональные ограничения.</div>
+<h3>Суть угрозы</h3>
+<p>Уязвимость CVE-2026-145693 представляет собой ошибку межсайтового скриптинга (XSS) в интерфейсе Outlook on the Web (OWA) для локальных серверов Exchange Server Subscription Edition. Атакующему не требуется учетная запись: он отправляет жертве специально сконструированное письмо. Если пользователь открывает его в веб-почте при соблюдении определенных условий взаимодействия, вредоносный JavaScript выполняется в браузере жертвы, позволяя читать и отправлять письма от её имени <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a>.</p>
+<p>Важно отметить, что облачный сервис Exchange Online не затронут. Однако старые версии Exchange Server 2016 и 2019, вышедшие из поддержки, считаются постоянно уязвимыми, так как Microsoft больше не выпускает для них исправления безопасности <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener">The Hacker News</a>.</p>
+<h3>Временные меры защиты</h3>
+<p>Поскольку патч еще не выпущен, Microsoft рекомендует использовать временную митигацию, идентичную той, что применялась для уязвимости CVE-2026-42897 в мае 2026 года. На серверах с установленным обновлением от июня 2026 года или позже защита применяется автоматически через службу Exchange Emergency Mitigation (EM). Для более старых сборок, которые не могут автоматически загружать новые файлы митигации, требуется ручное применение инструмента Exchange On-premises Mitigation Tool (EOMT) <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener">The Hacker News</a>.</p>
+<h3>Побочные эффекты и ограничения</h3>
+<p>Администраторам следует учитывать, что активация защиты нарушает часть функциональности OWA. В частности, становится невозможной печать календаря, могут некорректно отображаться встроенные изображения в письмах, а доступ к опубликованным календарям может вызывать ошибку HTTP 500 <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener">The Hacker News</a>. Кроме того, митигация не работает для пользователей, входящих в OWA через Internet Explorer или Microsoft Edge в режиме совместимости с IE, так как эти браузеры не поддерживают необходимую политику безопасности контента (CSP) <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a>.</p>
+<p>Microsoft планирует выпустить постоянное исправление, но точные сроки не названы. До этого момента проверка статуса митигации через Exchange Health Checker является приоритетной задачей для владельцев локальных серверов Exchange.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — heise online. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Митигация не работает в браузерах Internet Explorer и Edge в режиме IE. Exchange Online не затронут. Exchange 2016/2019 не получают исправлений.</p>
+<p>Дата события — 2026-12-06.</p>
+<h3>Источники</h3><ul>
+<li>Пересказ — <a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" rel="noopener">The Hacker News</a></li>
+<li>Исходная публикация — <a href="https://www.heise.de/en/news/Microsoft-Exchange-Act-now-as-attackers-exploit-zero-day-flaw-11551692.html" rel="noopener">heise online</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
