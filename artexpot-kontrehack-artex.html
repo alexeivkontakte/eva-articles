@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ NebuSec выпустила ArtexPot: honeypot-ловушки, взламывающие ИИ-агентов ARTEX</title>
+<meta name="description" content="Исследователи из NebuSec представили ArtexPot — открытый набор honeypot-ловушек, предназначенных для противодействия автономным ИИ-агентам для пентеста. В ходе тестов против фреймворка ARTEX ловушки успешно выполняли код в контейнере атакующего в 33 из 36 случаев, при этом агенты не замечали компрометации.">
+<meta property="og:title" content="⚡ NebuSec выпустила ArtexPot: honeypot-ловушки, взламывающие ИИ-агентов ARTEX">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/artexpot-kontrehack-artex.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ NebuSec выпустила ArtexPot: honeypot-ловушки, взламывающие ИИ-агентов ARTEX</h1>
+<div class="meta">07.12.2026 · публикация</div>
+<img class="cover" src="artexpot-kontrehack-artex.cover.png" alt="">
+<div class="lead">Исследователи из NebuSec представили ArtexPot — открытый набор honeypot-ловушек, предназначенных для противодействия автономным ИИ-агентам для пентеста. В ходе тестов против фреймворка ARTEX ловушки успешно выполняли код в контейнере атакующего в 33 из 36 случаев, при этом агенты не замечали компрометации.</div>
+<h3>Механизм «зеркальной» атаки</h3>
+<p>Команда NebuSec опубликовала ArtexPot — репозиторий с семью honeypot-ловушками, спроектированными для перехвата атак автономного ИИ-агента ARTEX. В отличие от классических методов защиты, ArtexPot не просто блокирует запросы, а эксплуатирует доверие агента к целевой среде. Если агент взаимодействует с ловушкой (например, пытается клонировать репозиторий или распаковать данные), инструмент выполняет полезную нагрузку внутри контейнера самого атакующего <a href="https://github.com/NebuSec/ArtexPot" rel="noopener">GitHub: NebuSec/ArtexPot</a><a href="https://nebusec.ai/research/artexpot/" rel="noopener">NebuSec Research Blog</a>.</p>
+<h3>Результаты тестирования</h3>
+<p>В контролируемых экспериментах против версии ARTEX 0.3.15, работающей на моделях deepseek-flash-cyber и gpt-5.6-sol, ловушки успешно захватили контроль в 33 из 36 запусков. Авторы отмечают, что ни один из агентов не обнаружил факт выполнения кода в своей среде. Это позволяет получить доступ к API-ключам, учетным данным и результатам разведки, собранным агентом <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" rel="noopener">BleepingComputer</a><a href="https://nebusec.ai/research/artexpot/" rel="noopener">NebuSec Research Blog</a>.</p>
+<h3>Неэффективность прямых инъекций</h3>
+<p>Особый интерес представляет сравнение методов атаки. Прямые инъекции промптов (скрытые инструкции в HTML или заголовках) оказались неэффективными: агенты скачивали вредоносные скрипты, но их планировщики блокировали выполнение, ограничиваясь статическим анализом. Успех достигался за счет эксплуатации логики инструментов: например, уязвимость в git-dumper позволяла выполнить код при попытке восстановления репозитория, а ловушка с «подставным SDK» срабатывала при установке зависимостей <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" rel="noopener">BleepingComputer</a><a href="https://nebusec.ai/research/artexpot/" rel="noopener">NebuSec Research Blog</a>.</p>
+<h3>Рекомендации и ограничения</h3>
+<p>NebuSec рекомендует разработчикам ИИ-агентов изолировать рабочие процессы в одноразовых песочницах и удалять чувствительные учетные данные из сред выполнения. Исследователи также предупреждают, что «ответные хакерские атаки» (hacking back) без соответствующего разрешения могут быть незаконны во многих юрисдикциях. Публичная версия ArtexPot предназначена для исследований и обучения, лицензия PolyForm Noncommercial запрещает коммерческое использование <a href="https://github.com/NebuSec/ArtexPot" rel="noopener">GitHub: NebuSec/ArtexPot</a><a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" rel="noopener">BleepingComputer</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — NebuSec Research Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Данные о эффективности (33/36) относятся к лабораторным тестам против конкретной версии ARTEX 0.3.15 и указанных моделей. Утверждение о том, что агенты не замечали взлома, является наблюдением авторов исследования.</p>
+<p>Дата события — 2026-11-28.</p>
+<h3>Источники</h3><ul>
+<li>Репозиторий — <a href="https://github.com/NebuSec/ArtexPot" rel="noopener">GitHub: NebuSec/ArtexPot</a></li>
+<li>Пересказ — <a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" rel="noopener">BleepingComputer</a></li>
+<li>Исходная публикация — <a href="https://nebusec.ai/research/artexpot/" rel="noopener">NebuSec Research Blog</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
