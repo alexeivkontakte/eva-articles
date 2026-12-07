@@ -1,66 +1,87 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="SPbCiv v0.3 — интерактивная геоаналитическая карта Санкт-Петербурга: режимы, карточки районов, поиск, источники." />
-    <title>SPbCiv — Санкт-Петербург v0.3</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/main-dY8txpuc.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-Cmfa8nPk.css">
-  </head>
-  <body>
-    <a class="skip-link" href="#map">Перейти к карте</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>СПб‑Civ V0.4 — стратегическая карта Петербурга</title>
+  <meta name="description" content="Настоящий Санкт‑Петербург, нарисованный как карта стратегии 4X: местность из гексов, города с доходами, линзы и ресурсы — всё из открытых данных.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <!-- Social cards. Crawlers need absolute URLs: if you host your own copy, change https://karpathy.ai/usaciv/ to its address
+       (og:url, og:image, twitter:image, canonical). og-image.png is a 1200x630 render of the home view. -->
+  <link rel="canonical" href="https://karpathy.ai/usaciv/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="usaciv">
+  <meta property="og:title" content="Санкт‑Петербург как карта стратегической игры">
+  <meta property="og:description" content="Настоящая экономика Санкт‑Петербурга, нарисованная как карта стратегии 4X: местность из гексов, города с доходами, линзы и ресурсы — всё из открытых данных.">
+  <meta property="og:url" content="https://karpathy.ai/usaciv/">
+  <meta property="og:image" content="https://karpathy.ai/usaciv/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карта из гексов с городами‑баннерами, в стиле стратегической игры">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Санкт‑Петербург как карта стратегической игры">
+  <meta name="twitter:description" content="Настоящая экономика Санкт‑Петербурга, нарисованная как карта стратегии 4X, из открытых данных.">
+  <meta name="twitter:image" content="https://karpathy.ai/usaciv/og-image.png">
+  <meta name="twitter:image:alt" content="Карта из гексов с городами‑баннерами, в стиле стратегической игры">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="Санкт‑Петербург"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text">Санкт‑Петербург</span></div>
+    <div id="yields" class="yields" aria-label="Доходы страны"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true"></span>
+      <input id="search-input" type="search" placeholder="Поиск городов и районов" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Поиск городов и районов (/ или Ctrl K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-share" class="btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Поделиться этим видом" title="Поделиться: скопировать ссылку или скачать картинку"></button>
+      <button id="btn-help" class="btn btn-icon" aria-label="Справка по клавиатуре и мыши" title="Справка (?)"></button>
+      <button id="btn-pedia" class="btn" aria-label="Открыть Альманах" title="Что означает каждое число и откуда оно взято"></button>
+    </div>
+  </header>
 
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-mark" aria-hidden="true">◆</span>
-        <h1>SPbCiv <span class="brand-ver">v0.3</span></h1>
-      </div>
-      <nav aria-label="Просмотры">
-        <a href="./" data-nav="map">Карта</a>
-        <a href="#/sources" data-nav="sources">Источники</a>
-      </nav>
-      <div id="search" class="search" role="search" aria-label="Поиск районов">
-        <input
-          id="search-input"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Поиск района (например: Невский)"
-          aria-label="Поиск района"
-          aria-expanded="false"
-          aria-controls="search-list"
-          aria-autocomplete="list"
-          role="combobox" />
-        <ul id="search-list" role="listbox" aria-label="Результаты поиска района"></ul>
-      </div>
-    </header>
+  <canvas id="map" role="img" aria-label="Карта Санкт‑Петербурга из гексов"></canvas>
 
-    <nav id="modebar" class="modebar" aria-label="Режимы карты"></nav>
-    <div id="banner" class="banner" role="status" hidden></div>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="Подробности"></aside>
 
-    <main class="layout">
-      <div class="mapwrap">
-        <div id="map" tabindex="0" role="application" aria-label="Карта Санкт-Петербурга. Управление: перетаскивание, клавиши со стрелками, плюс и минус для масштаба."></div>
-        <div id="map-fallback" class="map-fallback" role="alert" hidden>
-          WebGL недоступен в этом браузере. Интерактивная карта недоступна, но таблицы районов, лидеры и источники доступны на странице «Источники» и в боковой панели.
-        </div>
-        <div id="legend" class="legend panel" aria-label="Легенда текущего слоя"></div>
-      </div>
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Выбор линзы"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Легенда линзы"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Линзы карты">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" aria-label="Ресурсы на тайлах (R)" title="Показать или скрыть ресурсы на тайлах (R)" hidden></button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker"></button>
+    </div>
+  </div>
 
-      <aside id="sidebar" class="sidebar panel" aria-label="Панель района и рейтингов">
-        <section id="card" aria-label="Карточка выбранного района" class="card">
-          <p class="hint">Выберите район на карте или найдите его через поиск.</p>
-        </section>
-        <section id="leaders" aria-label="Районные лидеры" class="leaders"></section>
-      </aside>
-    </main>
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Мини‑карта: нажмите, чтобы переместиться" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="false" aria-controls="minimap-wrap" aria-label="Показать мини‑карту"></button>
 
-    <section id="sources-view" class="sources-view" hidden aria-label="Источники данных"></section>
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Результаты поиска" hidden></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Поделиться" hidden></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="Национальный отчёт" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-    <noscript>
-      <p class="banner">Для работы карты нужен JavaScript. Данные доступны в каталоге <code>data/</code>.</p>
-    </noscript>
-  </body>
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Альманах">
+      <button class="close icon-btn" data-close aria-label="Закрыть Альманах">✕</button>
+      <nav id="pedia-nav" aria-label="Разделы Альманаха"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">Изучаем местность…</div>
+  <script type="module" src="engine/js/main.js"></script>
+</body>
 </html>

@@ -1,0 +1,5 @@
+Vendor: USACiv web/js (72 ES-модуля, Canvas2D, без сборки)
+Source: https://karpathy.ai/usaciv/usaciv-source.zip
+Archive sha256: 52b3b2c3cf189b8ceff2376c48188db7ec88634d6a0f73ae254077ed50306314
+License: MIT (C) 2026 Andrej Karpathy — текст в USACiv-LICENSE.txt
+Local changes: см. git log v04/engine (правки гейтов/лейблов под СПб)
