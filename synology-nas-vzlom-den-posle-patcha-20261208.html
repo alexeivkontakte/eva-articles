@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Владелец Synology NAS отключил устройство от сети после атаки через свежую уязвимость</title>
+<meta name="description" content="Пользователь Reddit сообщил, что его NAS Synology был взломан через день после выхода патча для критической уязвимости CVE-2026-120382. Злоумышленник успел сменить пароль администратора и установить бэкдор, но владелец оперативно отключил устройство от сети, получив уведомления о подозрительных действиях.">
+<meta property="og:title" content="⚡⚡ Владелец Synology NAS отключил устройство от сети после атаки через свежую уязвимость">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/synology-nas-vzlom-den-posle-patcha-20261208.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Владелец Synology NAS отключил устройство от сети после атаки через свежую уязвимость</h1>
+<div class="meta">08.12.2026 · публикация</div>
+<img class="cover" src="synology-nas-vzlom-den-posle-patcha-20261208.cover.png" alt="">
+<div class="lead">Пользователь Reddit сообщил, что его NAS Synology был взломан через день после выхода патча для критической уязвимости CVE-2026-120382. Злоумышленник успел сменить пароль администратора и установить бэкдор, но владелец оперативно отключил устройство от сети, получив уведомления о подозрительных действиях.</div>
+<p>Инцидент произошел с устройством, работающим под управлением DiskStation Manager (DSM). Уязвимость CVE-2026-120382, исправленная Synology в конце ноября, позволяет удаленно читать и записывать файлы, а также проводить DoS-атаки без необходимости аутентификации <a href="https://www.synology.com/en-us/security/advisory/Synology_SA_26_21" rel="noopener">Synology Security Advisory Synology-SA-26:21</a>. Согласно отчету пользователя, опубликованному на Reddit и освещенному Tom's Hardware, атака была осуществлена всего через день после публикации исправления <a href="https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion" rel="noopener">Tom&#x27;s Hardware</a>.</p>
+<p>Злоумышленник подключился к интерфейсу DSM, доступному из интернета, сменил пароль администратора (действие зафиксировано в логах как выполненное системой SYSTEM без входа пользователя), создал новый аккаунт и установил скрипт, который при загрузке восстанавливал бэкдор, связывающийся с внешним сервером <a href="https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion" rel="noopener">Tom&#x27;s Hardware</a>. Владелец обнаружил вторжение благодаря штатным уведомлениям DSM о смене пароля и создании учетной записи и физически отключил сетевые кабели, предотвратив дальнейшие действия атакующего <a href="https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion" rel="noopener">Tom&#x27;s Hardware</a>.</p>
+<p>Ситуация подчеркивает риски задержки с установкой обновлений. Tom's Hardware отмечает, что автоматические обновления по умолчанию включены только на устройствах, выпущенных примерно с 2025 года, а проверка обновлений может происходить раз в сутки или неделю <a href="https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion" rel="noopener">Tom&#x27;s Hardware</a>. В условиях, когда эксплуатация уязвимостей начинается быстро, старые устройства или устройства с редкой проверкой обновлений остаются уязвимыми даже после выхода патча. Synology рекомендует немедленно обновить DSM до исправленных версий (7.1.1-42962-10 и новее для ветки 7.1) и не отключать автообновления <a href="https://www.synology.com/en-us/security/advisory/Synology_SA_26_21" rel="noopener">Synology Security Advisory Synology-SA-26:21</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Tom&#x27;s Hardware. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Инцидент описан на основе отчета одного пользователя; массовый характер атак на свежие патчи не подтвержден.</p>
+<p>Дата события — 2026-12-07.</p>
+<h3>Источники</h3><ul>
+<li>Бюллетень безопасности — <a href="https://www.synology.com/en-us/security/advisory/Synology_SA_26_21" rel="noopener">Synology Security Advisory Synology-SA-26:21</a></li>
+<li>Исходная публикация — <a href="https://www.tomshardware.com/tech-industry/cyber-security/synology-nas-unit-gets-hacked-via-an-exploit-whose-fix-was-only-one-day-old-owner-forced-to-yank-out-network-cables-a-few-minutes-after-intrusion" rel="noopener">Tom&#x27;s Hardware</a></li>
+<li>Пересказ — <a href="https://www.heise.de/news/Synology-stopft-Luecken-in-Central-Management-System-und-Secure-SignIn-11547178.html" rel="noopener">heise online</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
