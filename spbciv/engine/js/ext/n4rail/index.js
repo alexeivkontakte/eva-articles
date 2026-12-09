@@ -250,8 +250,50 @@ export async function install(app) {
 
   function isMobileLabel(cam) { return cam.w < 620; }
 
+  // --- метро: слой станций из внутреннего датасета (SPEC V07 A14) --------------------------
+  // data/layers/metro.json — 73 станции (OSM nwfd-261201, ODbL, ETL docs/evidence/v07/transport/build_metro.py).
+  // Route-relations линий в срезе нет → станции без линий (stations_only, см. метрику слоя).
+  let metroStations = [];
+  try {
+    const mj = await fetch(new URL("../../../../data/layers/metro.json", import.meta.url)).then((r) => (r.ok ? r.json() : null));
+    metroStations = (mj?.stations || [])
+      .filter((p) => Number.isFinite(p.lon) && Number.isFinite(p.lat))
+      .map((p) => {
+        const [x, y] = xy(p.lon, p.lat);
+        return { name: String(p.name || "без названия"), line: String(p.line || ""), x, y };
+      });
+  } catch { /* нет файла — метро молча не рисуем */ }
+
+  const metroOv = {
+    id: "n4rail-metro", z: 118, space: "world", hidden: false,
+    draw(ctx, cam) {
+      const s = cam.scale;
+      const r = dotR(cam) * 0.9;
+      for (const st of metroStations) {
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, r * 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(8,10,14,.7)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = "#c07fd4"; // фиолетовый — отличается от пригородных станций
+        ctx.fill();
+        if (s >= 5 && !isMobileLabel(cam)) {
+          ctx.font = `${10.5 / s}px ${SERIF}`;
+          ctx.textAlign = "left"; ctx.textBaseline = "middle";
+          ctx.fillStyle = "rgba(8,10,14,.65)";
+          const wpx = ctx.measureText("м." + st.name).width;
+          ctx.fillRect(st.x + r * 2.2 - 1 / s, st.y - 6 / s, wpx + 2 / s, 12 / s);
+          ctx.fillStyle = "#d9c4e8";
+          ctx.fillText("м." + st.name, st.x + r * 2.2, st.y);
+        }
+      }
+    },
+  };
+
   app.registerOverlay(lineOv);
   app.registerOverlay(trainOv);
+  app.registerOverlay(metroOv);
 
   // --- dock card ----------------------------------------------------------------------------
   let cardStation = null;
@@ -382,7 +424,7 @@ export async function install(app) {
 
   // For acceptance and the console: what is on the map, and deterministic hooks.
   app.n4rail = {
-    line, stations, train, overlays: [lineOv.id, trainOv.id],
+    line, stations, train, overlays: [lineOv.id, trainOv.id, metroOv.id], metroCount: metroStations.length,
     release: RELEASE,
     hitStation,
     openStationCard: (name) => {
