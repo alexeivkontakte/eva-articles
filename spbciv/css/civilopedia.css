@@ -47,6 +47,13 @@
 #civilopedia .cip-item h3 { margin: 0 0 6px; font-size: 16px; color: #f4e3b0; }
 #civilopedia .cip-cats-inline { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 6px; }
 #civilopedia .cip-summary { margin: 6px 0; font-size: 13.5px; line-height: 1.5; color: #e6d9b8; }
+#civilopedia .cip-body { margin-top: 6px; font-size: 13px; }
+#civilopedia .cip-body > summary { cursor: pointer; color: #8fb37a; }
+#civilopedia .cip-prose { margin: 8px 0; padding: 0 2px; color: #d8cba8; line-height: 1.55; }
+#civilopedia .cip-prose p { margin: 0 0 8px; }
+#civilopedia .cip-lic-note { font-size: 11.5px; color: #93835f; margin: 4px 0 0; }
+#civilopedia .cip-lic-note a { color: #b99f68; }
+#civilopedia .cip-missing { font-size: 12.5px; color: #a08c5e; font-style: italic; margin: 6px 0; }
 #civilopedia .cip-src { margin-top: 8px; font-size: 12.5px; }
 #civilopedia .cip-src summary { cursor: pointer; color: #b99f68; }
 #civilopedia .cip-src ul { margin: 6px 0 0; padding-left: 18px; }

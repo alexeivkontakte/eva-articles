@@ -17,6 +17,7 @@ import { drawTerrainGlyphs, GLYPHS_MIN_RPX } from "./art/terrain.js";
 import { drawCityTile, cityTileVisible, cityIsDot, metroSpill } from "./art/city.js";
 import { drawWater, drawRivers, strokeSegs } from "./art/water.js";
 import { lodFor } from "./art/lod.js";
+import { levelFor, levelGeom, latticeRect } from "./hexlevels.js";
 
 export const OCEAN_BG = OCEAN_DEEP_CSS;
 export { cityIsDot } from "./art/city.js";
@@ -181,6 +182,36 @@ export function drawStatic(ctx, vp, w, opts) {
     ctx.strokeStyle = `rgba(0,0,0,${Math.min(0.14, (Rpx - 11) * 0.012)})`;
     ctx.lineWidth = 1 / s;
     ctx.stroke();
+  }
+
+  // 3b. v07 (V07-03): nested finer hex levels by zoom. Level k = the same odd-r lattice from the
+  // ONE origin (0,0) with R_k = R0/2^k, so parent centers are exactly fine centers (in-place
+  // subdivision, no jump). Pure geometry over the existing data grid; skip cells over open water
+  // so lakes and the sea still read as one surface (the base cell under each fine center decides).
+  const hexLvl = levelFor(s);
+  let overlayHexes = 0;
+  if (hexLvl > 0) {
+    const g = levelGeom(hexLvl);
+    const Rkpx = g.R * s;
+    ctx.beginPath();
+    if (Rkpx > 2.2) { // fine lines from ~4 px hex width; a whisper-thin overlay, not mush
+      const fine = latticeRect(vp.x0, vp.y0, vp.x1, vp.y1, hexLvl, W * grid.W, H * grid.H);
+      for (const cell of fine) {
+        if (w.water[grid.cellAt(cell.x, cell.y)]) continue;
+        overlayHexes++;
+        ctx.moveTo(cell.x + g.corners[5][0], cell.y + g.corners[5][1]);
+        for (const n of [0, 1, 2]) ctx.lineTo(cell.x + g.corners[n][0], cell.y + g.corners[n][1]);
+      }
+      ctx.lineJoin = "miter";
+      ctx.lineCap = "butt";
+      ctx.strokeStyle = `rgba(0,0,0,${Math.min(0.12, Math.max(0.04, (Rkpx - 2) * 0.03))})`;
+      ctx.lineWidth = 1 / s;
+      ctx.stroke();
+    }
+  }
+  if (typeof window !== "undefined") {
+    window.__hexLevel = hexLvl;
+    window.__lastHexCount = cells.length + overlayHexes;
   }
 
   // 4. Biome + relief glyphs (terrain view only, readable sizes only).

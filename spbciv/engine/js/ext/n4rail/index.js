@@ -30,6 +30,19 @@ const RELEASE = {
 };
 const OSM_SRC = "OpenStreetMap nwfd-261201 (ODbL), оператор СЗППК, трасса 60,2 км";
 
+// Актуальное пассажирское сообщение (SPEC_V07 §6): страница «Ласточка» АО «СЗППК», проверено 09.12.2026.
+// Там опубликованы маршруты курсирования «Ласточек», включая «Санкт-Петербург – Выборг» (наш участок
+// СПб — Рощино входит в него); остановочная схема и время конкретного современного рейса на странице
+// НЕ опубликованы — их здесь не обещаем. Пресс-релиз 02.09.2016 остаётся исторической справкой.
+const CURRENT_SRC = {
+  who: "АО «СЗППК», страница «Поезда \u00abЛасточка\u00bb»",
+  url: "https://ppk-piter.ru/passenger/lastochka",
+  fixDate: "09.12.2026",
+  fact: "«Ласточки» курсируют на маршруте Санкт-Петербург – Выборг (перевозчик АО «СЗППК»); " +
+        "остановки и время конкретного современного рейса источником не опубликованы — " +
+        "список остановок ниже и сведения «Ласточки» above даны по историческому пресс-релизу 02.09.2016.",
+};
+
 // Stations named in the press release as Lastochka stops, plus the Finlyandsky terminal of the section.
 const LASTOCHKA_STOPS = new Set(["Удельная", "Зеленогорск", "Рощино"]);
 const TERMINAL = "Санкт-Петербург-Финляндский";
@@ -146,7 +159,11 @@ export async function install(app) {
   // --- train demo state -------------------------------------------------------------------
   // Real «Ласточка» runs the line in about 1 h 15 min — the demo loops at the same scale
   // (60 km/h: a full ~60 km ride in a minute). Cyclic: Roshchino turn-back, back to the terminal.
-  const DEMO_SPEED = 60 / 3600; // km per ms*1000… (km per second)
+  // DEMO_SPEED — км на МИЛЛИСЕКУНДУ: движок шагает по delta-ms от performance.now()
+  // (trainAt(ms) умножает ms на DEMO_SPEED). 60 км/ч = 60 км / 3 600 000 мс ≈ 1.67·10⁻⁵ км/мс,
+  // то есть полный ~60-километровый прогон занимает ~1 минуту демонстрации. Старая константа
+  // (60/3600) читалась как км/с, но применялась к мс — гонка в 1000 раз быстрее заявленного.
+  const DEMO_SPEED = 60 / 3600000; // km per ms (60 km/h) → полный прогон линии ≈ 1 минута
   const train = { on: false, t: 0, x: line.pts[0][0], y: line.pts[0][1], heading: 0, lastFrame: 0, timer: 0 };
 
   // --- overlays ---------------------------------------------------------------------------
@@ -265,6 +282,13 @@ export async function install(app) {
         </div>
         <div class="n4-km">${fmtKm(st.km)} км от Финляндского вокзала <span class="n4-km-sep">·</span> OSM ${esc(st.osm)}</div>
         ${lastochkaBlock}
+        <div class="n4-msg n4-sub"><span class="n4-msg-ic" aria-hidden="true">🕑</span><div>
+          <div class="n4-msg-t">Актуальное сообщение — по источнику перевозчика</div>
+          <div class="n4-msg-b">${esc(CURRENT_SRC.fact)}</div>
+        </div></div>
+        <div class="n4-src">Расстояние ${fmtKm(line.length)} км — расчёт по геометрии OSM; перевозчик:
+          <a href="${CURRENT_SRC.url}" target="_blank" rel="noopener">${esc(CURRENT_SRC.who)}</a>
+          (дата фиксации ${CURRENT_SRC.fixDate}).</div>
         <div class="n4-src">Источник: <a href="${RELEASE.url}" target="_blank" rel="noopener">${esc(RELEASE.who)}</a>, ${RELEASE.date}.
           Геометрия: ${esc(OSM_SRC)}.</div>
         <div class="n4-actions">
@@ -307,8 +331,18 @@ export async function install(app) {
     if (u > L) u = span - u;
     return pointAt(line, u);
   }
-  function tickLoop() {
+  // Скрытая вкладка не должна потреблять ресурсы (SPEC_V07 §6): тик пропускается,
+  // а при возврате lastFrame=0 исключает «прыжок» по накопленному времени.
+  function motionReduced() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  document.addEventListener("visibilitychange", () => {
     if (!train.on) return;
+    if (document.hidden) { clearTimeout(train.timer); train.timer = 0; train.lastFrame = 0; }
+    else { train.lastFrame = 0; tickLoop(); }
+  });
+  function tickLoop() {
+    if (!train.on || document.hidden) return;
     const now = performance.now();
     if (train.lastFrame) {
       const p = trainAt(train.t += now - train.lastFrame);
@@ -320,6 +354,11 @@ export async function install(app) {
   }
   function startDemo() {
     if (train.on) return;
+    // Reduced motion (SPEC_V07 §6): без анимации — линия и станции остаются, поезд не движется.
+    if (motionReduced()) {
+      app.ui.toast("Включён режим уменьшенной анимации (reduced motion) — показана статичная линия без движения поезда");
+      return;
+    }
     train.on = true;
     train.lastFrame = 0;
     const b = line.pts[0], e = line.pts[line.pts.length - 1];
@@ -352,6 +391,9 @@ export async function install(app) {
       return !!st;
     },
     startDemo, stopDemo,
+    // acceptance/test hooks: units and behaviour flags (SPEC_V07 §6: DEMO_SPEED = км/мс)
+    demoSpeedKms: DEMO_SPEED,
+    motionReduced,
     // step the train to a given elapsed-ms of demo time (acceptance: two frames must differ)
     stepDemoTo: (ms) => { const p = trainAt(ms); train.x = p.x; train.y = p.y; train.heading = p.heading; app.requestDraw(); return { x: p.x, y: p.y }; },
     closeCard,

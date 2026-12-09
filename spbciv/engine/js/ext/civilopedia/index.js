@@ -127,6 +127,10 @@ export async function install(app) {
       <h3>${esc(a.title)}</h3>
       <div class="cip-cats-inline">${(a.categories || []).map((c) => `<span class="cip-chip mini">${esc(CAT_LABELS[c] || c)}</span>`).join("")}</div>
       <p class="cip-summary">${esc(a.summary || "")}</p>
+      ${a.body ? `<details class="cip-body"><summary>Статья · ${a.body.length} знаков</summary>
+        <div class="cip-prose">${a.body.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("")}</div>
+        ${a.body_source ? `<p class="cip-lic-note">Полный текст: <a href="${esc(a.body_source)}" target="_blank" rel="noopener">оригинал</a> (CC BY-SA 4.0, авторы — по ссылке).</p>` : ""}
+      </details>` : a.body_status === "missing" ? `<p class="cip-missing">Полный текст уточняется: проверяемых источников пока нет — псевдосодержимое не заводим.</p>` : ""}
       <details class="cip-src"><summary>Источники (${(a.sources || []).length})</summary><ul>${srcs}</ul></details>
     </article>`;
   };
