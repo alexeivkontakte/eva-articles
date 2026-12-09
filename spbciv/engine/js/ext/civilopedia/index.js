@@ -21,6 +21,11 @@ const CAT_LABELS = {
 };
 const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/ё/g, "е").trim();
 
+// Deep links (CP03): захват хэша на этапе вычисления модуля — бортовый роутер
+// (app/urlstate.js) при старте перезаписывает URL своим formatHash и сносит
+// #/civ/<id> до того, как install() успевает его прочитать.
+const BOOT_HASH = location.hash;
+
 function injectCss() {
   if (document.getElementById("civilopedia-css")) return;
   const l = document.createElement("link");
@@ -111,6 +116,25 @@ export async function install(app) {
   const elList = root.querySelector(".cip-list");
   let restoreFocus = null;
   const state = { q: "", cat: null, focus: null };
+  // --- deep links #/civ/<id> (CP03) ------------------------------------------------------------------------------
+  let hashLock = false; // хэш-изменения, вызванные самим оверлеем, не перерабатываем
+  const CIV_RE = /^#\/civ\/(.+)$/;
+  const hashArticle = (hash) => {
+    const m = (hash ?? location.hash).match(CIV_RE);
+    if (!m) return null;
+    let id = m[1]; try { id = decodeURIComponent(id); } catch { /* сырой id как есть */ }
+    return byId.has(id) ? id : null;
+  };
+  const setHash = (id) => {
+    hashLock = true;
+    // replaceState не порождает hashchange/popstate — бортовый роутер не перезапускается
+    // и не сбрасывает камеру на статьях; back/forward по-прежнему работают через listener ниже.
+    const frag = id ? `#/civ/${encodeURIComponent(id)}` : "";
+    try { history.replaceState(null, "", location.pathname + location.search + frag); } catch { /* песочница без history: оверлей работает, ссылка не обновляется */ }
+    hashLock = false;
+  };
+  /** Город на карте, сопоставленный статье (переход статья→карта). */
+  const cityForArticle = (id) => (app.data?.cities || []).find((c) => articleIdForPlace(c) === id) || null;
 
   const matches = (a, q) => {
     const hay = [a.title, ...(a.aliases || []), ...(a.keywords || [])].map(norm).join("\n");
@@ -129,8 +153,8 @@ export async function install(app) {
       <p class="cip-summary">${esc(a.summary || "")}</p>
       ${a.body ? `<details class="cip-body"><summary>Статья · ${a.body.length} знаков</summary>
         <div class="cip-prose">${a.body.split("\n\n").map((p) => `<p>${esc(p)}</p>`).join("")}</div>
-        ${a.body_source ? `<p class="cip-lic-note">Полный текст: <a href="${esc(a.body_source)}" target="_blank" rel="noopener">оригинал</a> (CC BY-SA 4.0, авторы — по ссылке).</p>` : ""}
-      </details>` : a.body_status === "missing" ? `<p class="cip-missing">Полный текст уточняется: проверяемых источников пока нет — псевдосодержимое не заводим.</p>` : ""}
+      </details>` : ""}
+      ${a.body_source ? `<p class="cip-lic-note">Тело статьи: CC BY-SA 4.0 — текст и список авторов: <a href="${esc(a.body_source)}" target="_blank" rel="noopener">оригинал в Википедии</a>. Используется на условиях лицензии.</p>` : ""}
       <details class="cip-src"><summary>Источники (${(a.sources || []).length})</summary><ul>${srcs}</ul></details>
     </article>`;
   };
@@ -139,8 +163,9 @@ export async function install(app) {
     let vis = !state.focus
       ? arts.filter((a) => (!q || matches(a, q)) && (!state.cat || (a.categories || []).includes(state.cat)))
       : [byId.get(state.focus)].filter(Boolean);
+    const focusCity = state.focus ? cityForArticle(state.focus) : null;
     elMeta.innerHTML = state.focus
-      ? `Статья из карточки города <button type="button" class="cip-back">← Все статьи</button>`
+      ? `Статья <button type="button" class="cip-back">← Каталог</button>${focusCity ? ` <button type="button" class="cip-tomap" data-tomap="${esc(state.focus)}" title="Закрыть статью и выделить объект на карте">📍 Показать на карте</button>` : ""}`
       : `${vis.length} ${plural(vis.length, "статья", "статьи", "статей")} · всего ${arts.length}`;
     elList.innerHTML = vis.length ? vis.map(cardHtml).join("") : `<p class="cip-empty">Ничего не найдено. Попробуйте другое слово или сбросьте фильтр категории.</p>`;
     elCats.querySelectorAll("button").forEach((b) => {
@@ -168,12 +193,14 @@ export async function install(app) {
     renderList();
     root.hidden = false;
     document.body.classList.add("cip-open");
+    setHash(state.focus);
     restoreFocus = document.activeElement;
     elQ.focus?.();
     if (state.focus) requestAnimationFrame(() => document.getElementById(`cip-${CSS.escape(state.focus)}`)?.scrollIntoView({ block: "start" }));
   }
   function close() {
     if (root.hidden) return;
+    if (hashArticle()) setHash(null);
     root.hidden = true;
     document.body.classList.remove("cip-open");
     state.focus = null;
@@ -192,7 +219,21 @@ export async function install(app) {
   root.addEventListener("click", (e) => {
     if (e.target.closest(".cip-close")) return close();
     if (e.target.closest(".cip-back")) { state.focus = null; renderList(); return; }
+    const tm = e.target.closest(".cip-tomap");
+    if (tm) {
+      const city = cityForArticle(tm.dataset.tomap);
+      close();
+      if (city) app.selectCity(city, { fly: true });
+      return;
+    }
     if (e.target === root) return close(); // клик по затемнению
+  });
+  // Deep link: смена хэша открывает/переключает статью; очистка — закрывает сфокусированный вид.
+  window.addEventListener("hashchange", () => {
+    if (hashLock) return;
+    const id = hashArticle();
+    if (id) { open({ article: id }); return; }
+    if (!id && !root.hidden && state.focus) close();
   });
   // Кнопки «Статья в Цивилопедии» в City View (и любые будущие [data-cpart]) — делегатом.
   document.addEventListener("click", (e) => {
@@ -218,6 +259,8 @@ export async function install(app) {
   await ensureData();
   amap = aliasMap();
   renderCats();
+  const bootId = hashArticle(BOOT_HASH) || hashArticle(); // index.html#/civ/<id> открывает статью напрямую (хэш мог быть снят роутером — берём заголоша)
+  if (bootId) open({ article: bootId });
 
   app.civilopedia = {
     open, close,

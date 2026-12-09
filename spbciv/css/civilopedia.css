@@ -71,3 +71,5 @@
   font: inherit; font-size: 12.5px;
 }
 .cip-open-link:hover { background: rgba(201, 164, 92, 0.28); }
+
+.cip-tomap{margin-left:.5rem;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;padding:.1rem .6rem;cursor:pointer}

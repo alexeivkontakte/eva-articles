@@ -1,0 +1,252 @@
+{
+ "version": "v07-04b",
+ "fix_date": "2026-12-09",
+ "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+ "source_note": "Кураторский список архитектурных доминант (SPEC_V07 §2.1). координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref). Позиции x/y — проекция gen-world v3: x=(lon−28.40)·KX, y=(60.30−lat)·KY, KX=111.32·cos(59.9°), KY=111.32 (км). Точка привязки неизменна, спрайт может быть художественно увеличен.",
+ "projection": {
+  "lon0": 28.4,
+  "lat0": 60.3,
+  "kx": 55.8282,
+  "ky": 111.32
+ },
+ "art_note": "Все спрайты нарисованы кодом Canvas 2D в v04/engine/js/render/art/landmarks.js; закрытые ассеты не копированы.",
+ "landmarks": [
+  {
+   "id": "spb-v07-petropavlovsky-sobor",
+   "name": "Петропавловский собор",
+   "anchor_kind": "point",
+   "view": "собор с высоким позолочённым шпилем",
+   "type": "spire-gilt",
+   "lon": 30.3158,
+   "lat": 59.9506,
+   "x": 106.956,
+   "y": 38.895,
+   "year": 1733,
+   "rank": 1,
+   "seed": 3309295496,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-petropavlovsky-sobor",
+    "dx_km": 0.46,
+    "dy_km": 1.4
+   }
+  },
+  {
+   "id": "spb-v07-isaakievsky-sobor",
+   "name": "Исаакиевский собор",
+   "anchor_kind": "point",
+   "view": "купольный собор с золочёным куполом",
+   "type": "gold-dome",
+   "lon": 30.3088,
+   "lat": 59.9342,
+   "x": 106.565,
+   "y": 40.721,
+   "year": 1858,
+   "rank": 2,
+   "seed": 1810858779,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-isaac",
+    "dx_km": 0.14,
+    "dy_km": 0.01
+   }
+  },
+  {
+   "id": "spb-v07-zimniy-dvorets",
+   "name": "Зимний дворец (Эрмитаж)",
+   "anchor_kind": "point",
+   "view": "дворцовый корпус с зелёной кровлей и охристым фасадом",
+   "type": "palace-green",
+   "lon": 30.3146,
+   "lat": 59.94,
+   "x": 106.889,
+   "y": 40.075,
+   "year": 1762,
+   "rank": 3,
+   "seed": 4138331385,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-hermitage",
+    "dx_km": 0.03,
+    "dy_km": 0.05
+   }
+  },
+  {
+   "id": "spb-v07-spas-na-krovi",
+   "name": "Спас на Крови",
+   "anchor_kind": "point",
+   "view": "луковичные купола, «огненная свеча» метка",
+   "type": "fiery-marker",
+   "lon": 30.3271,
+   "lat": 59.94,
+   "x": 107.587,
+   "y": 40.075,
+   "year": 1907,
+   "rank": 4,
+   "seed": 215078123,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-spas-blood",
+    "dx_km": 0.09,
+    "dy_km": 0.04
+   }
+  },
+  {
+   "id": "spb-v07-rostralnye-kolonny",
+   "name": "Ростральные колонны",
+   "anchor_kind": "point",
+   "view": "две багряные колонны с рострами на стрелке",
+   "type": "rostral-columns",
+   "lon": 30.3117,
+   "lat": 59.9375,
+   "x": 106.727,
+   "y": 40.353,
+   "year": 1810,
+   "rank": 5,
+   "seed": 3174710070,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-rostral",
+    "dx_km": 0.27,
+    "dy_km": 0.62
+   }
+  },
+  {
+   "id": "spb-v07-lakhta-center",
+   "name": "Лахта Центр",
+   "anchor_kind": "point",
+   "view": "витая стеклянная игла-парус",
+   "type": "sail-spire",
+   "lon": 30.1536,
+   "lat": 59.9994,
+   "x": 97.9,
+   "y": 33.463,
+   "year": 2019,
+   "rank": 6,
+   "seed": 1348771775,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-lakhta",
+    "dx_km": 0.56,
+    "dy_km": 0.7
+   }
+  },
+  {
+   "id": "spb-v07-zenit-arena",
+   "name": "Стадион на Крестовском острове",
+   "anchor_kind": "point",
+   "view": "овальная чаша с арочным куполом",
+   "type": "arena-bowl",
+   "lon": 30.2236,
+   "lat": 59.9726,
+   "x": 101.808,
+   "y": 36.446,
+   "year": 2017,
+   "rank": 7,
+   "seed": 3287211448,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)"
+  },
+  {
+   "id": "spb-v07-kronstadt-morskoy-sobor",
+   "name": "Морской Никольский собор, Кронштадт (якорная площадь)",
+   "anchor_kind": "point",
+   "view": "большой купол над якорной площадью",
+   "type": "naval-dome",
+   "lon": 29.7713,
+   "lat": 59.9885,
+   "x": 76.557,
+   "y": 34.676,
+   "year": 1913,
+   "rank": 8,
+   "seed": 4008796479,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-naval-cathedral",
+    "dx_km": 26.98,
+    "dy_km": 0.45
+   }
+  },
+  {
+   "id": "spb-v07-smolny-sobor",
+   "name": "Смольный собор",
+   "anchor_kind": "point",
+   "view": "голубой собор с пятью куполами",
+   "type": "blue-five-dome",
+   "lon": 30.3968,
+   "lat": 59.9495,
+   "x": 111.478,
+   "y": 39.018,
+   "year": 1835,
+   "rank": 9,
+   "seed": 653059290,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-smolny",
+    "dx_km": 0.44,
+    "dy_km": 0.09
+   }
+  },
+  {
+   "id": "spb-v07-kunstkamera",
+   "name": "Кунсткамера",
+   "anchor_kind": "point",
+   "view": "башня с обзорным фонарём",
+   "type": "kunstkamera-tower",
+   "lon": 30.325,
+   "lat": 59.9378,
+   "x": 107.469,
+   "y": 40.32,
+   "year": 1734,
+   "rank": 10,
+   "seed": 1992431462,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)",
+   "crossref": {
+    "wonders_id": "spb-kunstkamera",
+    "dx_km": 3.37,
+    "dy_km": 0.09
+   }
+  },
+  {
+   "id": "spb-v07-admiralteyskaya-igla",
+   "name": "Иголка Адмиралтейства",
+   "anchor_kind": "point",
+   "view": "позолоченная игла над корабельной башней",
+   "type": "admiralty-spire",
+   "lon": 30.3206,
+   "lat": 59.9396,
+   "x": 107.224,
+   "y": 40.12,
+   "year": 1823,
+   "rank": 11,
+   "seed": 376443739,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)"
+  },
+  {
+   "id": "spb-v07-aleksandrovskaya-kolonna",
+   "name": "Александровская колонна",
+   "anchor_kind": "point",
+   "view": "гранитная колонна на Дворцовой площади",
+   "type": "alexander-column",
+   "lon": 30.316,
+   "lat": 59.9406,
+   "x": 106.967,
+   "y": 40.008,
+   "year": 1834,
+   "rank": 12,
+   "seed": 613555750,
+   "license": "Спрайт-арт — собственный код Canvas 2D проекта SPbCiv (CC BY-SA 4.0). Проприетарные ассеты не использованы.",
+   "coords_source": "координаты: OSM / Wikipedia (публичные), сверено 09.12.2026; сверка с v04/data/wonders.json (crossref)"
+  }
+ ]
+}

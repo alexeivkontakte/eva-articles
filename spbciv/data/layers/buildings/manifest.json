@@ -1,0 +1,3768 @@
+{
+ "layer": "buildings",
+ "levels": [
+  "l1",
+  "l2"
+ ],
+ "grid": "adaptive quadtree (bbox-квадранты)",
+ "extent": [
+  28.1,
+  59.5,
+  30.8,
+  60.5
+ ],
+ "crs": "EPSG:4326 (lon/lat)",
+ "schema_version": "v07-04a.2",
+ "generated_at_utc": "2026-12-09T16:59:16Z",
+ "source": {
+  "file": "raw/nwfd-261201.osm.pbf",
+  "version": "2026-12-01T20:58:13Z (Geofabrik russia/northwestern-fed-district, replication seq 4024)",
+  "extract": "osmium extract --strategy=smart (промежуток не публикуется)",
+  "license": "ODbL 1.0 © OpenStreetMap contributors",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "per_feature_date_note": "start_date в схеме multipolygons отсутствует; дата среза на уровне источника"
+ },
+ "lod_policy": {
+  "adr": "docs/adr/ADR-006-buildings-lod.md",
+  "l0": "деталь, локальный кэш .cache/etl_buildings/l0 (не публикуется)",
+  "l1": "город: cutoff 300.0 м² вне исторического пояса, simplify 5e-05°, gz",
+  "l2": "регион: cutoff 2000.0 м², simplify 0.0002°, gz",
+  "core_bbox": [
+   30.1,
+   59.78,
+   30.7,
+   60.05
+  ],
+  "distribution_budget_bytes": 52428800,
+  "distribution_bytes_gz": 28520055
+ },
+ "simplify_tol_deg": 1e-05,
+ "coord_round": 6,
+ "max_chunk_bytes": 33554432,
+ "totals": {
+  "features_l0": 660360,
+  "chunks_l0": 85,
+  "bytes_l0_local": 291587099,
+  "distribution_bytes_gz": 28520055
+ },
+ "counts_by_sub": {
+  "building=abandoned": 10,
+  "building=administrative": 1,
+  "building=air-supported": 1,
+  "building=allotment_house": 89,
+  "building=apartments": 26652,
+  "building=attraction": 1,
+  "building=bakehouse": 3,
+  "building=barn": 42,
+  "building=barracks": 3,
+  "building=basilica": 2,
+  "building=bath": 7,
+  "building=bathhouse": 6,
+  "building=bell_tower": 1,
+  "building=boat": 1,
+  "building=boathouse": 46,
+  "building=boiler_house": 1,
+  "building=bridge": 26,
+  "building=bungalow": 568,
+  "building=bunker": 127,
+  "building=cabin": 46,
+  "building=cafe": 2,
+  "building=campanile": 1,
+  "building=carport": 46,
+  "building=castle": 8,
+  "building=cathedral": 20,
+  "building=chalet": 3,
+  "building=chapel": 76,
+  "building=checkpoint": 1,
+  "building=church": 286,
+  "building=civic": 75,
+  "building=clinic": 8,
+  "building=club": 1,
+  "building=collapsed": 54,
+  "building=college": 68,
+  "building=commercial": 1143,
+  "building=community_centre": 1,
+  "building=construction": 1249,
+  "building=container": 19,
+  "building=cowshed": 12,
+  "building=data_center": 3,
+  "building=demolished": 3,
+  "building=demolition": 1,
+  "building=depot": 7,
+  "building=detached": 9107,
+  "building=disused": 2,
+  "building=doctors": 1,
+  "building=dormitory": 608,
+  "building=electricity": 1,
+  "building=elevator": 3,
+  "building=ex_military": 3,
+  "building=exmilitari": 1,
+  "building=exs_militari": 4,
+  "building=factory": 81,
+  "building=farm": 36,
+  "building=farm_auxiliary": 172,
+  "building=fire_station": 28,
+  "building=folly": 1,
+  "building=fort": 1,
+  "building=fuel": 2,
+  "building=garage": 2924,
+  "building=garages": 8184,
+  "building=garbage_shed": 95,
+  "building=gasometer": 1,
+  "building=gate": 2,
+  "building=gatehouse": 3,
+  "building=gazebo": 30,
+  "building=government": 86,
+  "building=grandstand": 12,
+  "building=greenhouse": 1393,
+  "building=greenhouse_horticulture": 21,
+  "building=grotto": 1,
+  "building=guardhouse": 354,
+  "building=hangar": 725,
+  "building=healthcare": 3,
+  "building=helicopter": 1,
+  "building=hospital": 265,
+  "building=hotel": 207,
+  "building=house": 44506,
+  "building=houseboat": 4,
+  "building=hut": 90,
+  "building=industrial": 4686,
+  "building=inflated": 1,
+  "building=kindergarten": 1663,
+  "building=kiosk": 552,
+  "building=lighthouse": 2,
+  "building=livestock": 1,
+  "building=lyes": 2,
+  "building=mall": 10,
+  "building=mansion": 12,
+  "building=manufacture": 58,
+  "building=market": 1,
+  "building=marquee": 1,
+  "building=military": 12,
+  "building=mosque": 3,
+  "building=museum": 9,
+  "building=no": 9,
+  "building=office": 1522,
+  "building=outbuilding": 7,
+  "building=palace": 15,
+  "building=parking": 292,
+  "building=parking_entrance": 32,
+  "building=part=arch": 1,
+  "building=pavilion": 489,
+  "building=police": 3,
+  "building=policlinic": 133,
+  "building=polyclinic": 2,
+  "building=power": 1,
+  "building=power_substation": 1,
+  "building=presbytery": 4,
+  "building=proposed": 9,
+  "building=public": 188,
+  "building=railway": 2,
+  "building=ramp": 1,
+  "building=religious": 9,
+  "building=research": 1,
+  "building=reservoir": 16,
+  "building=residential": 3661,
+  "building=resort": 1,
+  "building=retail": 3206,
+  "building=riding_hall": 1,
+  "building=roines": 2,
+  "building=roof": 2201,
+  "building=ruins": 463,
+  "building=sanatorium": 1,
+  "building=school": 1251,
+  "building=security_booth": 19,
+  "building=security_post": 3,
+  "building=semidetached_house": 475,
+  "building=service": 9760,
+  "building=shed": 689,
+  "building=shelter": 311,
+  "building=sheltr": 17,
+  "building=ship": 5,
+  "building=shop": 8,
+  "building=skywalk": 1,
+  "building=sports_centre": 86,
+  "building=sports_hall": 15,
+  "building=stable": 59,
+  "building=stadium": 6,
+  "building=stands": 19,
+  "building=static_caravan": 11,
+  "building=stilt_house": 1,
+  "building=storage_tank": 334,
+  "building=store": 473,
+  "building=supermarket": 6,
+  "building=swimming_pool": 2,
+  "building=synagogue": 3,
+  "building=telephone_exchange": 1,
+  "building=temple": 17,
+  "building=tent": 16,
+  "building=terrace": 773,
+  "building=theatre": 2,
+  "building=toilets": 77,
+  "building=tower": 13,
+  "building=train": 2,
+  "building=train_station": 129,
+  "building=transformer": 1,
+  "building=transformer_tower": 28,
+  "building=transportation": 54,
+  "building=triumphal_arch": 3,
+  "building=university": 192,
+  "building=utility": 2,
+  "building=wall": 1,
+  "building=warehous_agro": 2,
+  "building=warehouse": 1027,
+  "building=water_tower": 10,
+  "building=windmill": 1,
+  "building=works": 1,
+  "building=workshop": 1,
+  "building=yes": 409456,
+  "building=yurt": 1,
+  "building=отель": 1,
+  "landuse=abandoned": 1,
+  "landuse=agriculture": 1,
+  "landuse=allotments": 2636,
+  "landuse=animal_keeping": 13,
+  "landuse=apiary": 2,
+  "landuse=aquaculture": 4,
+  "landuse=basin": 45,
+  "landuse=brownfield": 98,
+  "landuse=cemetery": 262,
+  "landuse=commercial": 965,
+  "landuse=construction": 1120,
+  "landuse=depot": 2,
+  "landuse=education": 22,
+  "landuse=farmland": 1738,
+  "landuse=farmyard": 210,
+  "landuse=flowerbed": 823,
+  "landuse=forest": 516,
+  "landuse=garages": 754,
+  "landuse=grass": 42526,
+  "landuse=greenfield": 64,
+  "landuse=greenhouse_horticulture": 23,
+  "landuse=indust": 1,
+  "landuse=industrial": 3654,
+  "landuse=institutional": 2,
+  "landuse=landfill": 205,
+  "landuse=logging": 411,
+  "landuse=meadow": 911,
+  "landuse=military": 256,
+  "landuse=natural_reserve": 4,
+  "landuse=orchard": 41,
+  "landuse=peat_cutting": 1,
+  "landuse=pitch": 1,
+  "landuse=plant_nursery": 70,
+  "landuse=quarry": 112,
+  "landuse=railway": 73,
+  "landuse=re": 1,
+  "landuse=recreation_ground": 322,
+  "landuse=religious": 155,
+  "landuse=reservoir": 169,
+  "landuse=residential": 10739,
+  "landuse=resort": 1,
+  "landuse=retail": 1010,
+  "landuse=school": 1,
+  "landuse=shrubs": 1,
+  "landuse=traffic_island": 4,
+  "landuse=village_green": 5,
+  "landuse=vineyard": 1,
+  "landuse=winter_sports": 5,
+  "landuse=yes": 21,
+  "leisure=*": 1,
+  "leisure=amusement_arcade": 2,
+  "leisure=bandstand": 3,
+  "leisure=beach_resort": 6,
+  "leisure=bleachers": 98,
+  "leisure=common": 322,
+  "leisure=dance": 6,
+  "leisure=dog_park": 98,
+  "leisure=driving_school": 1,
+  "leisure=firepit": 1,
+  "leisure=fishing": 2,
+  "leisure=fitness_centre": 8,
+  "leisure=fitness_station": 1377,
+  "leisure=garden": 240,
+  "leisure=golf_course": 4,
+  "leisure=horse_riding": 23,
+  "leisure=ice_rink": 43,
+  "leisure=marina": 38,
+  "leisure=miniature_golf": 4,
+  "leisure=nature_reserve": 33,
+  "leisure=outdoor_seating": 23,
+  "leisure=park": 1745,
+  "leisure=pitch": 4694,
+  "leisure=playground": 9932,
+  "leisure=playhouse": 1,
+  "leisure=racetrack": 2,
+  "leisure=recreation_ground": 4,
+  "leisure=resort": 72,
+  "leisure=sauna": 7,
+  "leisure=schoolyard": 1,
+  "leisure=slipway": 4,
+  "leisure=sports_centre": 140,
+  "leisure=sports_hall": 4,
+  "leisure=stadium": 40,
+  "leisure=summer_camp": 3,
+  "leisure=swimming_area": 7,
+  "leisure=swimming_pool": 46,
+  "leisure=track": 171,
+  "leisure=water_park": 1,
+  "leisure=yes": 14,
+  "natural=forest": 2,
+  "natural=wood": 26806
+ },
+ "fix_log_file": "fixes.json",
+ "controls_file": "controls.json",
+ "l0_local_chunks": [
+  {
+   "file": "buildings-r-0-0.geojson",
+   "chunk": "r.0.0",
+   "bbox": [
+    28.1,
+    59.5,
+    28.775000000000002,
+    59.75
+   ],
+   "n_features": 6328,
+   "bytes": 3182488,
+   "gz_bytes": null,
+   "sha256_raw": "cdba0a3cb79a0e4131a6c2d06ce0753c63a7d47882b8c27806a21644a6a923f7",
+   "sha256": "cdba0a3cb79a0e4131a6c2d06ce0753c63a7d47882b8c27806a21644a6a923f7",
+   "counts_by_cover": {
+    "forest": 424,
+    "built": 5607,
+    "meadow": 47,
+    "other": 249,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-0-1.geojson",
+   "chunk": "r.0.1",
+   "bbox": [
+    28.775000000000002,
+    59.5,
+    29.450000000000003,
+    59.75
+   ],
+   "n_features": 8672,
+   "bytes": 4327173,
+   "gz_bytes": null,
+   "sha256_raw": "7b4a79abc18547a5ed441fa2131f108a3a93eda170d2f51697775fe86b5b586d",
+   "sha256": "7b4a79abc18547a5ed441fa2131f108a3a93eda170d2f51697775fe86b5b586d",
+   "counts_by_cover": {
+    "forest": 491,
+    "other": 659,
+    "built": 7415,
+    "meadow": 99,
+    "park": 8
+   }
+  },
+  {
+   "file": "buildings-r-0-2.geojson",
+   "chunk": "r.0.2",
+   "bbox": [
+    28.1,
+    59.75,
+    28.775000000000002,
+    60.0
+   ],
+   "n_features": 1791,
+   "bytes": 827109,
+   "gz_bytes": null,
+   "sha256_raw": "ab6f8de5e2608fe14f03da8fc4f7d4a20d7a7325f94c13ba3db4be7c77c5ceaf",
+   "sha256": "ab6f8de5e2608fe14f03da8fc4f7d4a20d7a7325f94c13ba3db4be7c77c5ceaf",
+   "counts_by_cover": {
+    "forest": 71,
+    "park": 10,
+    "other": 29,
+    "built": 1671,
+    "meadow": 10
+   }
+  },
+  {
+   "file": "buildings-r-0-3.geojson",
+   "chunk": "r.0.3",
+   "bbox": [
+    28.775000000000002,
+    59.75,
+    29.450000000000003,
+    60.0
+   ],
+   "n_features": 13712,
+   "bytes": 5850110,
+   "gz_bytes": null,
+   "sha256_raw": "1bd88e533e14337209d44e31cc7122a9921365c0af8f9420b8e756882b84d86b",
+   "sha256": "1bd88e533e14337209d44e31cc7122a9921365c0af8f9420b8e756882b84d86b",
+   "counts_by_cover": {
+    "built": 12083,
+    "forest": 492,
+    "park": 27,
+    "other": 663,
+    "meadow": 447
+   }
+  },
+  {
+   "file": "buildings-r-1-0-0.geojson",
+   "chunk": "r.1.0.0",
+   "bbox": [
+    29.450000000000003,
+    59.5,
+    29.7875,
+    59.625
+   ],
+   "n_features": 3339,
+   "bytes": 1689452,
+   "gz_bytes": null,
+   "sha256_raw": "5b50162814da3d744752e19ec8e066b64bd5f368414445069774bea2f8903c30",
+   "sha256": "5b50162814da3d744752e19ec8e066b64bd5f368414445069774bea2f8903c30",
+   "counts_by_cover": {
+    "forest": 203,
+    "other": 330,
+    "park": 3,
+    "built": 2782,
+    "meadow": 21
+   }
+  },
+  {
+   "file": "buildings-r-1-0-1.geojson",
+   "chunk": "r.1.0.1",
+   "bbox": [
+    29.7875,
+    59.5,
+    30.125,
+    59.625
+   ],
+   "n_features": 13688,
+   "bytes": 5736547,
+   "gz_bytes": null,
+   "sha256_raw": "54ada9b385494f28581a07b9d8391f1bfbd40a84efd1b1b0a24f5feda545fa41",
+   "sha256": "54ada9b385494f28581a07b9d8391f1bfbd40a84efd1b1b0a24f5feda545fa41",
+   "counts_by_cover": {
+    "built": 12707,
+    "other": 577,
+    "forest": 338,
+    "park": 18,
+    "meadow": 48
+   }
+  },
+  {
+   "file": "buildings-r-1-0-2.geojson",
+   "chunk": "r.1.0.2",
+   "bbox": [
+    29.450000000000003,
+    59.625,
+    29.7875,
+    59.75
+   ],
+   "n_features": 12259,
+   "bytes": 5587908,
+   "gz_bytes": null,
+   "sha256_raw": "873f04268273f236200d42220061111b2a1d1a016aaa2cb6bda663a9941c6b9f",
+   "sha256": "873f04268273f236200d42220061111b2a1d1a016aaa2cb6bda663a9941c6b9f",
+   "counts_by_cover": {
+    "forest": 504,
+    "other": 650,
+    "built": 11069,
+    "meadow": 33,
+    "park": 3
+   }
+  },
+  {
+   "file": "buildings-r-1-0-3-0.geojson",
+   "chunk": "r.1.0.3.0",
+   "bbox": [
+    29.7875,
+    59.625,
+    29.95625,
+    59.6875
+   ],
+   "n_features": 3175,
+   "bytes": 1342568,
+   "gz_bytes": null,
+   "sha256_raw": "c69bdf48f50a214a67df20aac257a063d389c16aa9521f2dbc281eacc912781a",
+   "sha256": "c69bdf48f50a214a67df20aac257a063d389c16aa9521f2dbc281eacc912781a",
+   "counts_by_cover": {
+    "forest": 110,
+    "other": 137,
+    "park": 2,
+    "meadow": 20,
+    "built": 2906
+   }
+  },
+  {
+   "file": "buildings-r-1-0-3-1.geojson",
+   "chunk": "r.1.0.3.1",
+   "bbox": [
+    29.95625,
+    59.625,
+    30.125,
+    59.6875
+   ],
+   "n_features": 7420,
+   "bytes": 3005934,
+   "gz_bytes": null,
+   "sha256_raw": "700043690cc6d648d326ca65cd9e583b89d53385ac03cb8e821f222ff157011a",
+   "sha256": "700043690cc6d648d326ca65cd9e583b89d53385ac03cb8e821f222ff157011a",
+   "counts_by_cover": {
+    "built": 6847,
+    "forest": 233,
+    "other": 325,
+    "meadow": 14,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-0-3-2.geojson",
+   "chunk": "r.1.0.3.2",
+   "bbox": [
+    29.7875,
+    59.6875,
+    29.95625,
+    59.75
+   ],
+   "n_features": 9686,
+   "bytes": 3885332,
+   "gz_bytes": null,
+   "sha256_raw": "e91c1ef354fc3b7827f55a26c8fde57ecbb742c8d7e4e68460078cd820479662",
+   "sha256": "e91c1ef354fc3b7827f55a26c8fde57ecbb742c8d7e4e68460078cd820479662",
+   "counts_by_cover": {
+    "forest": 189,
+    "other": 196,
+    "built": 9292,
+    "meadow": 8,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-0-3-3.geojson",
+   "chunk": "r.1.0.3.3",
+   "bbox": [
+    29.95625,
+    59.6875,
+    30.125,
+    59.75
+   ],
+   "n_features": 10531,
+   "bytes": 4355797,
+   "gz_bytes": null,
+   "sha256_raw": "315b43ea57289bebdce53d61ddce99509808ec0bbcbdd584395e5e3c29beb5cb",
+   "sha256": "315b43ea57289bebdce53d61ddce99509808ec0bbcbdd584395e5e3c29beb5cb",
+   "counts_by_cover": {
+    "built": 9287,
+    "other": 577,
+    "park": 15,
+    "forest": 432,
+    "meadow": 220
+   }
+  },
+  {
+   "file": "buildings-r-1-1-0.geojson",
+   "chunk": "r.1.1.0",
+   "bbox": [
+    30.125,
+    59.5,
+    30.4625,
+    59.625
+   ],
+   "n_features": 16785,
+   "bytes": 6739724,
+   "gz_bytes": null,
+   "sha256_raw": "10a1555061dd4dcfaa8b4f7deb213dc44b6413d38894176dcd56fda3690d2670",
+   "sha256": "10a1555061dd4dcfaa8b4f7deb213dc44b6413d38894176dcd56fda3690d2670",
+   "counts_by_cover": {
+    "built": 15245,
+    "forest": 370,
+    "other": 756,
+    "meadow": 406,
+    "park": 8
+   }
+  },
+  {
+   "file": "buildings-r-1-1-1.geojson",
+   "chunk": "r.1.1.1",
+   "bbox": [
+    30.4625,
+    59.5,
+    30.8,
+    59.625
+   ],
+   "n_features": 4723,
+   "bytes": 2027442,
+   "gz_bytes": null,
+   "sha256_raw": "29d55dbce98418694efb5a6dabd465fd833997f0034447f6a2f8ebcb682fe492",
+   "sha256": "29d55dbce98418694efb5a6dabd465fd833997f0034447f6a2f8ebcb682fe492",
+   "counts_by_cover": {
+    "forest": 265,
+    "other": 190,
+    "meadow": 41,
+    "built": 4226,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-1-2-0.geojson",
+   "chunk": "r.1.1.2.0",
+   "bbox": [
+    30.125,
+    59.625,
+    30.29375,
+    59.6875
+   ],
+   "n_features": 7299,
+   "bytes": 2956380,
+   "gz_bytes": null,
+   "sha256_raw": "220a41c603abb3decfdaae0d8c820dda61156a705cbe85dafe019479d4302eae",
+   "sha256": "220a41c603abb3decfdaae0d8c820dda61156a705cbe85dafe019479d4302eae",
+   "counts_by_cover": {
+    "other": 201,
+    "forest": 172,
+    "meadow": 19,
+    "built": 6907
+   }
+  },
+  {
+   "file": "buildings-r-1-1-2-1.geojson",
+   "chunk": "r.1.1.2.1",
+   "bbox": [
+    30.29375,
+    59.625,
+    30.4625,
+    59.6875
+   ],
+   "n_features": 11295,
+   "bytes": 4796216,
+   "gz_bytes": null,
+   "sha256_raw": "5029f26bcf5f76f0d6b8065732d213e962a26093aaa29bc9aa4a6c5b36358659",
+   "sha256": "5029f26bcf5f76f0d6b8065732d213e962a26093aaa29bc9aa4a6c5b36358659",
+   "counts_by_cover": {
+    "built": 9494,
+    "other": 527,
+    "forest": 530,
+    "park": 26,
+    "meadow": 718
+   }
+  },
+  {
+   "file": "buildings-r-1-1-2-2.geojson",
+   "chunk": "r.1.1.2.2",
+   "bbox": [
+    30.125,
+    59.6875,
+    30.29375,
+    59.75
+   ],
+   "n_features": 8957,
+   "bytes": 3609689,
+   "gz_bytes": null,
+   "sha256_raw": "08da2411acf4cbba77399cda213835e2cd331d08ebbcd543b094c90c23d3de34",
+   "sha256": "08da2411acf4cbba77399cda213835e2cd331d08ebbcd543b094c90c23d3de34",
+   "counts_by_cover": {
+    "forest": 197,
+    "other": 231,
+    "built": 8498,
+    "meadow": 29,
+    "park": 2
+   }
+  },
+  {
+   "file": "buildings-r-1-1-2-3.geojson",
+   "chunk": "r.1.1.2.3",
+   "bbox": [
+    30.29375,
+    59.6875,
+    30.4625,
+    59.75
+   ],
+   "n_features": 14194,
+   "bytes": 6501127,
+   "gz_bytes": null,
+   "sha256_raw": "70217e6898a90c5700192f00a11114245957a89574cb0a705a12c5f46d077627",
+   "sha256": "70217e6898a90c5700192f00a11114245957a89574cb0a705a12c5f46d077627",
+   "counts_by_cover": {
+    "built": 10133,
+    "other": 1834,
+    "park": 109,
+    "forest": 586,
+    "meadow": 1532
+   }
+  },
+  {
+   "file": "buildings-r-1-1-3-0.geojson",
+   "chunk": "r.1.1.3.0",
+   "bbox": [
+    30.4625,
+    59.625,
+    30.63125,
+    59.6875
+   ],
+   "n_features": 11300,
+   "bytes": 4558038,
+   "gz_bytes": null,
+   "sha256_raw": "2e63f2d2302c932f6ebe4377b9e4e384fd0773fb33b75e572dda885c290ab4db",
+   "sha256": "2e63f2d2302c932f6ebe4377b9e4e384fd0773fb33b75e572dda885c290ab4db",
+   "counts_by_cover": {
+    "forest": 277,
+    "other": 428,
+    "built": 10219,
+    "meadow": 368,
+    "park": 8
+   }
+  },
+  {
+   "file": "buildings-r-1-1-3-1.geojson",
+   "chunk": "r.1.1.3.1",
+   "bbox": [
+    30.63125,
+    59.625,
+    30.8,
+    59.6875
+   ],
+   "n_features": 8475,
+   "bytes": 3491002,
+   "gz_bytes": null,
+   "sha256_raw": "10bca2c0a791704f6b79a87ebcde71ea5735bcf9385e3a6c98590295f45aae88",
+   "sha256": "10bca2c0a791704f6b79a87ebcde71ea5735bcf9385e3a6c98590295f45aae88",
+   "counts_by_cover": {
+    "forest": 195,
+    "built": 7889,
+    "other": 374,
+    "meadow": 11,
+    "park": 6
+   }
+  },
+  {
+   "file": "buildings-r-1-1-3-2.geojson",
+   "chunk": "r.1.1.3.2",
+   "bbox": [
+    30.4625,
+    59.6875,
+    30.63125,
+    59.75
+   ],
+   "n_features": 7136,
+   "bytes": 3447149,
+   "gz_bytes": null,
+   "sha256_raw": "bf7e4730c1d8552eb22d63cd3d9ae2b7d1abcdd56d8dd2a23bcd48c0b7d85e17",
+   "sha256": "bf7e4730c1d8552eb22d63cd3d9ae2b7d1abcdd56d8dd2a23bcd48c0b7d85e17",
+   "counts_by_cover": {
+    "built": 4363,
+    "park": 38,
+    "other": 816,
+    "forest": 445,
+    "meadow": 1474
+   }
+  },
+  {
+   "file": "buildings-r-1-1-3-3.geojson",
+   "chunk": "r.1.1.3.3",
+   "bbox": [
+    30.63125,
+    59.6875,
+    30.8,
+    59.75
+   ],
+   "n_features": 4089,
+   "bytes": 1924034,
+   "gz_bytes": null,
+   "sha256_raw": "95080988f6ef72fd4c1bd8cab306517038d92a92cd4ec89889fb2892af2228fd",
+   "sha256": "95080988f6ef72fd4c1bd8cab306517038d92a92cd4ec89889fb2892af2228fd",
+   "counts_by_cover": {
+    "forest": 328,
+    "built": 3426,
+    "other": 201,
+    "meadow": 133,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-2-0.geojson",
+   "chunk": "r.1.2.0",
+   "bbox": [
+    29.450000000000003,
+    59.75,
+    29.7875,
+    59.875
+   ],
+   "n_features": 6177,
+   "bytes": 2733071,
+   "gz_bytes": null,
+   "sha256_raw": "5adbef2399ba56b092609fc7d39cd1fc0d0e0015bc4ad76855266896dce3f2fa",
+   "sha256": "5adbef2399ba56b092609fc7d39cd1fc0d0e0015bc4ad76855266896dce3f2fa",
+   "counts_by_cover": {
+    "built": 5713,
+    "forest": 248,
+    "other": 124,
+    "meadow": 90,
+    "park": 2
+   }
+  },
+  {
+   "file": "buildings-r-1-2-1-0.geojson",
+   "chunk": "r.1.2.1.0",
+   "bbox": [
+    29.7875,
+    59.75,
+    29.95625,
+    59.8125
+   ],
+   "n_features": 5449,
+   "bytes": 2211872,
+   "gz_bytes": null,
+   "sha256_raw": "8f9312f33966ad13986f9f4b0512101bec8665a0c3f53fb7832f8fa81c2942f2",
+   "sha256": "8f9312f33966ad13986f9f4b0512101bec8665a0c3f53fb7832f8fa81c2942f2",
+   "counts_by_cover": {
+    "forest": 89,
+    "other": 101,
+    "built": 5255,
+    "meadow": 3,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-2-1-1.geojson",
+   "chunk": "r.1.2.1.1",
+   "bbox": [
+    29.95625,
+    59.75,
+    30.125,
+    59.8125
+   ],
+   "n_features": 13374,
+   "bytes": 5322298,
+   "gz_bytes": null,
+   "sha256_raw": "32f660fd0356efea0e310cf8ccc4cdd7ff57f9f12b0ace5f3915dd5e96c2a6aa",
+   "sha256": "32f660fd0356efea0e310cf8ccc4cdd7ff57f9f12b0ace5f3915dd5e96c2a6aa",
+   "counts_by_cover": {
+    "forest": 253,
+    "built": 11973,
+    "other": 567,
+    "park": 6,
+    "meadow": 575
+   }
+  },
+  {
+   "file": "buildings-r-1-2-1-2.geojson",
+   "chunk": "r.1.2.1.2",
+   "bbox": [
+    29.7875,
+    59.8125,
+    29.95625,
+    59.875
+   ],
+   "n_features": 10080,
+   "bytes": 4194649,
+   "gz_bytes": null,
+   "sha256_raw": "3f12bc21535091fd1a13321065bd443cd2aa29319ddd9e9ff1d4c416a09273e2",
+   "sha256": "3f12bc21535091fd1a13321065bd443cd2aa29319ddd9e9ff1d4c416a09273e2",
+   "counts_by_cover": {
+    "built": 8872,
+    "forest": 226,
+    "other": 546,
+    "park": 14,
+    "meadow": 422
+   }
+  },
+  {
+   "file": "buildings-r-1-2-1-3.geojson",
+   "chunk": "r.1.2.1.3",
+   "bbox": [
+    29.95625,
+    59.8125,
+    30.125,
+    59.875
+   ],
+   "n_features": 9789,
+   "bytes": 4178386,
+   "gz_bytes": null,
+   "sha256_raw": "1da0a93b3fc3f60f81c29bf9444cd9827ce6f555f42f6c6d6515b4402fd411f2",
+   "sha256": "1da0a93b3fc3f60f81c29bf9444cd9827ce6f555f42f6c6d6515b4402fd411f2",
+   "counts_by_cover": {
+    "built": 8555,
+    "forest": 245,
+    "other": 500,
+    "meadow": 463,
+    "park": 26
+   }
+  },
+  {
+   "file": "buildings-r-1-2-2.geojson",
+   "chunk": "r.1.2.2",
+   "bbox": [
+    29.450000000000003,
+    59.875,
+    29.7875,
+    60.0
+   ],
+   "n_features": 13142,
+   "bytes": 5447340,
+   "gz_bytes": null,
+   "sha256_raw": "347bb05dda38c9b4fd3431bca65e057359d868e8adba154f343c6212a65cf214",
+   "sha256": "347bb05dda38c9b4fd3431bca65e057359d868e8adba154f343c6212a65cf214",
+   "counts_by_cover": {
+    "built": 11950,
+    "park": 51,
+    "forest": 294,
+    "other": 595,
+    "meadow": 252
+   }
+  },
+  {
+   "file": "buildings-r-1-2-3.geojson",
+   "chunk": "r.1.2.3",
+   "bbox": [
+    29.7875,
+    59.875,
+    30.125,
+    60.0
+   ],
+   "n_features": 6467,
+   "bytes": 2930123,
+   "gz_bytes": null,
+   "sha256_raw": "cb58f96f88bcbdabeda9fa3c6338b2a9ad7aae5a220bda2cecd3630c802ed5b0",
+   "sha256": "cb58f96f88bcbdabeda9fa3c6338b2a9ad7aae5a220bda2cecd3630c802ed5b0",
+   "counts_by_cover": {
+    "built": 5284,
+    "other": 275,
+    "park": 47,
+    "meadow": 537,
+    "forest": 324
+   }
+  },
+  {
+   "file": "buildings-r-1-3-0-0.geojson",
+   "chunk": "r.1.3.0.0",
+   "bbox": [
+    30.125,
+    59.75,
+    30.29375,
+    59.8125
+   ],
+   "n_features": 8350,
+   "bytes": 3439936,
+   "gz_bytes": null,
+   "sha256_raw": "b5be24317250efcf270724e71b180c63606397e1a5efe6ae0b2f37f00602a274",
+   "sha256": "b5be24317250efcf270724e71b180c63606397e1a5efe6ae0b2f37f00602a274",
+   "counts_by_cover": {
+    "built": 7470,
+    "other": 445,
+    "park": 2,
+    "meadow": 142,
+    "forest": 291
+   }
+  },
+  {
+   "file": "buildings-r-1-3-0-1.geojson",
+   "chunk": "r.1.3.0.1",
+   "bbox": [
+    30.29375,
+    59.75,
+    30.4625,
+    59.8125
+   ],
+   "n_features": 2488,
+   "bytes": 1205036,
+   "gz_bytes": null,
+   "sha256_raw": "ebef66e2927a8aebec102fa81e03c821eda811dca9339ccce5d56606edac6337",
+   "sha256": "ebef66e2927a8aebec102fa81e03c821eda811dca9339ccce5d56606edac6337",
+   "counts_by_cover": {
+    "built": 1708,
+    "other": 506,
+    "meadow": 110,
+    "forest": 158,
+    "park": 6
+   }
+  },
+  {
+   "file": "buildings-r-1-3-0-2.geojson",
+   "chunk": "r.1.3.0.2",
+   "bbox": [
+    30.125,
+    59.8125,
+    30.29375,
+    59.875
+   ],
+   "n_features": 14200,
+   "bytes": 6553088,
+   "gz_bytes": null,
+   "sha256_raw": "85eb657b3058b43b44f9f7365175bd5a4ae370e44f181a67218efd3341bd196a",
+   "sha256": "85eb657b3058b43b44f9f7365175bd5a4ae370e44f181a67218efd3341bd196a",
+   "counts_by_cover": {
+    "built": 8163,
+    "other": 1588,
+    "forest": 1153,
+    "park": 71,
+    "meadow": 3225
+   }
+  },
+  {
+   "file": "buildings-r-1-3-0-3.geojson",
+   "chunk": "r.1.3.0.3",
+   "bbox": [
+    30.29375,
+    59.8125,
+    30.4625,
+    59.875
+   ],
+   "n_features": 18881,
+   "bytes": 8687162,
+   "gz_bytes": null,
+   "sha256_raw": "0ffba5236635e27d9b572ff3ad59c6c3d34664bb6b966bc06c476947fbd3495d",
+   "sha256": "0ffba5236635e27d9b572ff3ad59c6c3d34664bb6b966bc06c476947fbd3495d",
+   "counts_by_cover": {
+    "built": 9887,
+    "other": 2435,
+    "park": 153,
+    "meadow": 5764,
+    "forest": 642
+   }
+  },
+  {
+   "file": "buildings-r-1-3-1-0.geojson",
+   "chunk": "r.1.3.1.0",
+   "bbox": [
+    30.4625,
+    59.75,
+    30.63125,
+    59.8125
+   ],
+   "n_features": 7039,
+   "bytes": 3099268,
+   "gz_bytes": null,
+   "sha256_raw": "47922529498514b91f33d0d3d0b6dc96c106c03709115413f3eff19bfc3d9897",
+   "sha256": "47922529498514b91f33d0d3d0b6dc96c106c03709115413f3eff19bfc3d9897",
+   "counts_by_cover": {
+    "other": 602,
+    "built": 6112,
+    "forest": 243,
+    "meadow": 63,
+    "park": 19
+   }
+  },
+  {
+   "file": "buildings-r-1-3-1-1.geojson",
+   "chunk": "r.1.3.1.1",
+   "bbox": [
+    30.63125,
+    59.75,
+    30.8,
+    59.8125
+   ],
+   "n_features": 6652,
+   "bytes": 2908035,
+   "gz_bytes": null,
+   "sha256_raw": "ac15438e5ec9d0ab2451ed1e749547db7f2ae499b63a7561c961069ed63c2c4a",
+   "sha256": "ac15438e5ec9d0ab2451ed1e749547db7f2ae499b63a7561c961069ed63c2c4a",
+   "counts_by_cover": {
+    "forest": 294,
+    "other": 342,
+    "park": 7,
+    "meadow": 52,
+    "built": 5957
+   }
+  },
+  {
+   "file": "buildings-r-1-3-1-2.geojson",
+   "chunk": "r.1.3.1.2",
+   "bbox": [
+    30.4625,
+    59.8125,
+    30.63125,
+    59.875
+   ],
+   "n_features": 6821,
+   "bytes": 3097393,
+   "gz_bytes": null,
+   "sha256_raw": "e3f07d1843ef03c3adf80532733e6dc8437f502d4786c98f0dace31019118fae",
+   "sha256": "e3f07d1843ef03c3adf80532733e6dc8437f502d4786c98f0dace31019118fae",
+   "counts_by_cover": {
+    "built": 5095,
+    "other": 659,
+    "park": 10,
+    "meadow": 833,
+    "forest": 224
+   }
+  },
+  {
+   "file": "buildings-r-1-3-1-3.geojson",
+   "chunk": "r.1.3.1.3",
+   "bbox": [
+    30.63125,
+    59.8125,
+    30.8,
+    59.875
+   ],
+   "n_features": 2199,
+   "bytes": 946168,
+   "gz_bytes": null,
+   "sha256_raw": "36374372ad1722275cca269137ad49aa947769ce715fe3715b5162d72bf0d16e",
+   "sha256": "36374372ad1722275cca269137ad49aa947769ce715fe3715b5162d72bf0d16e",
+   "counts_by_cover": {
+    "forest": 54,
+    "other": 77,
+    "built": 2052,
+    "meadow": 16
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-0.geojson",
+   "chunk": "r.1.3.2.0",
+   "bbox": [
+    30.125,
+    59.875,
+    30.29375,
+    59.9375
+   ],
+   "n_features": 9284,
+   "bytes": 4214271,
+   "gz_bytes": null,
+   "sha256_raw": "c947e36f5cb3312384f637b5b96ac6ce027701c5e325cd2b749f8f40dd1b68b8",
+   "sha256": "c947e36f5cb3312384f637b5b96ac6ce027701c5e325cd2b749f8f40dd1b68b8",
+   "counts_by_cover": {
+    "built": 6039,
+    "other": 995,
+    "park": 150,
+    "meadow": 1725,
+    "forest": 375
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-1-0.geojson",
+   "chunk": "r.1.3.2.1.0",
+   "bbox": [
+    30.29375,
+    59.875,
+    30.378124999999997,
+    59.90625
+   ],
+   "n_features": 5580,
+   "bytes": 2443896,
+   "gz_bytes": null,
+   "sha256_raw": "723258d573d0db83df38437325a10f1525fdda8026a149776ac175f82d6cfe8e",
+   "sha256": "723258d573d0db83df38437325a10f1525fdda8026a149776ac175f82d6cfe8e",
+   "counts_by_cover": {
+    "built": 3937,
+    "other": 545,
+    "meadow": 964,
+    "park": 41,
+    "forest": 93
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-1-1.geojson",
+   "chunk": "r.1.3.2.1.1",
+   "bbox": [
+    30.378124999999997,
+    59.875,
+    30.4625,
+    59.90625
+   ],
+   "n_features": 4557,
+   "bytes": 2068090,
+   "gz_bytes": null,
+   "sha256_raw": "b018836a5685dbc1f2c3164f81d2d63deee02ea0c0b05274d4030055094ef55e",
+   "sha256": "b018836a5685dbc1f2c3164f81d2d63deee02ea0c0b05274d4030055094ef55e",
+   "counts_by_cover": {
+    "built": 3169,
+    "other": 475,
+    "park": 43,
+    "meadow": 733,
+    "forest": 137
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-1-2.geojson",
+   "chunk": "r.1.3.2.1.2",
+   "bbox": [
+    30.29375,
+    59.90625,
+    30.378124999999997,
+    59.9375
+   ],
+   "n_features": 10613,
+   "bytes": 4976426,
+   "gz_bytes": null,
+   "sha256_raw": "26edac90d00d851e95224c135628e5f21296dca431cd79d71d2a174f16205670",
+   "sha256": "26edac90d00d851e95224c135628e5f21296dca431cd79d71d2a174f16205670",
+   "counts_by_cover": {
+    "built": 6926,
+    "park": 179,
+    "other": 1170,
+    "meadow": 2029,
+    "forest": 309
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-1-3.geojson",
+   "chunk": "r.1.3.2.1.3",
+   "bbox": [
+    30.378124999999997,
+    59.90625,
+    30.4625,
+    59.9375
+   ],
+   "n_features": 4180,
+   "bytes": 1904446,
+   "gz_bytes": null,
+   "sha256_raw": "c1519fc6071d21e312ffac56c5ad6cc1f5cb75b7e9d3bb3a67b5fd607b49c9b8",
+   "sha256": "c1519fc6071d21e312ffac56c5ad6cc1f5cb75b7e9d3bb3a67b5fd607b49c9b8",
+   "counts_by_cover": {
+    "built": 2694,
+    "park": 34,
+    "other": 516,
+    "meadow": 852,
+    "forest": 84
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-2.geojson",
+   "chunk": "r.1.3.2.2",
+   "bbox": [
+    30.125,
+    59.9375,
+    30.29375,
+    60.0
+   ],
+   "n_features": 12356,
+   "bytes": 5896410,
+   "gz_bytes": null,
+   "sha256_raw": "26a17692495361510774513d9dbbdbe1a60f55800c23d0a123209ea868d84f67",
+   "sha256": "26a17692495361510774513d9dbbdbe1a60f55800c23d0a123209ea868d84f67",
+   "counts_by_cover": {
+    "built": 7182,
+    "other": 1542,
+    "park": 173,
+    "forest": 670,
+    "meadow": 2789
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-3-0.geojson",
+   "chunk": "r.1.3.2.3.0",
+   "bbox": [
+    30.29375,
+    59.9375,
+    30.378124999999997,
+    59.96875
+   ],
+   "n_features": 6961,
+   "bytes": 3423739,
+   "gz_bytes": null,
+   "sha256_raw": "effc70c5eacd5f114174c9335ec89ab43e55e1a475122a25632d9e72c56dc73f",
+   "sha256": "effc70c5eacd5f114174c9335ec89ab43e55e1a475122a25632d9e72c56dc73f",
+   "counts_by_cover": {
+    "built": 4688,
+    "park": 145,
+    "other": 710,
+    "forest": 360,
+    "meadow": 1058
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-3-1.geojson",
+   "chunk": "r.1.3.2.3.1",
+   "bbox": [
+    30.378124999999997,
+    59.9375,
+    30.4625,
+    59.96875
+   ],
+   "n_features": 3977,
+   "bytes": 1839511,
+   "gz_bytes": null,
+   "sha256_raw": "cab6078525abfff78280adfba415f09b69b45b7003b04589d645c19067419ff7",
+   "sha256": "cab6078525abfff78280adfba415f09b69b45b7003b04589d645c19067419ff7",
+   "counts_by_cover": {
+    "built": 2667,
+    "park": 42,
+    "other": 457,
+    "meadow": 619,
+    "forest": 192
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-3-2.geojson",
+   "chunk": "r.1.3.2.3.2",
+   "bbox": [
+    30.29375,
+    59.96875,
+    30.378124999999997,
+    60.0
+   ],
+   "n_features": 5728,
+   "bytes": 2694614,
+   "gz_bytes": null,
+   "sha256_raw": "4d39ffe401bda0a92ab5809448c3e24639532d1327c4bc1a13dcb8cec362f94a",
+   "sha256": "4d39ffe401bda0a92ab5809448c3e24639532d1327c4bc1a13dcb8cec362f94a",
+   "counts_by_cover": {
+    "built": 3335,
+    "other": 801,
+    "meadow": 1338,
+    "park": 74,
+    "forest": 180
+   }
+  },
+  {
+   "file": "buildings-r-1-3-2-3-3.geojson",
+   "chunk": "r.1.3.2.3.3",
+   "bbox": [
+    30.378124999999997,
+    59.96875,
+    30.4625,
+    60.0
+   ],
+   "n_features": 3747,
+   "bytes": 1727924,
+   "gz_bytes": null,
+   "sha256_raw": "92a184e6dd8d89146dd059adbe88408a7b0f424b1f0a8a00e8152ead3b554b5b",
+   "sha256": "92a184e6dd8d89146dd059adbe88408a7b0f424b1f0a8a00e8152ead3b554b5b",
+   "counts_by_cover": {
+    "built": 2368,
+    "other": 455,
+    "park": 29,
+    "meadow": 682,
+    "forest": 213
+   }
+  },
+  {
+   "file": "buildings-r-1-3-3-0.geojson",
+   "chunk": "r.1.3.3.0",
+   "bbox": [
+    30.4625,
+    59.875,
+    30.63125,
+    59.9375
+   ],
+   "n_features": 9333,
+   "bytes": 4220730,
+   "gz_bytes": null,
+   "sha256_raw": "d28a9f08de39d5bc9118a7965c08c245883c2690454b4de8d19fb3c891d7da39",
+   "sha256": "d28a9f08de39d5bc9118a7965c08c245883c2690454b4de8d19fb3c891d7da39",
+   "counts_by_cover": {
+    "built": 4824,
+    "forest": 326,
+    "other": 1123,
+    "park": 30,
+    "meadow": 3030
+   }
+  },
+  {
+   "file": "buildings-r-1-3-3-1.geojson",
+   "chunk": "r.1.3.3.1",
+   "bbox": [
+    30.63125,
+    59.875,
+    30.8,
+    59.9375
+   ],
+   "n_features": 7873,
+   "bytes": 3149314,
+   "gz_bytes": null,
+   "sha256_raw": "cc54ee88a127b65cfde36edf956554fe15de9f68c6e7148d29e01223986dd2f3",
+   "sha256": "cc54ee88a127b65cfde36edf956554fe15de9f68c6e7148d29e01223986dd2f3",
+   "counts_by_cover": {
+    "forest": 175,
+    "meadow": 50,
+    "other": 312,
+    "built": 7335,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-1-3-3-2.geojson",
+   "chunk": "r.1.3.3.2",
+   "bbox": [
+    30.4625,
+    59.9375,
+    30.63125,
+    60.0
+   ],
+   "n_features": 8719,
+   "bytes": 3901990,
+   "gz_bytes": null,
+   "sha256_raw": "62d2b37d95ef55fca64de99d7a68578204792edeb2405ca4274a53a8927d690a",
+   "sha256": "62d2b37d95ef55fca64de99d7a68578204792edeb2405ca4274a53a8927d690a",
+   "counts_by_cover": {
+    "built": 6524,
+    "other": 889,
+    "meadow": 856,
+    "forest": 429,
+    "park": 21
+   }
+  },
+  {
+   "file": "buildings-r-1-3-3-3.geojson",
+   "chunk": "r.1.3.3.3",
+   "bbox": [
+    30.63125,
+    59.9375,
+    30.8,
+    60.0
+   ],
+   "n_features": 5880,
+   "bytes": 2571625,
+   "gz_bytes": null,
+   "sha256_raw": "269d67d9f7b5c56492609f06cd7928a366ab624b9af1af6b73d809b49819487f",
+   "sha256": "269d67d9f7b5c56492609f06cd7928a366ab624b9af1af6b73d809b49819487f",
+   "counts_by_cover": {
+    "built": 5071,
+    "other": 291,
+    "meadow": 205,
+    "forest": 308,
+    "park": 5
+   }
+  },
+  {
+   "file": "buildings-r-2-0.geojson",
+   "chunk": "r.2.0",
+   "bbox": [
+    28.1,
+    60.0,
+    28.775000000000002,
+    60.25
+   ],
+   "n_features": 106,
+   "bytes": 77256,
+   "gz_bytes": null,
+   "sha256_raw": "2afbcb742b7f98ff4b88a0df99361dd1cfd317defe375ab1164ff9d57019b25b",
+   "sha256": "2afbcb742b7f98ff4b88a0df99361dd1cfd317defe375ab1164ff9d57019b25b",
+   "counts_by_cover": {
+    "park": 1,
+    "forest": 69,
+    "built": 34,
+    "other": 2
+   }
+  },
+  {
+   "file": "buildings-r-2-1.geojson",
+   "chunk": "r.2.1",
+   "bbox": [
+    28.775000000000002,
+    60.0,
+    29.450000000000003,
+    60.25
+   ],
+   "n_features": 8521,
+   "bytes": 3752213,
+   "gz_bytes": null,
+   "sha256_raw": "1d46b4467eab2b4858413f00601f635c49ca8c6d3e27b616c31b7b8f5f3081be",
+   "sha256": "1d46b4467eab2b4858413f00601f635c49ca8c6d3e27b616c31b7b8f5f3081be",
+   "counts_by_cover": {
+    "built": 7871,
+    "forest": 311,
+    "other": 271,
+    "meadow": 67,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-2-2.geojson",
+   "chunk": "r.2.2",
+   "bbox": [
+    28.1,
+    60.25,
+    28.775000000000002,
+    60.5
+   ],
+   "n_features": 6737,
+   "bytes": 3030350,
+   "gz_bytes": null,
+   "sha256_raw": "a1d1ce7b4c9332d1a357f53d068d3e449fab28c6632eb5c72f818574d80d627b",
+   "sha256": "a1d1ce7b4c9332d1a357f53d068d3e449fab28c6632eb5c72f818574d80d627b",
+   "counts_by_cover": {
+    "forest": 252,
+    "other": 215,
+    "built": 6254,
+    "park": 5,
+    "meadow": 11
+   }
+  },
+  {
+   "file": "buildings-r-2-3.geojson",
+   "chunk": "r.2.3",
+   "bbox": [
+    28.775000000000002,
+    60.25,
+    29.450000000000003,
+    60.5
+   ],
+   "n_features": 15438,
+   "bytes": 7719956,
+   "gz_bytes": null,
+   "sha256_raw": "1e8f193af627b4db39a4e37feac77cff77886035fc82c26bc76447e148c8116a",
+   "sha256": "1e8f193af627b4db39a4e37feac77cff77886035fc82c26bc76447e148c8116a",
+   "counts_by_cover": {
+    "park": 4,
+    "forest": 1335,
+    "other": 745,
+    "built": 13230,
+    "meadow": 124
+   }
+  },
+  {
+   "file": "buildings-r-3-0-0.geojson",
+   "chunk": "r.3.0.0",
+   "bbox": [
+    29.450000000000003,
+    60.0,
+    29.7875,
+    60.125
+   ],
+   "n_features": 788,
+   "bytes": 419097,
+   "gz_bytes": null,
+   "sha256_raw": "e10f10d15bba277c3686eeb033a383f5a8a1e40778c9a147add88609e2f7d028",
+   "sha256": "e10f10d15bba277c3686eeb033a383f5a8a1e40778c9a147add88609e2f7d028",
+   "counts_by_cover": {
+    "other": 112,
+    "forest": 87,
+    "built": 558,
+    "meadow": 25,
+    "park": 6
+   }
+  },
+  {
+   "file": "buildings-r-3-0-1.geojson",
+   "chunk": "r.3.0.1",
+   "bbox": [
+    29.7875,
+    60.0,
+    30.125,
+    60.125
+   ],
+   "n_features": 10060,
+   "bytes": 4458703,
+   "gz_bytes": null,
+   "sha256_raw": "3701e526cab2b1a680b77c13df690fdc1b010ec80965c69dc29daf444256b777",
+   "sha256": "3701e526cab2b1a680b77c13df690fdc1b010ec80965c69dc29daf444256b777",
+   "counts_by_cover": {
+    "forest": 600,
+    "other": 573,
+    "built": 8730,
+    "meadow": 112,
+    "park": 45
+   }
+  },
+  {
+   "file": "buildings-r-3-0-2.geojson",
+   "chunk": "r.3.0.2",
+   "bbox": [
+    29.450000000000003,
+    60.125,
+    29.7875,
+    60.25
+   ],
+   "n_features": 10956,
+   "bytes": 4835393,
+   "gz_bytes": null,
+   "sha256_raw": "2be6191e7c60fae6b87717925d7480b42fbcd822d6c2ab3f776edfcce72c3611",
+   "sha256": "2be6191e7c60fae6b87717925d7480b42fbcd822d6c2ab3f776edfcce72c3611",
+   "counts_by_cover": {
+    "forest": 706,
+    "built": 9706,
+    "other": 485,
+    "park": 25,
+    "meadow": 34
+   }
+  },
+  {
+   "file": "buildings-r-3-0-3-0.geojson",
+   "chunk": "r.3.0.3.0",
+   "bbox": [
+    29.7875,
+    60.125,
+    29.95625,
+    60.1875
+   ],
+   "n_features": 3570,
+   "bytes": 1577323,
+   "gz_bytes": null,
+   "sha256_raw": "38e63a058621dd20be57bb7864921eddcd998e85ba218d1b24f53a0c39e64c9c",
+   "sha256": "38e63a058621dd20be57bb7864921eddcd998e85ba218d1b24f53a0c39e64c9c",
+   "counts_by_cover": {
+    "forest": 165,
+    "other": 113,
+    "built": 3217,
+    "meadow": 68,
+    "park": 7
+   }
+  },
+  {
+   "file": "buildings-r-3-0-3-1.geojson",
+   "chunk": "r.3.0.3.1",
+   "bbox": [
+    29.95625,
+    60.125,
+    30.125,
+    60.1875
+   ],
+   "n_features": 17341,
+   "bytes": 6807100,
+   "gz_bytes": null,
+   "sha256_raw": "ae1af2534876c81f4fc1a92c29f4af33f57c32a0d5007087e852a075a1556797",
+   "sha256": "ae1af2534876c81f4fc1a92c29f4af33f57c32a0d5007087e852a075a1556797",
+   "counts_by_cover": {
+    "forest": 201,
+    "other": 177,
+    "meadow": 79,
+    "park": 9,
+    "built": 16875
+   }
+  },
+  {
+   "file": "buildings-r-3-0-3-2.geojson",
+   "chunk": "r.3.0.3.2",
+   "bbox": [
+    29.7875,
+    60.1875,
+    29.95625,
+    60.25
+   ],
+   "n_features": 4464,
+   "bytes": 1940277,
+   "gz_bytes": null,
+   "sha256_raw": "79e6e3b0aee5e6cf4459f55abe03cb255775daa002a8637c04324c83c55fae34",
+   "sha256": "79e6e3b0aee5e6cf4459f55abe03cb255775daa002a8637c04324c83c55fae34",
+   "counts_by_cover": {
+    "forest": 184,
+    "park": 5,
+    "other": 95,
+    "meadow": 20,
+    "built": 4160
+   }
+  },
+  {
+   "file": "buildings-r-3-0-3-3.geojson",
+   "chunk": "r.3.0.3.3",
+   "bbox": [
+    29.95625,
+    60.1875,
+    30.125,
+    60.25
+   ],
+   "n_features": 6360,
+   "bytes": 2522382,
+   "gz_bytes": null,
+   "sha256_raw": "8441ffa3424495402923f1a806f78bd7b15de3f3bfe0a060e8c3f5a7fbf67274",
+   "sha256": "8441ffa3424495402923f1a806f78bd7b15de3f3bfe0a060e8c3f5a7fbf67274",
+   "counts_by_cover": {
+    "forest": 72,
+    "other": 93,
+    "built": 6182,
+    "meadow": 11,
+    "park": 2
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-0.geojson",
+   "chunk": "r.3.1.0.0",
+   "bbox": [
+    30.125,
+    60.0,
+    30.29375,
+    60.0625
+   ],
+   "n_features": 8837,
+   "bytes": 4439548,
+   "gz_bytes": null,
+   "sha256_raw": "fc2ecccfb70935c7ca7391ec90dd3bbb0e5507e225b5f875f3c2dfb237c0e36e",
+   "sha256": "fc2ecccfb70935c7ca7391ec90dd3bbb0e5507e225b5f875f3c2dfb237c0e36e",
+   "counts_by_cover": {
+    "built": 5232,
+    "forest": 359,
+    "other": 1276,
+    "meadow": 1920,
+    "park": 50
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-1-0.geojson",
+   "chunk": "r.3.1.0.1.0",
+   "bbox": [
+    30.29375,
+    60.0,
+    30.378124999999997,
+    60.03125
+   ],
+   "n_features": 4816,
+   "bytes": 2365343,
+   "gz_bytes": null,
+   "sha256_raw": "81075de729ef07280d42469e72af389f32d07adb08932532b5155dc235e6cca7",
+   "sha256": "81075de729ef07280d42469e72af389f32d07adb08932532b5155dc235e6cca7",
+   "counts_by_cover": {
+    "built": 2790,
+    "other": 698,
+    "meadow": 804,
+    "forest": 468,
+    "park": 56
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-1-1.geojson",
+   "chunk": "r.3.1.0.1.1",
+   "bbox": [
+    30.378124999999997,
+    60.0,
+    30.4625,
+    60.03125
+   ],
+   "n_features": 4165,
+   "bytes": 1957484,
+   "gz_bytes": null,
+   "sha256_raw": "42dbc9fe70be8b6f1dbcaf76488aa8b0cabc7ae570caac9e4de1e7f1fbf1fe61",
+   "sha256": "42dbc9fe70be8b6f1dbcaf76488aa8b0cabc7ae570caac9e4de1e7f1fbf1fe61",
+   "counts_by_cover": {
+    "built": 2278,
+    "forest": 400,
+    "other": 568,
+    "park": 36,
+    "meadow": 883
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-1-2.geojson",
+   "chunk": "r.3.1.0.1.2",
+   "bbox": [
+    30.29375,
+    60.03125,
+    30.378124999999997,
+    60.0625
+   ],
+   "n_features": 5641,
+   "bytes": 2671568,
+   "gz_bytes": null,
+   "sha256_raw": "f1fce87c600e27210783828acbcb76e4239cf07c3ef9e5d78372349ecf193665",
+   "sha256": "f1fce87c600e27210783828acbcb76e4239cf07c3ef9e5d78372349ecf193665",
+   "counts_by_cover": {
+    "built": 3341,
+    "forest": 326,
+    "park": 29,
+    "other": 726,
+    "meadow": 1219
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-1-3.geojson",
+   "chunk": "r.3.1.0.1.3",
+   "bbox": [
+    30.378124999999997,
+    60.03125,
+    30.4625,
+    60.0625
+   ],
+   "n_features": 5408,
+   "bytes": 2483282,
+   "gz_bytes": null,
+   "sha256_raw": "4d274fb63c78930ebc64c5c6eafb5d6e927f3ff788b685fe411240cc08494fea",
+   "sha256": "4d274fb63c78930ebc64c5c6eafb5d6e927f3ff788b685fe411240cc08494fea",
+   "counts_by_cover": {
+    "built": 2800,
+    "other": 913,
+    "forest": 167,
+    "park": 9,
+    "meadow": 1519
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-2.geojson",
+   "chunk": "r.3.1.0.2",
+   "bbox": [
+    30.125,
+    60.0625,
+    30.29375,
+    60.125
+   ],
+   "n_features": 11496,
+   "bytes": 4733885,
+   "gz_bytes": null,
+   "sha256_raw": "ee54e41a8c32838fe60b83b8d801c997e9b381b1a10bbf50a05d5537372f547f",
+   "sha256": "ee54e41a8c32838fe60b83b8d801c997e9b381b1a10bbf50a05d5537372f547f",
+   "counts_by_cover": {
+    "forest": 315,
+    "built": 10552,
+    "other": 541,
+    "meadow": 78,
+    "park": 10
+   }
+  },
+  {
+   "file": "buildings-r-3-1-0-3.geojson",
+   "chunk": "r.3.1.0.3",
+   "bbox": [
+    30.29375,
+    60.0625,
+    30.4625,
+    60.125
+   ],
+   "n_features": 10047,
+   "bytes": 4508912,
+   "gz_bytes": null,
+   "sha256_raw": "81b5f4650f3075f863e010f26f1780f462c53381070a257df26c36598ae6bbf2",
+   "sha256": "81b5f4650f3075f863e010f26f1780f462c53381070a257df26c36598ae6bbf2",
+   "counts_by_cover": {
+    "built": 8033,
+    "meadow": 655,
+    "other": 846,
+    "forest": 505,
+    "park": 8
+   }
+  },
+  {
+   "file": "buildings-r-3-1-1-0.geojson",
+   "chunk": "r.3.1.1.0",
+   "bbox": [
+    30.4625,
+    60.0,
+    30.63125,
+    60.0625
+   ],
+   "n_features": 5259,
+   "bytes": 2313925,
+   "gz_bytes": null,
+   "sha256_raw": "5d61f50af3221e54ea0e3005bc0f9304244aed66c062f6000fec74da0a3aa72d",
+   "sha256": "5d61f50af3221e54ea0e3005bc0f9304244aed66c062f6000fec74da0a3aa72d",
+   "counts_by_cover": {
+    "built": 4297,
+    "forest": 241,
+    "other": 499,
+    "meadow": 216,
+    "park": 6
+   }
+  },
+  {
+   "file": "buildings-r-3-1-1-1.geojson",
+   "chunk": "r.3.1.1.1",
+   "bbox": [
+    30.63125,
+    60.0,
+    30.8,
+    60.0625
+   ],
+   "n_features": 13978,
+   "bytes": 5596782,
+   "gz_bytes": null,
+   "sha256_raw": "d0339b1352a9a48b899d113a7df6adf7e3ecd7e637a37e920b8045c24070355f",
+   "sha256": "d0339b1352a9a48b899d113a7df6adf7e3ecd7e637a37e920b8045c24070355f",
+   "counts_by_cover": {
+    "other": 662,
+    "forest": 262,
+    "built": 12842,
+    "meadow": 198,
+    "park": 14
+   }
+  },
+  {
+   "file": "buildings-r-3-1-1-2.geojson",
+   "chunk": "r.3.1.1.2",
+   "bbox": [
+    30.4625,
+    60.0625,
+    30.63125,
+    60.125
+   ],
+   "n_features": 2659,
+   "bytes": 1532898,
+   "gz_bytes": null,
+   "sha256_raw": "29c72f2d48a5cf59a0df6e7cd60e82cd55df1c631c900394aae2ff48cbe831f4",
+   "sha256": "29c72f2d48a5cf59a0df6e7cd60e82cd55df1c631c900394aae2ff48cbe831f4",
+   "counts_by_cover": {
+    "other": 321,
+    "forest": 346,
+    "built": 1941,
+    "meadow": 50,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-3-1-1-3.geojson",
+   "chunk": "r.3.1.1.3",
+   "bbox": [
+    30.63125,
+    60.0625,
+    30.8,
+    60.125
+   ],
+   "n_features": 2615,
+   "bytes": 1073155,
+   "gz_bytes": null,
+   "sha256_raw": "bc71dc2f97dca7df6130c492832734e3bd5f3f4f294614f68b62b69b5a6f4ea5",
+   "sha256": "bc71dc2f97dca7df6130c492832734e3bd5f3f4f294614f68b62b69b5a6f4ea5",
+   "counts_by_cover": {
+    "meadow": 14,
+    "forest": 92,
+    "other": 199,
+    "built": 2310
+   }
+  },
+  {
+   "file": "buildings-r-3-1-2-0.geojson",
+   "chunk": "r.3.1.2.0",
+   "bbox": [
+    30.125,
+    60.125,
+    30.29375,
+    60.1875
+   ],
+   "n_features": 7034,
+   "bytes": 2965702,
+   "gz_bytes": null,
+   "sha256_raw": "d81a57a4348251e94ef882f067023e78a311a2655be8f646daa35e72d2b6f58d",
+   "sha256": "d81a57a4348251e94ef882f067023e78a311a2655be8f646daa35e72d2b6f58d",
+   "counts_by_cover": {
+    "forest": 294,
+    "other": 423,
+    "built": 6291,
+    "meadow": 23,
+    "park": 3
+   }
+  },
+  {
+   "file": "buildings-r-3-1-2-1.geojson",
+   "chunk": "r.3.1.2.1",
+   "bbox": [
+    30.29375,
+    60.125,
+    30.4625,
+    60.1875
+   ],
+   "n_features": 5735,
+   "bytes": 2512181,
+   "gz_bytes": null,
+   "sha256_raw": "5371be857e093efca29491f741c692c2c6086086dabf10b85819ecf809b723ff",
+   "sha256": "5371be857e093efca29491f741c692c2c6086086dabf10b85819ecf809b723ff",
+   "counts_by_cover": {
+    "other": 239,
+    "forest": 281,
+    "built": 5131,
+    "meadow": 80,
+    "park": 4
+   }
+  },
+  {
+   "file": "buildings-r-3-1-2-2.geojson",
+   "chunk": "r.3.1.2.2",
+   "bbox": [
+    30.125,
+    60.1875,
+    30.29375,
+    60.25
+   ],
+   "n_features": 4250,
+   "bytes": 1717753,
+   "gz_bytes": null,
+   "sha256_raw": "115520e3fef2d742f450c54e15cb97f2fad1c7b0993eae0f3a2acd9e053f9e35",
+   "sha256": "115520e3fef2d742f450c54e15cb97f2fad1c7b0993eae0f3a2acd9e053f9e35",
+   "counts_by_cover": {
+    "forest": 48,
+    "other": 53,
+    "built": 4148,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-3-1-2-3.geojson",
+   "chunk": "r.3.1.2.3",
+   "bbox": [
+    30.29375,
+    60.1875,
+    30.4625,
+    60.25
+   ],
+   "n_features": 4185,
+   "bytes": 1762187,
+   "gz_bytes": null,
+   "sha256_raw": "df24aa99f0c00c1d4e153840dff30eb290da8de27dd511e205898eee9343f314",
+   "sha256": "df24aa99f0c00c1d4e153840dff30eb290da8de27dd511e205898eee9343f314",
+   "counts_by_cover": {
+    "forest": 294,
+    "other": 111,
+    "built": 3746,
+    "meadow": 34
+   }
+  },
+  {
+   "file": "buildings-r-3-1-3.geojson",
+   "chunk": "r.3.1.3",
+   "bbox": [
+    30.4625,
+    60.125,
+    30.8,
+    60.25
+   ],
+   "n_features": 10942,
+   "bytes": 5178507,
+   "gz_bytes": null,
+   "sha256_raw": "7438815174df826522b024c4667b5b61f98e48e8e1e5b5549c311738277a1725",
+   "sha256": "7438815174df826522b024c4667b5b61f98e48e8e1e5b5549c311738277a1725",
+   "counts_by_cover": {
+    "forest": 654,
+    "other": 419,
+    "built": 9835,
+    "park": 9,
+    "meadow": 25
+   }
+  },
+  {
+   "file": "buildings-r-3-2-0.geojson",
+   "chunk": "r.3.2.0",
+   "bbox": [
+    29.450000000000003,
+    60.25,
+    29.7875,
+    60.375
+   ],
+   "n_features": 18027,
+   "bytes": 7586342,
+   "gz_bytes": null,
+   "sha256_raw": "1a01d316618746e59add5d463dcdaaef856ce4332a144b0628ab80b1183cadec",
+   "sha256": "1a01d316618746e59add5d463dcdaaef856ce4332a144b0628ab80b1183cadec",
+   "counts_by_cover": {
+    "other": 762,
+    "forest": 589,
+    "meadow": 49,
+    "built": 16625,
+    "park": 2
+   }
+  },
+  {
+   "file": "buildings-r-3-2-1.geojson",
+   "chunk": "r.3.2.1",
+   "bbox": [
+    29.7875,
+    60.25,
+    30.125,
+    60.375
+   ],
+   "n_features": 3350,
+   "bytes": 1997434,
+   "gz_bytes": null,
+   "sha256_raw": "e37fdec8b92a4d2ae4d009db941d168753f18457531e99aa6201582c442a1430",
+   "sha256": "e37fdec8b92a4d2ae4d009db941d168753f18457531e99aa6201582c442a1430",
+   "counts_by_cover": {
+    "forest": 419,
+    "other": 156,
+    "meadow": 8,
+    "park": 1,
+    "built": 2766
+   }
+  },
+  {
+   "file": "buildings-r-3-2-2.geojson",
+   "chunk": "r.3.2.2",
+   "bbox": [
+    29.450000000000003,
+    60.375,
+    29.7875,
+    60.5
+   ],
+   "n_features": 4334,
+   "bytes": 2016798,
+   "gz_bytes": null,
+   "sha256_raw": "ce8e8c5dd12f239fb52237a7f4251987806ee29006d3e699147d2fffb36d9eff",
+   "sha256": "ce8e8c5dd12f239fb52237a7f4251987806ee29006d3e699147d2fffb36d9eff",
+   "counts_by_cover": {
+    "forest": 317,
+    "other": 156,
+    "meadow": 27,
+    "built": 3834
+   }
+  },
+  {
+   "file": "buildings-r-3-2-3.geojson",
+   "chunk": "r.3.2.3",
+   "bbox": [
+    29.7875,
+    60.375,
+    30.125,
+    60.5
+   ],
+   "n_features": 556,
+   "bytes": 682051,
+   "gz_bytes": null,
+   "sha256_raw": "7ab0abac965dbdacc05654ae0dbb33573f8dbf20d920a41f83951f45f0ab8345",
+   "sha256": "7ab0abac965dbdacc05654ae0dbb33573f8dbf20d920a41f83951f45f0ab8345",
+   "counts_by_cover": {
+    "forest": 166,
+    "other": 91,
+    "meadow": 37,
+    "built": 262
+   }
+  },
+  {
+   "file": "buildings-r-3-3-0.geojson",
+   "chunk": "r.3.3.0",
+   "bbox": [
+    30.125,
+    60.25,
+    30.4625,
+    60.375
+   ],
+   "n_features": 13924,
+   "bytes": 5938704,
+   "gz_bytes": null,
+   "sha256_raw": "0fff37ba04a5eb009fb0ac07f8ab6e6a628d3433c75f0d48b5dc3b086002cfae",
+   "sha256": "0fff37ba04a5eb009fb0ac07f8ab6e6a628d3433c75f0d48b5dc3b086002cfae",
+   "counts_by_cover": {
+    "other": 387,
+    "forest": 599,
+    "built": 12910,
+    "meadow": 26,
+    "park": 2
+   }
+  },
+  {
+   "file": "buildings-r-3-3-1.geojson",
+   "chunk": "r.3.3.1",
+   "bbox": [
+    30.4625,
+    60.25,
+    30.8,
+    60.375
+   ],
+   "n_features": 3649,
+   "bytes": 1661210,
+   "gz_bytes": null,
+   "sha256_raw": "c581c9486b5e8a82e4df0605305cd07637ecbf46ec981c6f7e5a1c29eb2408c5",
+   "sha256": "c581c9486b5e8a82e4df0605305cd07637ecbf46ec981c6f7e5a1c29eb2408c5",
+   "counts_by_cover": {
+    "other": 195,
+    "forest": 211,
+    "meadow": 7,
+    "built": 3236
+   }
+  },
+  {
+   "file": "buildings-r-3-3-2.geojson",
+   "chunk": "r.3.3.2",
+   "bbox": [
+    30.125,
+    60.375,
+    30.4625,
+    60.5
+   ],
+   "n_features": 9762,
+   "bytes": 4274581,
+   "gz_bytes": null,
+   "sha256_raw": "c9a38e973cb6c80c42b5a3c8faf4b59469375e8ce8084089b3abf3aa2390edcb",
+   "sha256": "c9a38e973cb6c80c42b5a3c8faf4b59469375e8ce8084089b3abf3aa2390edcb",
+   "counts_by_cover": {
+    "forest": 307,
+    "other": 272,
+    "built": 9176,
+    "meadow": 6,
+    "park": 1
+   }
+  },
+  {
+   "file": "buildings-r-3-3-3.geojson",
+   "chunk": "r.3.3.3",
+   "bbox": [
+    30.4625,
+    60.375,
+    30.8,
+    60.5
+   ],
+   "n_features": 425,
+   "bytes": 648787,
+   "gz_bytes": null,
+   "sha256_raw": "87bc3074b2eb98d03365d44567ef3d70f50d1e486c3516d54f3ed57e5c3a8a06",
+   "sha256": "87bc3074b2eb98d03365d44567ef3d70f50d1e486c3516d54f3ed57e5c3a8a06",
+   "counts_by_cover": {
+    "forest": 117,
+    "other": 49,
+    "built": 258,
+    "meadow": 1
+   }
+  }
+ ],
+ "chunks_by_level": {
+  "l1": [
+   {
+    "file": "buildings-r-0.geojson.gz",
+    "chunk": "r.0",
+    "bbox": [
+     28.1,
+     59.5,
+     29.450000000000003,
+     60.0
+    ],
+    "n_features": 7272,
+    "bytes": 4667019,
+    "gz_bytes": 874878,
+    "sha256_raw": "524544f1b7d0da497c35dba3d0ad952582ee133a92e21a88645ec8bbd28445ef",
+    "sha256": "418d0207b43d88a76c9b7774fdf25b83042a46b4daf32ab691fe3ac8a319f13d",
+    "counts_by_cover": {
+     "built": 3544,
+     "forest": 1479,
+     "park": 46,
+     "other": 1600,
+     "meadow": 603
+    }
+   },
+   {
+    "file": "buildings-r-1-0.geojson.gz",
+    "chunk": "r.1.0",
+    "bbox": [
+     29.450000000000003,
+     59.5,
+     30.125,
+     59.75
+    ],
+    "n_features": 9760,
+    "bytes": 5408319,
+    "gz_bytes": 906067,
+    "sha256_raw": "38ae7b58a0726a57cecf285cf5c2107419711028474b3f753a55db83a98c52db",
+    "sha256": "a508087c6e4d1285594c74944c7bd6b6e53f7942d57a0a0b57b35ba8f1d1b429",
+    "counts_by_cover": {
+     "forest": 2010,
+     "built": 4548,
+     "other": 2795,
+     "park": 43,
+     "meadow": 364
+    }
+   },
+   {
+    "file": "buildings-r-1-1-0.geojson.gz",
+    "chunk": "r.1.1.0",
+    "bbox": [
+     30.125,
+     59.5,
+     30.4625,
+     59.625
+    ],
+    "n_features": 3470,
+    "bytes": 1576837,
+    "gz_bytes": 218378,
+    "sha256_raw": "c762607dd1bfa7d91ff1bb62338f53671e98433e687d62738b7f5606ec58ac5d",
+    "sha256": "3bfad24f0b3bf9e07574cac3eac9d5bc4a4f09516cb339549cb80992f457a5ca",
+    "counts_by_cover": {
+     "built": 1931,
+     "forest": 370,
+     "other": 755,
+     "meadow": 406,
+     "park": 8
+    }
+   },
+   {
+    "file": "buildings-r-1-1-1.geojson.gz",
+    "chunk": "r.1.1.1",
+    "bbox": [
+     30.4625,
+     59.5,
+     30.8,
+     59.625
+    ],
+    "n_features": 855,
+    "bytes": 514544,
+    "gz_bytes": 90034,
+    "sha256_raw": "8ee4b63b1f7e9b5dac62ac29c7d09ec9ffb826005b806c757a8b78f4718f7b7b",
+    "sha256": "5eb71b7a4cc2eb3c9506779e22a5db6633351d04e1878838e78f446fe62ce047",
+    "counts_by_cover": {
+     "forest": 265,
+     "other": 190,
+     "meadow": 41,
+     "built": 358,
+     "park": 1
+    }
+   },
+   {
+    "file": "buildings-r-1-1-2.geojson.gz",
+    "chunk": "r.1.1.2",
+    "bbox": [
+     30.125,
+     59.625,
+     30.4625,
+     59.75
+    ],
+    "n_features": 10390,
+    "bytes": 4799253,
+    "gz_bytes": 650804,
+    "sha256_raw": "8ee23d63286620343eba6a16b9b66c96713eb6bdac48ae547b1bc89eba9e7a6b",
+    "sha256": "4ea738881e99b4ada9342994e9e1a223abfa8a4c67a530ee6a457612878294ba",
+    "counts_by_cover": {
+     "built": 3675,
+     "forest": 1486,
+     "other": 2794,
+     "park": 137,
+     "meadow": 2298
+    }
+   },
+   {
+    "file": "buildings-r-1-1-3.geojson.gz",
+    "chunk": "r.1.1.3",
+    "bbox": [
+     30.4625,
+     59.625,
+     30.8,
+     59.75
+    ],
+    "n_features": 8309,
+    "bytes": 3935172,
+    "gz_bytes": 547614,
+    "sha256_raw": "083243249cd6039f5283436953c63d7ae7f04c8ea5d24ea73d6e072aa19c3ee8",
+    "sha256": "74cda24b217e622bde445779635523790cda4218ea65ca6cab7e161903179bf3",
+    "counts_by_cover": {
+     "forest": 1244,
+     "built": 3207,
+     "park": 53,
+     "other": 1819,
+     "meadow": 1986
+    }
+   },
+   {
+    "file": "buildings-r-1-2.geojson.gz",
+    "chunk": "r.1.2",
+    "bbox": [
+     29.450000000000003,
+     59.75,
+     30.125,
+     60.0
+    ],
+    "n_features": 15986,
+    "bytes": 7313788,
+    "gz_bytes": 1014351,
+    "sha256_raw": "065e9be4a03a7357faee4474ab2ec6195a84beb8c162de02b08030960e25b58c",
+    "sha256": "19f33f05f93fec865f3847f5c604fc82f64f89624ecdb845923d5515e5074431",
+    "counts_by_cover": {
+     "built": 9115,
+     "park": 147,
+     "other": 2706,
+     "forest": 1676,
+     "meadow": 2342
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-0.geojson.gz",
+    "chunk": "r.1.3.0.0",
+    "bbox": [
+     30.125,
+     59.75,
+     30.29375,
+     59.8125
+    ],
+    "n_features": 3591,
+    "bytes": 1483550,
+    "gz_bytes": 178281,
+    "sha256_raw": "45c2c2e32526ae9e83fb7dc7d9dc9d7efd6cedf91388d6393a0220aa4e355755",
+    "sha256": "050418f5e9c7d29d3c8a9a5c721c8e0d5633001029c90af97b8a1222cad7ef73",
+    "counts_by_cover": {
+     "built": 2710,
+     "other": 445,
+     "park": 2,
+     "meadow": 142,
+     "forest": 292
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-1.geojson.gz",
+    "chunk": "r.1.3.0.1",
+    "bbox": [
+     30.29375,
+     59.75,
+     30.4625,
+     59.8125
+    ],
+    "n_features": 2215,
+    "bytes": 965529,
+    "gz_bytes": 129883,
+    "sha256_raw": "087079bbe93022bffd4ebe633a9b9f10a0ee0601dd9fe651747519226bbf7964",
+    "sha256": "e6781bfef0ffa5810f887efa556ef6be80d134e0d7a47b48cf98bcf249af704f",
+    "counts_by_cover": {
+     "built": 1437,
+     "other": 505,
+     "meadow": 110,
+     "forest": 157,
+     "park": 6
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-2.geojson.gz",
+    "chunk": "r.1.3.0.2",
+    "bbox": [
+     30.125,
+     59.8125,
+     30.29375,
+     59.875
+    ],
+    "n_features": 14202,
+    "bytes": 5743009,
+    "gz_bytes": 641740,
+    "sha256_raw": "f01f80aaaecb74d305782e23b4f689059806f8cbdba20559690805db13301c35",
+    "sha256": "e76eaf3d0320d94dffcd4ce5bec447f24421ac59462c9fa1631b07213752e43e",
+    "counts_by_cover": {
+     "built": 8163,
+     "other": 1589,
+     "forest": 1153,
+     "park": 72,
+     "meadow": 3225
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-3.geojson.gz",
+    "chunk": "r.1.3.0.3",
+    "bbox": [
+     30.29375,
+     59.8125,
+     30.4625,
+     59.875
+    ],
+    "n_features": 18876,
+    "bytes": 7532835,
+    "gz_bytes": 835437,
+    "sha256_raw": "0a01662fab7b8c358080f14d2e677599b0c8acb7c721d00e9138907a54fe8b6a",
+    "sha256": "bd329c24243260d37a5ff0a75ccc91b12d358fe7102c4538ab43c413e9099e3b",
+    "counts_by_cover": {
+     "built": 9885,
+     "other": 2433,
+     "park": 153,
+     "meadow": 5765,
+     "forest": 640
+    }
+   },
+   {
+    "file": "buildings-r-1-3-1.geojson.gz",
+    "chunk": "r.1.3.1",
+    "bbox": [
+     30.4625,
+     59.75,
+     30.8,
+     59.875
+    ],
+    "n_features": 16331,
+    "bytes": 6779811,
+    "gz_bytes": 804440,
+    "sha256_raw": "0e700fe839134813d66d6c58b2e190c4e23eef8edbe736a0e9322c7cf12e38aa",
+    "sha256": "d1511ced2360ef1313d008edaa085d0e69cdac0e8719cceddc5436f3d91eb5e5",
+    "counts_by_cover": {
+     "built": 12834,
+     "other": 1681,
+     "park": 36,
+     "forest": 816,
+     "meadow": 964
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-0.geojson.gz",
+    "chunk": "r.1.3.2.0",
+    "bbox": [
+     30.125,
+     59.875,
+     30.29375,
+     59.9375
+    ],
+    "n_features": 9282,
+    "bytes": 3750214,
+    "gz_bytes": 428824,
+    "sha256_raw": "ecd3e9ad1d7bf5d560d4ba351fdc0fca3a0ce37be123a09b3209b34730fc8429",
+    "sha256": "a57b2c47f58531ed9c2f21b700f9d88f02a8c91de01f0a08a574a7f08221af2b",
+    "counts_by_cover": {
+     "built": 6038,
+     "other": 995,
+     "park": 149,
+     "meadow": 1726,
+     "forest": 374
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-0.geojson.gz",
+    "chunk": "r.1.3.2.1.0",
+    "bbox": [
+     30.29375,
+     59.875,
+     30.378124999999997,
+     59.90625
+    ],
+    "n_features": 5583,
+    "bytes": 2214628,
+    "gz_bytes": 244358,
+    "sha256_raw": "72966f1d2b01312599a0ffc769383004125260c43d0d7a458ccadeddfee6d58e",
+    "sha256": "14f9a0246b3c745d904a2748ef03e3938741e068b27dae43940760963c444c74",
+    "counts_by_cover": {
+     "built": 3938,
+     "other": 545,
+     "meadow": 965,
+     "park": 41,
+     "forest": 94
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-1.geojson.gz",
+    "chunk": "r.1.3.2.1.1",
+    "bbox": [
+     30.378124999999997,
+     59.875,
+     30.4625,
+     59.90625
+    ],
+    "n_features": 4556,
+    "bytes": 1817618,
+    "gz_bytes": 205523,
+    "sha256_raw": "9ab601d5729d5240a694ba3d251e03e9f880e0a8d89a4743778147e318757bb3",
+    "sha256": "0823eb31f0c96b73a2a7473900a345b473b5137ccfd8636737b95d9708501bc1",
+    "counts_by_cover": {
+     "built": 3168,
+     "other": 476,
+     "park": 43,
+     "meadow": 731,
+     "forest": 138
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-2.geojson.gz",
+    "chunk": "r.1.3.2.1.2",
+    "bbox": [
+     30.29375,
+     59.90625,
+     30.378124999999997,
+     59.9375
+    ],
+    "n_features": 10614,
+    "bytes": 4401988,
+    "gz_bytes": 509600,
+    "sha256_raw": "caaca5c2f5d38b49c7fcfc1f5c5ea147d3573d077d0ab3c989d1dbf8fdd617b8",
+    "sha256": "6f5296fe326cdf7e8d62fbaae1961cd8e94b2144dabad4e9df3732da02a43b34",
+    "counts_by_cover": {
+     "built": 6925,
+     "park": 179,
+     "other": 1171,
+     "meadow": 2029,
+     "forest": 310
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-3.geojson.gz",
+    "chunk": "r.1.3.2.1.3",
+    "bbox": [
+     30.378124999999997,
+     59.90625,
+     30.4625,
+     59.9375
+    ],
+    "n_features": 4178,
+    "bytes": 1694500,
+    "gz_bytes": 198603,
+    "sha256_raw": "aadbe0052dcd67f14c5b53f5598323b06fbb31d1892beebf50044e02c9515d3d",
+    "sha256": "4e8a9fbcce89ec3c0d2574e92d712966cf0fd8bfc9da02d71497d4c93b53fa9e",
+    "counts_by_cover": {
+     "built": 2693,
+     "park": 34,
+     "other": 515,
+     "meadow": 852,
+     "forest": 84
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-2.geojson.gz",
+    "chunk": "r.1.3.2.2",
+    "bbox": [
+     30.125,
+     59.9375,
+     30.29375,
+     60.0
+    ],
+    "n_features": 12358,
+    "bytes": 5046446,
+    "gz_bytes": 591439,
+    "sha256_raw": "40c59d265878a3ed2d261e5e98edaefc04a3b0db7446c5a437f8dfc2b224e4b7",
+    "sha256": "710acf40bfed7647a42b41508b0b05291dccb50c11e8cd81c95f88cf7914c374",
+    "counts_by_cover": {
+     "built": 7185,
+     "other": 1541,
+     "park": 173,
+     "forest": 670,
+     "meadow": 2789
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-0.geojson.gz",
+    "chunk": "r.1.3.2.3.0",
+    "bbox": [
+     30.29375,
+     59.9375,
+     30.378124999999997,
+     59.96875
+    ],
+    "n_features": 6962,
+    "bytes": 2951427,
+    "gz_bytes": 359486,
+    "sha256_raw": "7d46dbba1c721ba09b2453fd376eca877d881cf5d309cc078fe981bcd0c90037",
+    "sha256": "3a93127f841a7ba0e25917e212447ddc37d93aadb35c59fea827b3fc4d64d782",
+    "counts_by_cover": {
+     "built": 4689,
+     "park": 145,
+     "other": 709,
+     "forest": 360,
+     "meadow": 1059
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-1.geojson.gz",
+    "chunk": "r.1.3.2.3.1",
+    "bbox": [
+     30.378124999999997,
+     59.9375,
+     30.4625,
+     59.96875
+    ],
+    "n_features": 3979,
+    "bytes": 1635936,
+    "gz_bytes": 190291,
+    "sha256_raw": "e3ec92350f83d89e701a10becc788102fa1b125c1b7c05587bb8bd701aa39c60",
+    "sha256": "649783b9ccceb6074b0f2ed0712f839e4e93560949ab6b24ebb82fdc9f142cf8",
+    "counts_by_cover": {
+     "built": 2668,
+     "park": 41,
+     "other": 457,
+     "meadow": 619,
+     "forest": 194
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-2.geojson.gz",
+    "chunk": "r.1.3.2.3.2",
+    "bbox": [
+     30.29375,
+     59.96875,
+     30.378124999999997,
+     60.0
+    ],
+    "n_features": 5724,
+    "bytes": 2341522,
+    "gz_bytes": 274414,
+    "sha256_raw": "b44b92028ead7204e1dea1489c222cf7fbade27160f2a6c53dddc73b14d56192",
+    "sha256": "ba4e5794b1838d1eae429fc525bda175f9f7d8ce8a2c7caf8ac664d3572d14b4",
+    "counts_by_cover": {
+     "built": 3333,
+     "other": 801,
+     "meadow": 1336,
+     "park": 74,
+     "forest": 180
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-3.geojson.gz",
+    "chunk": "r.1.3.2.3.3",
+    "bbox": [
+     30.378124999999997,
+     59.96875,
+     30.4625,
+     60.0
+    ],
+    "n_features": 3745,
+    "bytes": 1511501,
+    "gz_bytes": 170553,
+    "sha256_raw": "8541d0a25a4d491844c87a4d8f0cea211ad0fc4a168bb6f0f58261807d9110f2",
+    "sha256": "fd78e999e0be2f3ccb35df31c4defedc95dba79e6e4f9d91934c65085a4fb608",
+    "counts_by_cover": {
+     "built": 2367,
+     "other": 454,
+     "park": 30,
+     "meadow": 683,
+     "forest": 211
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-0.geojson.gz",
+    "chunk": "r.1.3.3.0",
+    "bbox": [
+     30.4625,
+     59.875,
+     30.63125,
+     59.9375
+    ],
+    "n_features": 9334,
+    "bytes": 3708553,
+    "gz_bytes": 407985,
+    "sha256_raw": "4c30f41f64169132833ccbbe7228bd6c771c08d3d599895e3e15ac4ecae603f3",
+    "sha256": "649295cd7c733849d8173d34e40841ca4091e1387232600303e3153458e61cc9",
+    "counts_by_cover": {
+     "built": 4825,
+     "forest": 326,
+     "other": 1123,
+     "park": 30,
+     "meadow": 3030
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-1.geojson.gz",
+    "chunk": "r.1.3.3.1",
+    "bbox": [
+     30.63125,
+     59.875,
+     30.8,
+     59.9375
+    ],
+    "n_features": 4919,
+    "bytes": 1948660,
+    "gz_bytes": 211857,
+    "sha256_raw": "4f3d1f8893cb4eda2f6ddf2380e10bb58f9150ae96b0e459ebbada469c2fea33",
+    "sha256": "a4910eaf1f18146be4953768cc2eaf7a9665f54fb6b31c098b8b0db1a5652a23",
+    "counts_by_cover": {
+     "forest": 174,
+     "meadow": 50,
+     "other": 312,
+     "built": 4382,
+     "park": 1
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-2.geojson.gz",
+    "chunk": "r.1.3.3.2",
+    "bbox": [
+     30.4625,
+     59.9375,
+     30.63125,
+     60.0
+    ],
+    "n_features": 8721,
+    "bytes": 3491730,
+    "gz_bytes": 390145,
+    "sha256_raw": "ae24c50d315c9969d958a720f8d4921e998226335c6552018b2ab5b94b7d8174",
+    "sha256": "8d4e403ce7057c4d90ca8b80d6fbf67c923ba70bc58298fe16ef50f4aa6400bf",
+    "counts_by_cover": {
+     "built": 6525,
+     "other": 890,
+     "meadow": 856,
+     "forest": 429,
+     "park": 21
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-3.geojson.gz",
+    "chunk": "r.1.3.3.3",
+    "bbox": [
+     30.63125,
+     59.9375,
+     30.8,
+     60.0
+    ],
+    "n_features": 4570,
+    "bytes": 1905961,
+    "gz_bytes": 221892,
+    "sha256_raw": "3b6f93cb38d67b29d7f13b151a43c8f0b767548fc70204032e6884b03761dc57",
+    "sha256": "5ca976b731bf8e8a719341eb06c84d00e5275f0609a300440a7044d67067eb2d",
+    "counts_by_cover": {
+     "built": 3761,
+     "other": 291,
+     "meadow": 205,
+     "forest": 308,
+     "park": 5
+    }
+   },
+   {
+    "file": "buildings-r-2.geojson.gz",
+    "chunk": "r.2",
+    "bbox": [
+     28.1,
+     60.0,
+     29.450000000000003,
+     60.5
+    ],
+    "n_features": 5701,
+    "bytes": 4331995,
+    "gz_bytes": 869379,
+    "sha256_raw": "3cee266652a1be622c02c592cf5e9a47042810690b04fd9e4a6e55d911ba9223",
+    "sha256": "4571fec13557a12917d8ebba12de841d0a6ee67ff249371ba86b30e2e20e1b75",
+    "counts_by_cover": {
+     "park": 11,
+     "built": 2288,
+     "forest": 1967,
+     "other": 1233,
+     "meadow": 202
+    }
+   },
+   {
+    "file": "buildings-r-3-0.geojson.gz",
+    "chunk": "r.3.0",
+    "bbox": [
+     29.450000000000003,
+     60.0,
+     30.125,
+     60.25
+    ],
+    "n_features": 8800,
+    "bytes": 4743897,
+    "gz_bytes": 776455,
+    "sha256_raw": "42135b2de8661ca82ccaa4412e54326df2e7981a7827a09850effe1cc55d7351",
+    "sha256": "98254d575fd7a226d0dc9ce85350a0051ede82e21f93c95203471f9ab4b2d4d3",
+    "counts_by_cover": {
+     "forest": 2014,
+     "park": 99,
+     "other": 1650,
+     "built": 4688,
+     "meadow": 349
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-0.geojson.gz",
+    "chunk": "r.3.1.0.0",
+    "bbox": [
+     30.125,
+     60.0,
+     30.29375,
+     60.0625
+    ],
+    "n_features": 8505,
+    "bytes": 3538863,
+    "gz_bytes": 423347,
+    "sha256_raw": "e8cfd5d7a102ac4446d475c941cb94f5d7b8355f94e46cd30ebf46dd3901d2a1",
+    "sha256": "335204640405570e525259cd82ac905f2412cd8734f198d741445bbdf447b74d",
+    "counts_by_cover": {
+     "built": 4896,
+     "forest": 360,
+     "other": 1277,
+     "meadow": 1921,
+     "park": 51
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-1.geojson.gz",
+    "chunk": "r.3.1.0.1",
+    "bbox": [
+     30.29375,
+     60.0,
+     30.4625,
+     60.0625
+    ],
+    "n_features": 18933,
+    "bytes": 7719806,
+    "gz_bytes": 897621,
+    "sha256_raw": "ce6274315951ff930971759680dc328b1f28cc16781f31247d6101296ef09003",
+    "sha256": "7e7d3f8afa65ff76e9748e205410aa102a9dcbf38e95ce293cb4785eb7db76ba",
+    "counts_by_cover": {
+     "built": 10115,
+     "other": 2907,
+     "meadow": 4422,
+     "forest": 1360,
+     "park": 129
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-2.geojson.gz",
+    "chunk": "r.3.1.0.2",
+    "bbox": [
+     30.125,
+     60.0625,
+     30.29375,
+     60.125
+    ],
+    "n_features": 2164,
+    "bytes": 1027591,
+    "gz_bytes": 151077,
+    "sha256_raw": "3285febd62825f9c2ba5fe85f8d85a2a53584f576b3f89ab042cbaa54c32cb94",
+    "sha256": "3e2720749b02f478e114a560d0426dbdcef62382e4b9fa5175415d9092e2c822",
+    "counts_by_cover": {
+     "forest": 315,
+     "built": 1220,
+     "other": 541,
+     "meadow": 78,
+     "park": 10
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-3.geojson.gz",
+    "chunk": "r.3.1.0.3",
+    "bbox": [
+     30.29375,
+     60.0625,
+     30.4625,
+     60.125
+    ],
+    "n_features": 3839,
+    "bytes": 1785756,
+    "gz_bytes": 253730,
+    "sha256_raw": "bda37c113968979afcfcb4e4449363ed86e8f65a38918817f1033c4b8a2dd65c",
+    "sha256": "ae9435ba055129536e21b0d2df7b9ffe9382d07adcbfc261b66217c8d0d67a43",
+    "counts_by_cover": {
+     "built": 1823,
+     "meadow": 656,
+     "other": 845,
+     "forest": 507,
+     "park": 8
+    }
+   },
+   {
+    "file": "buildings-r-3-1-1.geojson.gz",
+    "chunk": "r.3.1.1",
+    "bbox": [
+     30.4625,
+     60.0,
+     30.8,
+     60.125
+    ],
+    "n_features": 15523,
+    "bytes": 6450134,
+    "gz_bytes": 755793,
+    "sha256_raw": "b9a359096294c3fe4fb835cbf8953d9d849b06bfea54dd202d4d68e6f7dd1685",
+    "sha256": "9f1567268790ab7ed40f2c27bad4dcbb41ab64eed03a9f6ecff2842defb68bed",
+    "counts_by_cover": {
+     "built": 12405,
+     "meadow": 478,
+     "forest": 939,
+     "other": 1680,
+     "park": 21
+    }
+   },
+   {
+    "file": "buildings-r-3-1-2.geojson.gz",
+    "chunk": "r.3.1.2",
+    "bbox": [
+     30.125,
+     60.125,
+     30.4625,
+     60.25
+    ],
+    "n_features": 3851,
+    "bytes": 2028903,
+    "gz_bytes": 326693,
+    "sha256_raw": "e6446032a44c2dca3eacf05e7d7e5fc778a6bc1e3a0c8f7721bbf065631f4851",
+    "sha256": "598892803a4bc535b2e371531f77c82d3ad7ba2cfa2ffced17e8b47136158a29",
+    "counts_by_cover": {
+     "forest": 917,
+     "other": 826,
+     "built": 1962,
+     "meadow": 138,
+     "park": 8
+    }
+   },
+   {
+    "file": "buildings-r-3-1-3.geojson.gz",
+    "chunk": "r.3.1.3",
+    "bbox": [
+     30.4625,
+     60.125,
+     30.8,
+     60.25
+    ],
+    "n_features": 1600,
+    "bytes": 1301181,
+    "gz_bytes": 269087,
+    "sha256_raw": "d51de40781309570c5f0f1102819b2ac7ae174242629b23b37659b2fa22c44e0",
+    "sha256": "033ce65b76e1e25f7ed9f101e15326b360bdffbf4414eac1981951c5a4394b42",
+    "counts_by_cover": {
+     "forest": 654,
+     "other": 418,
+     "park": 9,
+     "built": 495,
+     "meadow": 24
+    }
+   },
+   {
+    "file": "buildings-r-3-2.geojson.gz",
+    "chunk": "r.3.2",
+    "bbox": [
+     29.450000000000003,
+     60.25,
+     30.125,
+     60.5
+    ],
+    "n_features": 4154,
+    "bytes": 3258354,
+    "gz_bytes": 662997,
+    "sha256_raw": "4548f581c44b7b32d9881efd30251e3ad03dfc7c8eb387f95b69aaefffc24206",
+    "sha256": "1e5c5818ba854a39c79aeb8f5ee51198c2c340373dd319cfd0ebed4124ec1e6c",
+    "counts_by_cover": {
+     "forest": 1493,
+     "other": 1163,
+     "meadow": 121,
+     "built": 1374,
+     "park": 3
+    }
+   },
+   {
+    "file": "buildings-r-3-3.geojson.gz",
+    "chunk": "r.3.3",
+    "bbox": [
+     30.125,
+     60.25,
+     30.8,
+     60.5
+    ],
+    "n_features": 3299,
+    "bytes": 2792954,
+    "gz_bytes": 590015,
+    "sha256_raw": "6027d446ba47d1c7418bc10008e4639cd163ca25200a082d448edf0cb272f68d",
+    "sha256": "e51bdbfa5f110b49faa26eaf6c9c4b856e49602dc556ceaeee5d69d0bb93e6a5",
+    "counts_by_cover": {
+     "other": 904,
+     "forest": 1234,
+     "built": 1118,
+     "meadow": 40,
+     "park": 3
+    }
+   }
+  ],
+  "l2": [
+   {
+    "file": "buildings-r-0.geojson.gz",
+    "chunk": "r.0",
+    "bbox": [
+     28.1,
+     59.5,
+     29.450000000000003,
+     60.0
+    ],
+    "n_features": 4113,
+    "bytes": 2491878,
+    "gz_bytes": 469123,
+    "sha256_raw": "9bb5c91df6ad9b98eb3a71dac6394fe9bb2b4d7c1a0b77224ac3ab13386a1b60",
+    "sha256": "e05904a30aa2393ad9da5dfb5c0f8c6efcece7aeca74648444cc3fb67d3bb3f0",
+    "counts_by_cover": {
+     "built": 385,
+     "forest": 1479,
+     "park": 46,
+     "other": 1600,
+     "meadow": 603
+    }
+   },
+   {
+    "file": "buildings-r-1-0.geojson.gz",
+    "chunk": "r.1.0",
+    "bbox": [
+     29.450000000000003,
+     59.5,
+     30.125,
+     59.75
+    ],
+    "n_features": 5640,
+    "bytes": 2815891,
+    "gz_bytes": 449003,
+    "sha256_raw": "4030a7f07c9c7c1e938ded131f212a22b180aa9ae7500e5d53f2fadfd891b6cc",
+    "sha256": "941d6b831496496e1ad1a098b023c214bdceec7fd49eb35b962438da6c40b2c0",
+    "counts_by_cover": {
+     "forest": 2011,
+     "built": 429,
+     "other": 2792,
+     "park": 43,
+     "meadow": 365
+    }
+   },
+   {
+    "file": "buildings-r-1-1.geojson.gz",
+    "chunk": "r.1.1",
+    "bbox": [
+     30.125,
+     59.5,
+     30.8,
+     59.75
+    ],
+    "n_features": 14748,
+    "bytes": 6253243,
+    "gz_bytes": 787985,
+    "sha256_raw": "73563a7094d2666710b7568126c72d65c3ec888647c8f6da8a3108d6a8ebada0",
+    "sha256": "a881fbc3a205e76106c4ad7105254ea1a9e1cca91e37140bcfd2c3944638975e",
+    "counts_by_cover": {
+     "forest": 3364,
+     "built": 896,
+     "park": 198,
+     "other": 5560,
+     "meadow": 4730
+    }
+   },
+   {
+    "file": "buildings-r-1-2.geojson.gz",
+    "chunk": "r.1.2",
+    "bbox": [
+     29.450000000000003,
+     59.75,
+     30.125,
+     60.0
+    ],
+    "n_features": 10879,
+    "bytes": 4479176,
+    "gz_bytes": 552814,
+    "sha256_raw": "459d401fb1c1307c337dc9e2f320221e20663e00da88f1e5587c009b53a1f873",
+    "sha256": "14305f74aa3351ae2112e9bba92b3c92bc88cf21f74be0f5d52ed5dbfe610609",
+    "counts_by_cover": {
+     "built": 4006,
+     "park": 147,
+     "other": 2707,
+     "forest": 1678,
+     "meadow": 2341
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-0.geojson.gz",
+    "chunk": "r.1.3.0.0",
+    "bbox": [
+     30.125,
+     59.75,
+     30.29375,
+     59.8125
+    ],
+    "n_features": 3425,
+    "bytes": 1287398,
+    "gz_bytes": 133174,
+    "sha256_raw": "bec80379d53740b7da1ad1c0c66f227f01ad9cf417be9ca9c5883ce3532e6a68",
+    "sha256": "29c9d98ade058503e2073a0b662a6ad5c3de320095cb82906bed2a1061750187",
+    "counts_by_cover": {
+     "built": 2542,
+     "other": 446,
+     "park": 2,
+     "meadow": 142,
+     "forest": 293
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-1.geojson.gz",
+    "chunk": "r.1.3.0.1",
+    "bbox": [
+     30.29375,
+     59.75,
+     30.4625,
+     59.8125
+    ],
+    "n_features": 2041,
+    "bytes": 799674,
+    "gz_bytes": 94089,
+    "sha256_raw": "cc1088ec81f69943e888b35b836004460a662ba164633c87259a67a2560ea344",
+    "sha256": "32a4e97d7af8dcafdd197ac6df3a510d79a17cd543644956a1cbe121ee14cecc",
+    "counts_by_cover": {
+     "built": 1264,
+     "other": 507,
+     "meadow": 109,
+     "forest": 155,
+     "park": 6
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-2.geojson.gz",
+    "chunk": "r.1.3.0.2",
+    "bbox": [
+     30.125,
+     59.8125,
+     30.29375,
+     59.875
+    ],
+    "n_features": 14201,
+    "bytes": 5227489,
+    "gz_bytes": 503391,
+    "sha256_raw": "c00853da009707eab3ed23302af196b5a02b474dfa13c4e3d7a10d5e1be5054b",
+    "sha256": "8da30b59041e2a9723b072f4c6a65d4d7c18c970327cd5225e7324a9706e1f17",
+    "counts_by_cover": {
+     "built": 8164,
+     "other": 1588,
+     "forest": 1152,
+     "park": 72,
+     "meadow": 3225
+    }
+   },
+   {
+    "file": "buildings-r-1-3-0-3.geojson.gz",
+    "chunk": "r.1.3.0.3",
+    "bbox": [
+     30.29375,
+     59.8125,
+     30.4625,
+     59.875
+    ],
+    "n_features": 18872,
+    "bytes": 6912480,
+    "gz_bytes": 664438,
+    "sha256_raw": "4eba3bb4ee24833dd9562eb64ea5a89910e4c22b5d6af0592f382de07074b85c",
+    "sha256": "06ad96e4a620bd3f315a39df21fef4292925b3cf7e7ec0636f2696ae36b13529",
+    "counts_by_cover": {
+     "built": 9885,
+     "other": 2428,
+     "park": 153,
+     "meadow": 5766,
+     "forest": 640
+    }
+   },
+   {
+    "file": "buildings-r-1-3-1.geojson.gz",
+    "chunk": "r.1.3.1",
+    "bbox": [
+     30.4625,
+     59.75,
+     30.8,
+     59.875
+    ],
+    "n_features": 14994,
+    "bytes": 5612647,
+    "gz_bytes": 568274,
+    "sha256_raw": "ad4fb9b1553f1ad55e7a82871a8636d36dcf6455984e7cd7d1340550a9c824e4",
+    "sha256": "8890b8bbbfff14461e28bb407e3947a9a2d9df47315947b3877463f98c4ab2cf",
+    "counts_by_cover": {
+     "built": 11493,
+     "other": 1683,
+     "park": 37,
+     "forest": 817,
+     "meadow": 964
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-0.geojson.gz",
+    "chunk": "r.1.3.2.0",
+    "bbox": [
+     30.125,
+     59.875,
+     30.29375,
+     59.9375
+    ],
+    "n_features": 9278,
+    "bytes": 3419528,
+    "gz_bytes": 337303,
+    "sha256_raw": "e8dcc1dbeb364753e33b3ae3426e228201d54583a9462079000e740d2655be0c",
+    "sha256": "12896230e85261876b1047e73c132766a3f428e3ce1a1ce71404e6afdf7fbf2f",
+    "counts_by_cover": {
+     "built": 6037,
+     "other": 992,
+     "park": 149,
+     "meadow": 1727,
+     "forest": 373
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-0.geojson.gz",
+    "chunk": "r.1.3.2.1.0",
+    "bbox": [
+     30.29375,
+     59.875,
+     30.378124999999997,
+     59.90625
+    ],
+    "n_features": 5590,
+    "bytes": 2050145,
+    "gz_bytes": 198796,
+    "sha256_raw": "c67a8e536f799397a564d441ce939de652524bd1bfe22d39919e50b33575d753",
+    "sha256": "ab86238da97ed8c23fae6c55c78ca6a9f0ebe43a636bfb96a1563893c7f84623",
+    "counts_by_cover": {
+     "built": 3942,
+     "other": 547,
+     "meadow": 966,
+     "park": 41,
+     "forest": 94
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-1.geojson.gz",
+    "chunk": "r.1.3.2.1.1",
+    "bbox": [
+     30.378124999999997,
+     59.875,
+     30.4625,
+     59.90625
+    ],
+    "n_features": 4555,
+    "bytes": 1669371,
+    "gz_bytes": 163755,
+    "sha256_raw": "89103ef933a32889e6291631b88d822ccdc1391d5ea8f30f20a8fafea07fb2dc",
+    "sha256": "6009d45806ec5f1d7bc76756c7f334cd5aa0c3141bca8bebeef15992e142655f",
+    "counts_by_cover": {
+     "built": 3169,
+     "other": 476,
+     "park": 43,
+     "meadow": 729,
+     "forest": 138
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-2.geojson.gz",
+    "chunk": "r.1.3.2.1.2",
+    "bbox": [
+     30.29375,
+     59.90625,
+     30.378124999999997,
+     59.9375
+    ],
+    "n_features": 10609,
+    "bytes": 3998326,
+    "gz_bytes": 402155,
+    "sha256_raw": "35254a5a2a8f2be5179b4d9e59ed03f99c946e751d0168de7a70560b959837c8",
+    "sha256": "0e49e2104dddde4eb1223e4a0de6906d90c4fb84ef78430bd64d98940a0d9e01",
+    "counts_by_cover": {
+     "built": 6919,
+     "park": 179,
+     "other": 1171,
+     "meadow": 2029,
+     "forest": 311
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-1-3.geojson.gz",
+    "chunk": "r.1.3.2.1.3",
+    "bbox": [
+     30.378124999999997,
+     59.90625,
+     30.4625,
+     59.9375
+    ],
+    "n_features": 4182,
+    "bytes": 1550584,
+    "gz_bytes": 157682,
+    "sha256_raw": "4b8bbfbabc955c6d020c5db0291fbfd5d06d898259c060f703fcaa4b6129c903",
+    "sha256": "4891ff625ec6858308eae3311fbcca18dc1b55736ec0787967d99a82510cd65f",
+    "counts_by_cover": {
+     "built": 2699,
+     "park": 34,
+     "other": 515,
+     "meadow": 852,
+     "forest": 82
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-2.geojson.gz",
+    "chunk": "r.1.3.2.2",
+    "bbox": [
+     30.125,
+     59.9375,
+     30.29375,
+     60.0
+    ],
+    "n_features": 12353,
+    "bytes": 4571139,
+    "gz_bytes": 459360,
+    "sha256_raw": "6243aa9d99e5aee1ac8cfe417c42d02baa576669d1e42da607f9e32476e7da8d",
+    "sha256": "8c278457cdf2bb4efabeb2cd65d0ef16e7d2d775a9374879839e2543b397930a",
+    "counts_by_cover": {
+     "built": 7178,
+     "other": 1544,
+     "park": 173,
+     "forest": 670,
+     "meadow": 2788
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-0.geojson.gz",
+    "chunk": "r.1.3.2.3.0",
+    "bbox": [
+     30.29375,
+     59.9375,
+     30.378124999999997,
+     59.96875
+    ],
+    "n_features": 6968,
+    "bytes": 2649712,
+    "gz_bytes": 277729,
+    "sha256_raw": "705ffeb80a9af75efc755527e09dab6df9c97a8297f192086548329cafb57ef9",
+    "sha256": "60ead973527abf5eb47b808ace49040057625bffefe6c72ff08a24896c40d55b",
+    "counts_by_cover": {
+     "built": 4693,
+     "park": 145,
+     "other": 710,
+     "forest": 360,
+     "meadow": 1060
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-1.geojson.gz",
+    "chunk": "r.1.3.2.3.1",
+    "bbox": [
+     30.378124999999997,
+     59.9375,
+     30.4625,
+     59.96875
+    ],
+    "n_features": 3977,
+    "bytes": 1486268,
+    "gz_bytes": 149816,
+    "sha256_raw": "092ee7080c64bb014830da5702b13ded6c26c98af42aa17771b3338b35c2b757",
+    "sha256": "e9246ad44dbfa37df92623a5938bc48613b7c315449210065aa0b3fb0c873605",
+    "counts_by_cover": {
+     "built": 2667,
+     "park": 41,
+     "other": 456,
+     "meadow": 619,
+     "forest": 194
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-2.geojson.gz",
+    "chunk": "r.1.3.2.3.2",
+    "bbox": [
+     30.29375,
+     59.96875,
+     30.378124999999997,
+     60.0
+    ],
+    "n_features": 5726,
+    "bytes": 2125717,
+    "gz_bytes": 214237,
+    "sha256_raw": "ecde06c401476326b7613be2ea356c217d2952ff2e6292291b6d471740534139",
+    "sha256": "f62faa4b330689b6844b768b6ffa91dab6986a0a1b25474c5a6539dd4d7a9b6b",
+    "counts_by_cover": {
+     "built": 3336,
+     "other": 802,
+     "meadow": 1335,
+     "park": 74,
+     "forest": 179
+    }
+   },
+   {
+    "file": "buildings-r-1-3-2-3-3.geojson.gz",
+    "chunk": "r.1.3.2.3.3",
+    "bbox": [
+     30.378124999999997,
+     59.96875,
+     30.4625,
+     60.0
+    ],
+    "n_features": 3744,
+    "bytes": 1377748,
+    "gz_bytes": 134052,
+    "sha256_raw": "62e8a44056cc7065de0ee5d65eb44afa97f790b4add6586d6dd1d7bcbc4c1001",
+    "sha256": "69a10db892c5f6eb9fdf63ef31786a0920864a488ed3c3a60f578ab4af774e0e",
+    "counts_by_cover": {
+     "built": 2368,
+     "other": 454,
+     "park": 29,
+     "meadow": 682,
+     "forest": 211
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-0.geojson.gz",
+    "chunk": "r.1.3.3.0",
+    "bbox": [
+     30.4625,
+     59.875,
+     30.63125,
+     59.9375
+    ],
+    "n_features": 9335,
+    "bytes": 3409543,
+    "gz_bytes": 325046,
+    "sha256_raw": "29cd52fc671a8474ea38d2e27bfe29b765e43b58d97d41e1d718440c2d3c5d5b",
+    "sha256": "815f6212cfc36d53de0d6e0c8aef90bdbe432d01ed5c4b6e35e5154b45ccacd8",
+    "counts_by_cover": {
+     "built": 4823,
+     "forest": 328,
+     "other": 1122,
+     "park": 30,
+     "meadow": 3032
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-1.geojson.gz",
+    "chunk": "r.1.3.3.1",
+    "bbox": [
+     30.63125,
+     59.875,
+     30.8,
+     59.9375
+    ],
+    "n_features": 4776,
+    "bytes": 1740854,
+    "gz_bytes": 163010,
+    "sha256_raw": "3eab1ca2eef3c78c552905d21b4edd82f5f114471830326892c11681b6c4b800",
+    "sha256": "225f795bd342020c6205b82142f12362b3b139d208337df71b6e40a65bec2872",
+    "counts_by_cover": {
+     "forest": 173,
+     "meadow": 50,
+     "other": 312,
+     "built": 4240,
+     "park": 1
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-2.geojson.gz",
+    "chunk": "r.1.3.3.2",
+    "bbox": [
+     30.4625,
+     59.9375,
+     30.63125,
+     60.0
+    ],
+    "n_features": 8716,
+    "bytes": 3191826,
+    "gz_bytes": 306195,
+    "sha256_raw": "ed4bbc7a3b74d9dc2e49ad311e94dd606595d3500b2680d4f933518ec21bf42c",
+    "sha256": "76fb812e6d6b10b3f00439f61e2d72278c854f87558169db20af6f695f099d60",
+    "counts_by_cover": {
+     "built": 6519,
+     "other": 890,
+     "meadow": 857,
+     "forest": 429,
+     "park": 21
+    }
+   },
+   {
+    "file": "buildings-r-1-3-3-3.geojson.gz",
+    "chunk": "r.1.3.3.3",
+    "bbox": [
+     30.63125,
+     59.9375,
+     30.8,
+     60.0
+    ],
+    "n_features": 4474,
+    "bytes": 1676716,
+    "gz_bytes": 165922,
+    "sha256_raw": "f75eeeba041c819319e23f308d78b03dca720fbd8857434f5c29ecb9aee3a354",
+    "sha256": "2e070abc9987ae8606c46fef0f1fa72bada2beec2e9ff59e35a72c19509d0f9a",
+    "counts_by_cover": {
+     "built": 3664,
+     "forest": 308,
+     "other": 292,
+     "meadow": 205,
+     "park": 5
+    }
+   },
+   {
+    "file": "buildings-r-2.geojson.gz",
+    "chunk": "r.2",
+    "bbox": [
+     28.1,
+     60.0,
+     29.450000000000003,
+     60.5
+    ],
+    "n_features": 3534,
+    "bytes": 2454062,
+    "gz_bytes": 486729,
+    "sha256_raw": "1b409d64d523015d110f054750b52c3faa3894df3bf6b992a9331e7fda1a7edc",
+    "sha256": "b4a3080117f4ba739fce95cf86b1478bc2bcb488f93a213b772f743a8dfaa5cd",
+    "counts_by_cover": {
+     "park": 11,
+     "forest": 1967,
+     "other": 1234,
+     "meadow": 202,
+     "built": 120
+    }
+   },
+   {
+    "file": "buildings-r-3-0.geojson.gz",
+    "chunk": "r.3.0",
+    "bbox": [
+     29.450000000000003,
+     60.0,
+     30.125,
+     60.25
+    ],
+    "n_features": 4777,
+    "bytes": 2360317,
+    "gz_bytes": 370653,
+    "sha256_raw": "df4ec57be69e709eeb8d7c23b6109bccdd1d1344612b9b9cec5e6c04565dd186",
+    "sha256": "2ba520a39ac3a77e0381fd51e0fa4c27364d165596da30f93f23fb9ec5066934",
+    "counts_by_cover": {
+     "forest": 2014,
+     "park": 99,
+     "other": 1650,
+     "built": 665,
+     "meadow": 349
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-0.geojson.gz",
+    "chunk": "r.3.1.0.0",
+    "bbox": [
+     30.125,
+     60.0,
+     30.29375,
+     60.0625
+    ],
+    "n_features": 8362,
+    "bytes": 3130718,
+    "gz_bytes": 318393,
+    "sha256_raw": "b8d7cc4360ae4fba9b84ecde9064146c800d5f389fbf889982160446ebec6c99",
+    "sha256": "7e7999241d20c3cd774ecc11f448cb9bb328d423929127142041d34b2b286eb2",
+    "counts_by_cover": {
+     "built": 4755,
+     "forest": 357,
+     "other": 1278,
+     "meadow": 1922,
+     "park": 50
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-1.geojson.gz",
+    "chunk": "r.3.1.0.1",
+    "bbox": [
+     30.29375,
+     60.0,
+     30.4625,
+     60.0625
+    ],
+    "n_features": 18319,
+    "bytes": 6760243,
+    "gz_bytes": 669852,
+    "sha256_raw": "4362bc96f4758ea6ff2a30b0bef479e5679c519a5e7416bdb314b7bd702287b8",
+    "sha256": "558e573c62b347d8688b75ceb935add1d59ab523ce061e0058cbf8b5c5702bae",
+    "counts_by_cover": {
+     "built": 9500,
+     "other": 2904,
+     "meadow": 4422,
+     "forest": 1362,
+     "park": 131
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-2.geojson.gz",
+    "chunk": "r.3.1.0.2",
+    "bbox": [
+     30.125,
+     60.0625,
+     30.29375,
+     60.125
+    ],
+    "n_features": 1054,
+    "bytes": 475224,
+    "gz_bytes": 68187,
+    "sha256_raw": "9d7644e3ce71ba8f0cb768a067d38eb080d01301d2a916e3ba2de13949372c78",
+    "sha256": "53d558ea90118d2126692dfd54119b9af3b47690e9ecf2cabe17feb404d9a802",
+    "counts_by_cover": {
+     "forest": 316,
+     "other": 540,
+     "built": 110,
+     "meadow": 78,
+     "park": 10
+    }
+   },
+   {
+    "file": "buildings-r-3-1-0-3.geojson.gz",
+    "chunk": "r.3.1.0.3",
+    "bbox": [
+     30.29375,
+     60.0625,
+     30.4625,
+     60.125
+    ],
+    "n_features": 2364,
+    "bytes": 988483,
+    "gz_bytes": 126640,
+    "sha256_raw": "e749fbb2886c4f30b3f4377812f24996952315afa5f82dca2dc6cbc71707bab3",
+    "sha256": "cbd5569047b6e9b7dbf79799aa54109df26a2c83e1bcaedacce7695ced2296d8",
+    "counts_by_cover": {
+     "built": 348,
+     "meadow": 657,
+     "other": 846,
+     "forest": 505,
+     "park": 8
+    }
+   },
+   {
+    "file": "buildings-r-3-1-1.geojson.gz",
+    "chunk": "r.3.1.1",
+    "bbox": [
+     30.4625,
+     60.0,
+     30.8,
+     60.125
+    ],
+    "n_features": 14192,
+    "bytes": 5300869,
+    "gz_bytes": 525374,
+    "sha256_raw": "c040b6d68bf08017176850b7def82b579926ed07434212b8783baa038803817f",
+    "sha256": "e08fc86a6f6570c1b3370cf585ea8b07bd7b3efdb25b1b0b5e613355e8ca3f88",
+    "counts_by_cover": {
+     "built": 11072,
+     "meadow": 476,
+     "forest": 943,
+     "other": 1680,
+     "park": 21
+    }
+   },
+   {
+    "file": "buildings-r-3-1-2.geojson.gz",
+    "chunk": "r.3.1.2",
+    "bbox": [
+     30.125,
+     60.125,
+     30.4625,
+     60.25
+    ],
+    "n_features": 2073,
+    "bytes": 1024560,
+    "gz_bytes": 160922,
+    "sha256_raw": "ee791a8067d0282006baf47c8decc4feb7cd50ef18e53ca081c4db57bcbcbd5b",
+    "sha256": "0edb54ea43d428d191b8cae5408bd99ff75ae794cbfb2547afe9fcbf8e124020",
+    "counts_by_cover": {
+     "forest": 915,
+     "other": 826,
+     "built": 186,
+     "meadow": 138,
+     "park": 8
+    }
+   },
+   {
+    "file": "buildings-r-3-1-3.geojson.gz",
+    "chunk": "r.3.1.3",
+    "bbox": [
+     30.4625,
+     60.125,
+     30.8,
+     60.25
+    ],
+    "n_features": 1115,
+    "bytes": 749155,
+    "gz_bytes": 146122,
+    "sha256_raw": "768e5b65f4731638fbef5d20922ec872b3abbfa83aee4f773b0d7c23b9aa067e",
+    "sha256": "140323724d12e6000698940538c08977cabe49e08f366cceda0d7f9bd20dfeec",
+    "counts_by_cover": {
+     "forest": 656,
+     "other": 416,
+     "park": 9,
+     "meadow": 24,
+     "built": 10
+    }
+   },
+   {
+    "file": "buildings-r-3-2.geojson.gz",
+    "chunk": "r.3.2",
+    "bbox": [
+     29.450000000000003,
+     60.25,
+     30.125,
+     60.5
+    ],
+    "n_features": 2851,
+    "bytes": 1903159,
+    "gz_bytes": 368663,
+    "sha256_raw": "127f0e672f1228df1a6c8b4b7b5ef699db1a36e55114866e0615b5c9670c8c31",
+    "sha256": "a64ce594e1f0b81e93da17ae2234b4a6eabd7da81c426be75a8ee1bc939a9314",
+    "counts_by_cover": {
+     "forest": 1492,
+     "other": 1162,
+     "meadow": 121,
+     "built": 73,
+     "park": 3
+    }
+   },
+   {
+    "file": "buildings-r-3-3.geojson.gz",
+    "chunk": "r.3.3",
+    "bbox": [
+     30.125,
+     60.25,
+     30.8,
+     60.5
+    ],
+    "n_features": 2231,
+    "bytes": 1609125,
+    "gz_bytes": 328100,
+    "sha256_raw": "ed6b47f7a9c01b4c0dfdd00eb6db6e80724fb988de611ae535020b99f8b73c77",
+    "sha256": "59790828464e6edcdd7b006d7f757be6d7f465eaa51a8601fafc799f102fc2d9",
+    "counts_by_cover": {
+     "other": 906,
+     "forest": 1234,
+     "meadow": 40,
+     "built": 48,
+     "park": 3
+    }
+   }
+  ]
+ },
+ "level_stats": {
+  "l1": {
+   "features": 282319,
+   "chunks": 37,
+   "bytes_gz": 17273071,
+   "simplify_tol_deg": 5e-05,
+   "min_building_m2_outside_core": 300.0
+  },
+  "l2": {
+   "features": 244236,
+   "chunks": 34,
+   "bytes_gz": 11246984,
+   "simplify_tol_deg": 0.0002,
+   "min_building_m2_outside_core": 2000.0
+  }
+ },
+ "controls_roshino": {
+  "center": [
+   29.61,
+   60.26
+  ],
+  "origin": "osm-place-polygon"
+ }
+}

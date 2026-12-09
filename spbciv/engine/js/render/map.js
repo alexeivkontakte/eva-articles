@@ -16,6 +16,7 @@ import { drawIcon, hasIcon } from "../icons.js";
 import { drawTerrainGlyphs, GLYPHS_MIN_RPX } from "./art/terrain.js";
 import { drawCityTile, cityTileVisible, cityIsDot, metroSpill } from "./art/city.js";
 import { drawWater, drawRivers, strokeSegs } from "./art/water.js";
+import { drawLandmarks, loadLandmarks } from "./art/landmarks.js";
 import { lodFor } from "./art/lod.js";
 import { levelFor, levelGeom, latticeRect } from "./hexlevels.js";
 
@@ -34,7 +35,7 @@ export { cityIsDot } from "./art/city.js";
  *   95  labels above the state names (rarely needed)
  */
 export const Z = Object.freeze({
-  WATER: 10, LAND: 20, GRID: 30, GLYPHS: 40, RIVERS_BORDERS: 50, CITIES: 60, FOG: 70, RESOURCES: 80, LABELS: 90,
+  WATER: 10, LAND: 20, GRID: 30, GLYPHS: 40, RIVERS_BORDERS: 50, CITIES: 60, LANDMARKS: 65, FOG: 70, RESOURCES: 80, LABELS: 90,
 });
 
 /** Is a static layer drawn at this zoom? (its visible() and its minRpx / maxRpx range) */
@@ -56,6 +57,21 @@ export function layerError(l, what, err) {
   if (failedLayers.has(l)) return;
   failedLayers.add(l);
   console.error(`static layer "${l?.id}" ${what}() failed; it is skipped while it keeps failing`, err);
+}
+
+// v07 (V07-04b): landmarks data — loaded once on the first LANDMARKS step; when it lands, the static cache is
+// invalidated through app.invalidate() (cache-compatible: the next draw repaints the cache with the sprites).
+let lmItems = null;
+let lmRequested = false;
+function landmarksNow(app) {
+  if (!lmRequested) {
+    lmRequested = true;
+    loadLandmarks().then((items) => {
+      lmItems = items;
+      try { app && typeof app.invalidate === "function" && app.invalidate(); } catch { /* cache is best-effort */ }
+    });
+  }
+  return lmItems;
 }
 
 // Options handed to a layer's draw() / warm(): the zoom, the visible cells and transform helpers.
@@ -235,6 +251,19 @@ export function drawStatic(ctx, vp, w, opts) {
   upTo(Z.CITIES);
   drawCityTiles(ctx, w, Rpx, s, lod, opts.selectedCity || null, vp);
   lap("cities");
+
+  // 6b. v07 (V07-04b, SPEC_V07 §2.1): архитектурные доминанты — собственные Canvas-спрайты.
+  // После плитки городов, до тумана/ресурсов/подписей; точка привязки — world-позиция объекта.
+  upTo(Z.LANDMARKS);
+  const lmItems = landmarksNow(opts.app);
+  if (lmItems && lmItems.length) {
+    if (typeof window !== "undefined") {
+      window.__landmarksDrawn = drawLandmarks(ctx, lmItems, Rpx, s, { x0: vp.x0, x1: vp.x1 });
+    } else {
+      drawLandmarks(ctx, lmItems, Rpx, s, { x0: vp.x0, x1: vp.x1 });
+    }
+  }
+  lap("landmarks");
 
   // 7. Sea mist around the edges of the known world.
   upTo(Z.FOG);

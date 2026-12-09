@@ -14,6 +14,7 @@ import { Minimap } from "./ui/minimap.js";
 import { icon } from "./ui/icon.js";
 import { initSearch } from "./app/search.js";
 import { createEmitter, createHashState, createModes, createUi, createMapToggles } from "./app/api.js";
+import { createReviewModeTracker, REVIEW_MODE_LABELS } from "./reviewmodes.js";
 import { drawHighlight, drawOverlays, invalidateHighlight, highlightBounds } from "./render/overlays.js";
 import { resourceFilterSig, layerActive, layerError, Z as LAYER_Z } from "./render/map.js";
 import { installExtensions } from "./ext/index.js";
@@ -49,6 +50,11 @@ const CACHE_MARGIN = 160; // css px of map rendered beyond each edge of the view
 const PAN_LEAD = 0.6; // a pan that runs off the cache re-renders it shifted this share of the margin ahead
 const DOUBLE_MS = 260;
 const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
+// V07-03: continuous programmatic camera drive (perf/drone panorama) must not force a full static re-render
+// every frame: it goes through the blit path, with the cache rebuild throttled to the limits below.
+const DRIVE_SETTLE_MS = 260; // a driven camera is considered settled after this quiet period
+const REBUILD_THROTTLE_MS = 250; // min gap between static cache rebuilds while the camera is driven
+const REBUILD_SLACK_PX = 24; // screen px the view may run past the cache edge before a driven rebuild
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
@@ -74,6 +80,27 @@ async function main() {
   const app = {};
   const modes = createModes(app);
   events.on("mode", () => hideTooltip()); // a stale tooltip must not float over a mode's panels
+  // V07 §2.2: географический режим обзора (Регион/Город/Локальный) с гистерезисом по относительному зуму.
+  // Ключ — q = cam.scale / cam.fitScale (1.0 = домашний вид). Художественный LOD спрайтов (art/lod.js) не затрагивается.
+  const reviewTracker = createReviewModeTracker();
+  const reviewChip = document.createElement("div");
+  reviewChip.id = "review-mode-chip";
+  reviewChip.setAttribute("aria-live", "polite");
+  Object.assign(reviewChip.style, {
+    position: "fixed", top: "54px", left: "50%", transform: "translateX(-50%)", zIndex: "5",
+    padding: "2px 10px", borderRadius: "9px", fontSize: "11px", letterSpacing: "0.04em",
+    background: "rgba(10, 14, 20, 0.55)", color: "#cfd8e3", pointerEvents: "none", userSelect: "none",
+    fontFamily: "inherit", whiteSpace: "nowrap",
+  });
+  document.body.appendChild(reviewChip);
+  function updateReviewMode() {
+    const q = cam.scale / (cam.fitScale || 1);
+    const mode = reviewTracker.update(q);
+    if (!mode) return;
+    reviewChip.textContent = REVIEW_MODE_LABELS[mode];
+    reviewChip.dataset.mode = mode;
+    events.emit("reviewMode", { mode, q });
+  }
   let ui = null;
   const snapshot = await snapshotModule;
 
@@ -87,6 +114,9 @@ async function main() {
   let gestureZoom = false; // a two-finger pinch is in progress: keep blitting the scaled cache, render at the end
   let dockFramed = false; // the camera was framed for open docks (onDocksChanged) and the user has not moved it since
   let lastFrame = 0;
+  let lastDriveSig = ""; // V07-03: camera signature on the previous frame; a change while cam.moving is false = programmatic drive
+  let driveIdleTimer = 0; // V07-03: redraw and cache rebuild after a driven move stops
+  let lastStaticAt = -1e9; // V07-03: performance.now() of the last renderStatic (throttle for driven rebuilds)
   let animTimer = 0;
   let lastCamSig = "";
   let lastUrlCamSig = "";
@@ -147,7 +177,9 @@ async function main() {
     cache.hits = { resources: hitsOut.resources || [] };
     cache.vp = vp;
     cache.key = cacheKey();
-    record(perf.static, performance.now() - t0);
+    const tEnd = performance.now();
+    lastStaticAt = tEnd; // V07-03: reference point for the driven-rebuild throttle
+    record(perf.static, tEnd - t0);
   }
 
   // --- sprite warm-up ----------------------------------------------------------------------------------------
@@ -208,7 +240,7 @@ async function main() {
     if (list.length > 60) list.shift();
   }
 
-  function draw(moving) {
+  function draw(moving, driven = false) {
     const t0 = performance.now();
     const v = cam.view();
     const c = cache.vp;
@@ -218,7 +250,14 @@ async function main() {
     // Re-render when the cache misses the view, when the zoom has settled, or when a zoom-in gets too blurry.
     // A pinch counts as moving: the scale changes every pointer event, and re-rendering each one would stall.
     const settling = moving || gestureZoom;
-    if (!covers || (!settling && Math.abs(ratio - 1) > 1e-3) || ratio > 2) {
+    const stale = !covers || (!settling && Math.abs(ratio - 1) > 1e-3);
+    // V07-03: on continuous programmatic drive the cache is rebuilt at most once per REBUILD_THROTTLE_MS and only
+    // after the view ran off its edge by more than REBUILD_SLACK_PX (or the zoom-in turned blurry below) —
+    // the rest of the frames stay on the blit path, like a pinch.
+    const outPx = c ? Math.max(c.x0 - v.x0, v.x1 - c.x1, c.y0 - v.y0, v.y1 - c.y1) * cam.scale : Infinity;
+    const throttled = driven && covers && stale &&
+      !(performance.now() - lastStaticAt > REBUILD_THROTTLE_MS && outPx * ratio > REBUILD_SLACK_PX);
+    if ((stale && !throttled) || ratio > 2) {
       // A pure pan (same layer, same zoom) that ran off an edge: lead the new cache in that direction.
       const pan = sameKey && cam.scale === c.s && !gestureZoom
         ? [v.x0 < c.x0 ? -1 : v.x1 > c.x1 ? 1 : 0, v.y0 < c.y0 ? -1 : v.y1 > c.y1 ? 1 : 0] : null;
@@ -256,7 +295,23 @@ async function main() {
     queued = false;
     const dt = lastFrame ? (now - lastFrame) / 1000 : 1 / 60;
     const moving = cam.step(dt);
-    draw(moving);
+    // V07-03: camera position/scale changed between frames without an animation (cam.x/cam.y/cam.scale written
+    // directly — a perf/drone panorama is driven that way): this is not cam.step motion, and without this flag
+    // frame() would demand a full static re-render every such frame. A driven frame runs the moving=true path
+    // (cache blit) with the rebuild throttle from draw(); when the drive goes quiet, one settling draw rebuilds
+    // the cache at the final scale.
+    const driveSig = `${cam.x},${cam.y},${cam.scale}`;
+    const driven = !moving && !gestureZoom && driveSig !== lastDriveSig;
+    lastDriveSig = driveSig;
+    if (driven) {
+      if (driveIdleTimer) clearTimeout(driveIdleTimer);
+      driveIdleTimer = setTimeout(() => {
+        driveIdleTimer = 0;
+        warm.sig = ""; // the warm-up strips are computed for a different camera now
+        requestDraw();
+      }, DRIVE_SETTLE_MS);
+    }
+    draw(moving || driven, driven);
     lastFrame = moving ? now : 0;
     const camSig = `${cam.x},${cam.y},${cam.scale}`;
     if (camSig !== lastCamSig) {
@@ -345,6 +400,7 @@ async function main() {
     updateMinScale(h.fs);
     cam.x = h.x;
     cam.y = h.y;
+    updateReviewMode(); // домашний вид: режим пересчитывается от свежего fitScale
     return true;
   }
 
@@ -957,6 +1013,7 @@ async function main() {
       camEmitAt = performance.now();
       camTimer = 0;
       events.emit("camera", { x: cam.x, y: cam.y, scale: cam.scale, Rpx: w.grid.R * cam.scale, moving: cam.moving });
+      updateReviewMode(); // V07 §2.2: режим обзора пересчитывается на каждом «камерном» событии (тот же дебаунс 100 мс)
     };
     if (now - camEmitAt >= 100) {
       clearTimeout(camTimer);

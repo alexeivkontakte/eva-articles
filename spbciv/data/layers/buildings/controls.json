@@ -1,0 +1,110 @@
+{
+ "historical_center": {
+  "bbox": [
+   30.313,
+   59.932,
+   30.333000000000002,
+   59.946
+  ],
+  "area_deg2": 0.00028,
+  "shares": {
+   "water": 0.041,
+   "built": 0.3441,
+   "park": 0.1008,
+   "meadow": 0.0067,
+   "forest": 0.0059,
+   "other": 0.0762,
+   "unknown": 0.4252
+  },
+  "gap_close_m": 22.0,
+  "shares_after_gap_close": {
+   "water": 0.041,
+   "built": 0.3441,
+   "park": 0.1008,
+   "meadow": 0.0067,
+   "forest": 0.0059,
+   "other": 0.0762,
+   "built_infill": 0.175,
+   "unknown": 0.2502
+  }
+ },
+ "island_park": {
+  "bbox": [
+   30.305,
+   59.962,
+   30.325000000000003,
+   59.976
+  ],
+  "area_deg2": 0.00028,
+  "shares": {
+   "water": 0.014,
+   "built": 0.3149,
+   "park": 0.0955,
+   "meadow": 0.0323,
+   "forest": 0.0139,
+   "other": 0.1866,
+   "unknown": 0.3428
+  }
+ },
+ "dense_residential": {
+  "bbox": [
+   30.441,
+   59.842,
+   30.461000000000002,
+   59.855999999999995
+  ],
+  "area_deg2": 0.00028,
+  "shares": {
+   "water": 0.0,
+   "built": 0.1493,
+   "meadow": 0.0058,
+   "forest": 0.0015,
+   "other": 0.6108,
+   "unknown": 0.2325
+  },
+  "gap_close_m": 22.0,
+  "shares_after_gap_close": {
+   "water": 0.0,
+   "built": 0.1493,
+   "meadow": 0.0058,
+   "forest": 0.0015,
+   "other": 0.6108,
+   "built_infill": 0.0315,
+   "unknown": 0.201
+  }
+ },
+ "roshino_forest": {
+  "bbox": [
+   29.599999999999998,
+   60.253,
+   29.62,
+   60.266999999999996
+  ],
+  "area_deg2": 0.00028,
+  "shares": {
+   "water": 0.0,
+   "built": 0.0772,
+   "park": 0.008,
+   "meadow": 0.006,
+   "forest": 0.0576,
+   "other": 0.4463,
+   "unknown": 0.4049
+  }
+ },
+ "water_hex_gulf": {
+  "bbox": [
+   29.79,
+   59.873000000000005,
+   29.810000000000002,
+   59.887
+  ],
+  "area_deg2": 0.00028,
+  "shares": {
+   "water": 1.0,
+   "built": 0.0,
+   "forest": 0.0,
+   "other": 0.0,
+   "unknown": 0.0
+  }
+ }
+}
