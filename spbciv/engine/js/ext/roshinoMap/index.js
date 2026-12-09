@@ -6,6 +6,8 @@
 const SRC = "../../../../data/layers/roshino-detail.json";
 const POI_COLOR = { station: "#d24b4b", medical: "#e4574f", culture: "#8a63d2", finance: "#2f9e63", shop: "#3b82c4", education: "#d9a13b" };
 
+import { labelsHidden, claimLabelBox } from "../../render/labelslens.js";
+
 export async function install(app) {
   const data = await fetch(new URL(SRC, import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   if (!data || !data.streets) {
@@ -37,10 +39,15 @@ export async function install(app) {
         ctx.textAlign = "center";
         ctx.fillStyle = "rgba(210,235,245,0.85)";
         for (const w of data.water || []) {
-          if (!w.name) continue;
+          if (!w.name || labelsHidden()) continue; // V07 §4: линза «Без подписей»
           const rg = w.rings[0];
           let ax = 0, ay = 0; for (const p of rg) { ax += p[0]; ay += p[1]; }
-          ctx.fillText(w.name, ax / rg.length, ay / rg.length);
+          const cx0 = ax / rg.length, cy0 = ay / rg.length;
+          const [sx, sy] = cam.toScreen(cx0, cy0);
+          const hw = (ctx.measureText(w.name).width * s) / 2;
+          if (!claimLabelBox([sx - hw, sy - 6, sx + hw, sy + 6])) continue; // V07 §4: per-frame декластер
+          c.waterLabels = (c.waterLabels || 0) + 1;
+          ctx.fillText(w.name, cx0, cy0);
         }
       }
       // реки
@@ -76,13 +83,18 @@ export async function install(app) {
         ctx.lineWidth = 3 / s;
         ctx.stroke();
         c.lindulo++;
-        if (s >= 3.5) {
+        if (s >= 3.5 && !labelsHidden()) { // V07 §4: линза «Без подписей»
           ctx.font = `600 ${(13 / s).toFixed(3)}px Georgia`;
           ctx.textAlign = "center";
           ctx.lineWidth = 3 / s; ctx.strokeStyle = "rgba(8,12,16,0.75)";
           ctx.fillStyle = "rgba(190,235,190,0.95)";
-          ctx.strokeText(li.label, li.labelXY[0], li.labelXY[1]);
-          ctx.fillText(li.label, li.labelXY[0], li.labelXY[1]);
+          const [lsx, lsy] = cam.toScreen(li.labelXY[0], li.labelXY[1]);
+          const lhw = (ctx.measureText(li.label).width * s) / 2;
+          if (claimLabelBox([lsx - lhw, lsy - 8, lsx + lhw, lsy + 8])) { // V07 §4: per-frame декластер
+            c.roshinoLabels = (c.roshinoLabels || 0) + 1;
+            ctx.strokeText(li.label, li.labelXY[0], li.labelXY[1]);
+            ctx.fillText(li.label, li.labelXY[0], li.labelXY[1]);
+          }
         }
       }
       // улицы: тропы → дороги → главные
@@ -112,7 +124,7 @@ export async function install(app) {
         ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
         c.poi++;
       }
-      if (s >= 15) {
+      if (s >= 15 && !labelsHidden()) { // V07 §4: линза «Без подписей»
         ctx.font = `600 ${(11 / s).toFixed(3)}px Inter, system-ui, sans-serif`;
         ctx.textAlign = "left";
         ctx.lineWidth = 3 / s; ctx.strokeStyle = "rgba(10,12,16,0.8)";

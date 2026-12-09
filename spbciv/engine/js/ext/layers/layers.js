@@ -11,6 +11,7 @@ import { drawRoads, drawRail, drawPort, drawAirport, drawTradeRoutes, hitRoute, 
 import { drawFort, drawRestricted, drawProtected, drawWonder, drawPlaque } from "../../render/art/sites.js";
 import { visibleSites, siteSize, hitSites } from "./model.js";
 import { esc } from "../../format.js";
+import { labelsHidden } from "../../render/labelslens.js";
 
 const inVp = (it, vp, padKm) => it.x > vp.x0 - padKm && it.x < vp.x1 + padKm && it.y > vp.y0 - padKm && it.y < vp.y1 + padKm;
 
@@ -156,6 +157,7 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     visible: () => (!!on.wonders && m.wonders.length > 0) || (!!on.military && m.installations.length > 0),
     sig: () => `v${m.version}|${on.wonders ? 1 : 0}${on.military ? 1 : 0}|${cvKey()}`,
     draw(ctx, vp, w, o) {
+      if (labelsHidden()) return; // V07 §4: линза «Без подписей» — плашки фортов/чудес это текст
       const list = [];
       if (on.wonders) list.push(...wonders.list(o.Rpx));
       if (on.military && o.Rpx >= 60) list.push(...forts.list(o.Rpx).filter((it) => it.tier === "major"));

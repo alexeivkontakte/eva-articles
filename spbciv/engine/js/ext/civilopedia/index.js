@@ -51,6 +51,9 @@ export async function install(app) {
       .then((d) => {
         arts = Array.isArray(d) ? d : [];
         byId = new Map(arts.map((a) => [a.id, a]));
+        // Снимок привязок для приёмочного смоука (CDP): id статьи → map_ref.
+        window.__spbcivMapRefs = Object.fromEntries(
+          arts.filter((a) => a.map_ref).map((a) => [a.id, a.map_ref]));
         return arts;
       })
       .catch((err) => {
@@ -135,6 +138,13 @@ export async function install(app) {
   };
   /** Город на карте, сопоставленный статье (переход статья→карта). */
   const cityForArticle = (id) => (app.data?.cities || []).find((c) => articleIdForPlace(c) === id) || null;
+  // V07-06 (ТЗ п.5): детерминированная привязка статьи к карте из data
+  // (web/tools/v07/link_map_refs.py): kind=point — конкретный объект (станция,
+  // роща, озеро), kind=city — город/район; старая эвристика остаётся фолбэком.
+  const mapRefFor = (id) => {
+    const ref = byId.get(id)?.map_ref;
+    return ref && (ref.kind === "point" || ref.kind === "city") ? ref : null;
+  };
 
   const matches = (a, q) => {
     const hay = [a.title, ...(a.aliases || []), ...(a.keywords || [])].map(norm).join("\n");
@@ -164,8 +174,9 @@ export async function install(app) {
       ? arts.filter((a) => (!q || matches(a, q)) && (!state.cat || (a.categories || []).includes(state.cat)))
       : [byId.get(state.focus)].filter(Boolean);
     const focusCity = state.focus ? cityForArticle(state.focus) : null;
+    const focusRef = state.focus ? mapRefFor(state.focus) : null;
     elMeta.innerHTML = state.focus
-      ? `Статья <button type="button" class="cip-back">← Каталог</button>${focusCity ? ` <button type="button" class="cip-tomap" data-tomap="${esc(state.focus)}" title="Закрыть статью и выделить объект на карте">📍 Показать на карте</button>` : ""}`
+      ? `Статья <button type="button" class="cip-back">← Каталог</button>${focusRef || focusCity ? ` <button type="button" class="cip-tomap" data-tomap="${esc(state.focus)}" title="Закрыть статью и выделить объект на карте">📍 Показать на карте</button>` : ""}`
       : `${vis.length} ${plural(vis.length, "статья", "статьи", "статей")} · всего ${arts.length}`;
     elList.innerHTML = vis.length ? vis.map(cardHtml).join("") : `<p class="cip-empty">Ничего не найдено. Попробуйте другое слово или сбросьте фильтр категории.</p>`;
     elCats.querySelectorAll("button").forEach((b) => {
@@ -221,8 +232,17 @@ export async function install(app) {
     if (e.target.closest(".cip-back")) { state.focus = null; renderList(); return; }
     const tm = e.target.closest(".cip-tomap");
     if (tm) {
-      const city = cityForArticle(tm.dataset.tomap);
+      const id = tm.dataset.tomap;
+      const ref = mapRefFor(id);
       close();
+      if (ref && ref.kind === "point" && Number.isFinite(ref.x) && app.cam) {
+        app.cam.flyTo(ref.x, ref.y, app.cam.scale, 650); // конкретный объект: станция, роща, озеро
+        app.requestDraw(); // кадр-пинка: полёт камеры исполняется в цикле отрисовки
+        return;
+      }
+      const city = (ref && ref.kind === "city"
+        ? (app.data?.cities || []).find((c) => c.name === ref.ref || c.full === ref.ref)
+        : null) || cityForArticle(id);
       if (city) app.selectCity(city, { fly: true });
       return;
     }

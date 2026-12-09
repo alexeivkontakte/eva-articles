@@ -19,6 +19,7 @@
 // Projection (web/tools/v04/gen-world.py, the one the shipped world.json v3 was built with):
 //   x = (lon − 28.40) · KX, y = (60.30 − lat) · KY, KX = 111.32·cos(59.9°) ≈ 55.83, KY = 111.32 (km).
 import { esc } from "../../format.js";
+import { labelsHidden, claimLabelBox } from "../../render/labelslens.js";
 
 const LON0 = 28.4, LAT0 = 60.3, KY = 111.32;
 const KX = 111.32 * Math.cos((59.9 * Math.PI) / 180);
@@ -206,18 +207,38 @@ export async function install(app) {
         ctx.arc(st.x, st.y, r, 0, Math.PI * 2);
         ctx.fillStyle = st.fact ? "#7fd4a0" : "#f8f0d8";
         ctx.fill();
-        if (s >= 5 && !isMobileLabel(cam)) {
-          ctx.font = `${11 / s}px ${SERIF}`;
-          ctx.textAlign = "left"; ctx.textBaseline = "middle";
-          const tx = st.x + r * 2.6;
+      }
+      // V07 §4: слой подписей — сначала пригородные станции (их приоритет выше), потом метро (73).
+      // Каждая подпись идёт через общий greedy-декластер claimLabelBox (css-пиксели вьюпорта);
+      // отсечённая пересечением не рисуется и попадает в счётчик dropped (app.labelStats).
+      const railLabels = s >= 5 && !isMobileLabel(cam) && !labelsHidden() && !metroOv.hidden;
+      if (railLabels) {
+        ctx.font = `${11 / s}px ${SERIF}`;
+        ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        for (const st of stations) {
+          const rr = dotR(cam) * (st.kind === "station" ? 1.35 : 1);
+          const [sx, sy] = cam.toScreen(st.x, st.y);
+          const tx = st.x + rr * 2.6;
+          const wpx = ctx.measureText(st.name).width * s;
+          if (!claimLabelBox([sx + (tx - st.x) * s - 2, sy - 7, sx + (tx - st.x) * s + wpx + 2, sy + 7])) continue;
           ctx.fillStyle = "rgba(8,10,14,.7)";
-          const wpx = ctx.measureText(st.name).width;
-          ctx.fillRect(tx - 2 / s, st.y - 7 / s, (wpx + 4) / 1, 14 / s);
+          ctx.fillRect(tx - 2 / s, st.y - 7 / s, (wpx + 4) / s, 14 / s);
           ctx.fillStyle = "#f3dc9c";
           ctx.fillText(st.name, tx, st.y);
         }
+        for (const st of metroStations) {
+          const rr = dotR(cam) * 0.9;
+          const [sx, sy] = cam.toScreen(st.x, st.y);
+          const tx = st.x + rr * 2.2;
+          const wpx = ctx.measureText("м." + st.name).width * s;
+          if (!claimLabelBox([sx + (tx - st.x) * s - 1, sy - 6, sx + (tx - st.x) * s + wpx + 1, sy + 6])) continue;
+          ctx.fillStyle = "rgba(8,10,14,.65)";
+          ctx.fillRect(tx - 1 / s, st.y - 6 / s, wpx / s + 2 / s, 12 / s);
+          ctx.fillStyle = "#d9c4e8";
+          ctx.fillText("м." + st.name, tx, st.y);
+        }
       }
-      if (!train.on) return;
+      if (!train.on || labelsHidden()) return;
       // the train: a little EMU sprite, direction-aware, with the honest caption
       const L = 3.4, Hw = 1.15; // train box in km-ish units (scaled with zoom below)
       const k = 1 / Math.max(s / 6, 1); // keep the sprite ~constant on screen once zoomed in
@@ -278,15 +299,8 @@ export async function install(app) {
         ctx.arc(st.x, st.y, r, 0, Math.PI * 2);
         ctx.fillStyle = "#c07fd4"; // фиолетовый — отличается от пригородных станций
         ctx.fill();
-        if (s >= 5 && !isMobileLabel(cam)) {
-          ctx.font = `${10.5 / s}px ${SERIF}`;
-          ctx.textAlign = "left"; ctx.textBaseline = "middle";
-          ctx.fillStyle = "rgba(8,10,14,.65)";
-          const wpx = ctx.measureText("м." + st.name).width;
-          ctx.fillRect(st.x + r * 2.2 - 1 / s, st.y - 6 / s, wpx + 2 / s, 12 / s);
-          ctx.fillStyle = "#d9c4e8";
-          ctx.fillText("м." + st.name, st.x + r * 2.2, st.y);
-        }
+        // V07 §4: подписи метро переехали в n4rail-train (там общий декластер с пригородными,
+        // у пригородных приоритет выше; линза «Без подписей» гасит их там же, точки остаются).
       }
     },
   };

@@ -19,6 +19,7 @@ import { drawWater, drawRivers, strokeSegs } from "./art/water.js";
 import { drawLandmarks, loadLandmarks } from "./art/landmarks.js";
 import { lodFor } from "./art/lod.js";
 import { levelFor, levelGeom, latticeRect } from "./hexlevels.js";
+import { labelsHidden } from "./labelslens.js";
 
 export const OCEAN_BG = OCEAN_DEEP_CSS;
 export { cityIsDot } from "./art/city.js";
@@ -636,6 +637,7 @@ function stateCells(w) {
 }
 
 function drawStateLabels(ctx, vp, w, Rpx) {
+  if (labelsHidden()) return; // V07 §4: линза «Без подписей»
   const { s } = vp;
   const spaced = "letterSpacing" in ctx;
   const cells = stateCells(w);

@@ -6,6 +6,7 @@ import { drawIcon, hasIcon } from "../../icons.js";
 import { compact } from "./fmt.js";
 import { css } from "../../color.js";
 import { LAND, resourceValue } from "./model.js";
+import { labelsHidden } from "../../render/labelslens.js";
 
 const SANS = "-apple-system, 'Segoe UI', system-ui, sans-serif";
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
@@ -210,7 +211,7 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
       ctx.stroke();
       const iy = sy - (label ? r * 0.08 : 0);
       if (!(d.icon && hasIcon(d.icon) && drawIcon(ctx, d.icon, sx, iy, r * 1.05, { bg: d.color }))) tentMark(ctx, sx, iy, r);
-      if (label) {
+      if (label && !labelsHidden()) { // V07 §4: линза «Без подписей» — текст плашки, саму плашку-иконку не трогаем
         const ty = sy + r * 0.98;
         roundRect(ctx, sx - tw / 2, ty - 7, tw, 14, 7);
         ctx.fillStyle = "rgba(8,12,18,.92)";
@@ -331,6 +332,7 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
   }
 
   function pill(ctx, sx, sy, t, full) {
+    if (labelsHidden()) return; // V07 §4: линза «Без подписей» — пилюля урожаев это текст
     const h = full ? 16 : 13;
     const fs = full ? 10 : 9;
     ctx.font = `600 ${fs}px ${SANS}`;
@@ -382,6 +384,7 @@ export function createMapLayer(app, { focusRect = () => null } = {}) {
   }
 
   function siteLabel(ctx, sx, sy, name, val, more, color, focused) {
+    if (labelsHidden()) return; // V07 §4: линза «Без подписей»
     ctx.font = `bold 11px ${SERIF}`;
     const nw = ctx.measureText(name).width;
     ctx.font = `600 10px ${SANS}`;

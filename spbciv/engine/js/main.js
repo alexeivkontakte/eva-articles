@@ -2,6 +2,7 @@ import { Camera } from "./camera.js";
 import { prepareWorld, applyLens, stateIndex } from "./world.js";
 import * as mapRender from "./render/map.js";
 import { drawBanners } from "./render/banners.js";
+import { labelsHidden, setLabelsHidden, resetLabelRegistry } from "./render/labelslens.js";
 import { renderTopbar } from "./ui/topbar.js";
 import { showCellTooltip, showCityTooltip, showHtmlTooltip, hideTooltip } from "./ui/tooltip.js";
 import { initLensDock, formatLensValue, lensValueAt } from "./ui/lenses.js";
@@ -284,6 +285,7 @@ async function main() {
     // Plates of cities beside an open dock stay clear of it (desktop docks only; phones use a bottom sheet).
     const d = isMobile() ? null : dockState();
     state.bannerBounds = d && d.open ? { x0: d.l, x1: cam.w - d.r } : null;
+    resetLabelRegistry(); // V07 §4: единый реестр боксов подписей — чистим каждый кадр до баннеров
     hits = drawBanners(ctx, cam, w, state, nation.yields, nation);
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -941,6 +943,14 @@ async function main() {
     };
     sync();
   }
+  // V07 §4: линза «Без подписей» — чип в доке + программный ключ app.labelsOff (render/labelslens.js).
+  const noLabelsBtn = document.getElementById("btn-no-labels");
+  const syncNoLabels = () => {
+    if (!noLabelsBtn) return;
+    noLabelsBtn.classList.toggle("active", labelsHidden());
+    noLabelsBtn.setAttribute("aria-pressed", String(labelsHidden()));
+  };
+  if (noLabelsBtn) noLabelsBtn.onclick = () => { setLabelsHidden(!labelsHidden()); syncNoLabels(); requestDraw(); };
   const mmBtn = document.getElementById("btn-minimap");
   if (mmBtn) {
     mmBtn.innerHTML = icon("terrain", "🗺️", { size: 18 });
@@ -1257,7 +1267,8 @@ async function main() {
       const all = [null, ...lensFile.lenses];
       const step = e.shiftKey ? -1 : 1;
       setLens(all[(all.indexOf(state.lens) + step + all.length) % all.length]);
-    } else if (k === "r" && w.resources) resBtn?.click();
+    } else if (k === "k") { setLabelsHidden(!labelsHidden()); syncNoLabels(); requestDraw(); }
+    else if (k === "r" && w.resources) resBtn?.click();
   });
   window.addEventListener("keyup", (e) => {
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -1384,6 +1395,13 @@ async function main() {
   });
   Object.defineProperties(app, {
     mode: { get: () => modes.mode, enumerable: true }, // name of the active mode or null
+    // V07 §4: программный выключатель подписей (линза «Без подписей») + счётчики декластера за кадр
+    labelsOff: {
+      get: () => labelsHidden(),
+      set: (v) => { setLabelsHidden(!!v); syncNoLabels(); requestDraw(); },
+      enumerable: true,
+    },
+    labelStats: { get: () => (window.__labelsLens ? window.__labelsLens.labelStats() : null), enumerable: true },
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
   window.__app = app;

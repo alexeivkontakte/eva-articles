@@ -23,6 +23,7 @@ import { drawIcon, hasIcon } from "../icons.js";
 import { compact, popShort } from "../ext/cityView/fmt.js"; // format.js plus a 1000K → 1.0M roll-over fix
 import { isCapital } from "../world.js";
 import { cityIsDot } from "./art/city.js";
+import { labelsHidden } from "./labelslens.js";
 
 const SERIF = '"Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 const SANS = "-apple-system, system-ui, sans-serif";
@@ -575,6 +576,7 @@ function popFloor(Rpx) {
  * slid inside them, with the pointer still aimed at the city.
  */
 export function drawBanners(ctx, cam, w, state, yields, nation = state.nation) {
+  if (labelsHidden()) return []; // V07 §4: линза «Без подписей» — баннеры это текст; hits пустой
   const { grid } = w;
   const Rpx = grid.R * cam.scale;
   const minPop = popFloor(Rpx);
