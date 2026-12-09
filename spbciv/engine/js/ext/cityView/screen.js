@@ -11,6 +11,7 @@ import { sparkline, meter, bar } from "./charts.js";
 import { popSeries, rankCount, resourceValue, LAND } from "./model.js";
 import { citizensHtml, mountCitizens } from "./citizens.js";
 import { badgeHtml, cityDistricts, districtsHtml } from "./districts.js";
+import { ROSHINO_TABS, roshinoShell, roshinoHtml } from "./roshino.js";
 
 const TABS = [
   ["citizens", "Жители", "pop"],
@@ -73,7 +74,9 @@ function header(m) {
       <div class="cv-tt">
         <h2 class="cv-name" tabindex="-1">${isCapital(c) ? `<span class="cv-cap" title="Столица страны">★</span> ` : ""}${esc(c.name)}</h2>
         <div class="cv-full">${esc(c.full || "")}</div>
+        ${Array.isArray(c.aliases) && c.aliases.length ? `<div class="cv-alias">${esc(c.aliases.join("/"))} до 1948</div>` : ""}
         <div class="cv-typeslot" data-ctype></div>
+        ${window.__spbcivPedia?.articleButton?.(c) || ""}
         ${chips ? `<div class="chips">${chips}</div>` : ""}
       </div>
     </div>
@@ -87,10 +90,11 @@ function header(m) {
       ${rankBadge(r.gdp, N("gdp"), "ВРП")}
       ${rankBadge(r.gdp_per_capita, N("gdp_per_capita"), "ВРП на человека")}
       ${rankBadge(r.growth, N("growth"), "Рост", r.growth != null ? `Рост: #${r.growth} из ${N("growth")} (1 = растёт быстрее всех)` : "")}
+      ${c.profile === "roshino" ? `<div class="cv-rank-note">посёлок, вне агломерационного ранжирования СПб</div>` : ""}
     </div>
   </header>
   <nav class="cv-tabs" aria-label="Разделы карточки города">
-    ${TABS.map(([id, label, ic]) => `<button type="button" data-tab="${id}">${icon(ic, "•", { size: 14 })}<span>${label}</span></button>`).join("")}
+    ${(c.profile === "roshino" ? TABS.concat(ROSHINO_TABS) : TABS).map(([id, label, ic]) => `<button type="button" data-tab="${id}">${icon(ic, "•", { size: 14 })}<span>${label}</span></button>`).join("")}
   </nav>`;
 }
 
@@ -367,7 +371,7 @@ export function goToSection(el, id) {
 export function render(el, m, h) {
   el.classList.add("cv-dock");
   el.style.setProperty("--sc", css(m.stateRGB));
-  el.innerHTML = header(m) + citizens(m) + districts(m) + economy(m) + workforce(m) + resources(m) + compare(m) + footer(m);
+  el.innerHTML = header(m) + citizens(m) + districts(m) + economy(m) + workforce(m) + resources(m) + compare(m) + (m.city.profile === "roshino" ? roshinoShell() : "") + footer(m);
   el.scrollTop = 0;
 
   el.querySelector("[data-close]").onclick = () => h.onClose();
@@ -432,4 +436,12 @@ export function render(el, m, h) {
   Promise.resolve(h.loadCounties()).then((data) => {
     if (host.isConnected) host.innerHTML = countiesTable(m, data);
   }, () => { if (host.isConnected) host.innerHTML = `<p class="muted cv-note">Данные по территориям недоступны.</p>`; });
+
+  // Профиль «roshino»: аддитивные секции из v04/data/cityview-roshino.json (ETL из фактпака).
+  if (m.city.profile === "roshino") {
+    Promise.resolve(h.loadData?.("cityview-roshino")).then((doc) => {
+      const byId = Object.fromEntries(((doc && doc.sections) || []).map((x) => [x.id, x]));
+      el.querySelectorAll("[data-roshino]").forEach((d) => { if (d.isConnected) d.innerHTML = roshinoHtml(byId[d.dataset.roshino]); });
+    }, () => { el.querySelectorAll("[data-roshino]").forEach((d) => { if (d.isConnected) d.innerHTML = roshinoHtml(null); }); });
+  }
 }

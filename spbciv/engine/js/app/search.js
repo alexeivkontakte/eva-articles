@@ -20,8 +20,9 @@ export function initSearch(opts) {
 
   const entries = [];
   for (const c of opts.cities || []) {
+    // Historic/foreign aliases (c.aliases, e.g. Райвола/Raivola → Рощино) also match; results still show c.name.
     entries.push({ kind: "city", city: c, name: c.name, n: norm(c.name), full: norm(c.full), pop: c.population || 0,
-      sub: c.full || "", label: c.name });
+      sub: c.full || "", label: c.name, ali: (Array.isArray(c.aliases) ? c.aliases : []).map(norm).filter(Boolean) });
   }
   (opts.states || []).forEach((s, index) => {
     if (!s) return;
@@ -39,6 +40,10 @@ export function initSearch(opts) {
     if ((" " + e.full).includes(" " + q)) return 3;
     if (e.n.includes(q)) return 4;
     if (e.full.includes(q)) return 5;
+    for (const a of e.ali || []) {
+      if (a.startsWith(q)) return 6;
+      if (a.includes(q)) return 7;
+    }
     return -1;
   }
 
