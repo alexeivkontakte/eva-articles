@@ -1,0 +1,825 @@
+[
+ {
+  "id": "a-dist-admiralteysky",
+  "title": "Адмиралтейский район (район Санкт-Петербурга)",
+  "summary": "Адмиралтейский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1994 году. Население — 154 424 человек (оценка 2025, Википедия). Площадь — 14.55 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Адмиралтейский район",
+   "Адмиралтейский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Адмиралтейский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Адмиралтейский район",
+    "url": "https://ru.wikipedia.org/wiki/Адмиралтейский_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-centralny",
+  "title": "Центральный район (район Санкт-Петербурга)",
+  "summary": "Центральный район — внутригородская территория (район) Санкт-Петербурга. Образован в 1994 году. Население — 198 862 человек (оценка 2025, Википедия). Площадь — 18.68 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Центральный район",
+   "Центральный район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Центральный район"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Центральный район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Центральный_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-frunzensky",
+  "title": "Фрунзенский район (район Санкт-Петербурга)",
+  "summary": "Фрунзенский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1936 году. Население — 412 471 человек (оценка 2025, Википедия). Площадь — 39.55 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Фрунзенский район",
+   "Фрунзенский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Фрунзенский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Фрунзенский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Фрунзенский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-kalinsky",
+  "title": "Калининский район (район Санкт-Петербурга)",
+  "summary": "Калининский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1936 году. Население — 532 972 человек (оценка 2025, Википедия). Площадь — 42.39 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Калининский район",
+   "Калининский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Калининский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Калининский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Калининский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-kirovsky",
+  "title": "Кировский район (район Санкт-Петербурга)",
+  "summary": "Кировский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1930 году. Население — 329 419 человек (оценка 2025, Википедия). Площадь — 48.56 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Кировский район",
+   "Кировский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Кировский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Кировский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Кировский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-kolpinsky",
+  "title": "Колпинский район (район Санкт-Петербурга)",
+  "summary": "Колпинский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1936 году. Население — 189 870 человек (оценка 2025, Википедия). Площадь — 108.7 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Колпинский район",
+   "Колпинский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Колпинский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Колпинский район",
+    "url": "https://ru.wikipedia.org/wiki/Колпинский_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-krasnogvardeysky",
+  "title": "Красногвардейский район (район Санкт-Петербурга)",
+  "summary": "Красногвардейский район — внутригородская территория (район) Санкт-Петербурга. Население — 368 354 человек (оценка 2025, Википедия). Площадь — 59.35 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Красногвардейский район",
+   "Красногвардейский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Красногвардейский район"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Красногвардейский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Красногвардейский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-krasnoselsky",
+  "title": "Красносельский район (район Санкт-Петербурга)",
+  "summary": "Красносельский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1973 году. Население — 440 817 человек (оценка 2025, Википедия). Площадь — 95.77 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Красносельский район",
+   "Красносельский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Красносельский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Красносельский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Красносельский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-kronstadtsky",
+  "title": "Кронштадт (район Санкт-Петербурга)",
+  "summary": "Кронштадт — внутригородская территория (район) Санкт-Петербурга. Образован в 1992 году. Население — 44 655 человек (оценка 2025, Википедия). Площадь — 21.07 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Кронштадт",
+   "Кронштадтский район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Кронштадт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Кронштадт",
+    "url": "https://ru.wikipedia.org/wiki/Кронштадт",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-kurortny",
+  "title": "Курортный район (район Санкт-Петербурга)",
+  "summary": "Курортный район — внутригородская территория (район) Санкт-Петербурга. Образован в 1946 году. Население — 84 309 человек (оценка 2025, Википедия). Площадь — 288.64 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Курортный район",
+   "Курортный район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Курортный район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Курортный район",
+    "url": "https://ru.wikipedia.org/wiki/Курортный_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-moskovsky",
+  "title": "Московский район (район Санкт-Петербурга)",
+  "summary": "Московский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1919 году. Население — 333 941 человек (оценка 2025, Википедия). Площадь — 78 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Московский район",
+   "Московский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Московский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Московский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Московский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-nevsky",
+  "title": "Невский район (район Санкт-Петербурга)",
+  "summary": "Невский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1917 году. Население — 556 880 человек (оценка 2025, Википедия). Площадь — 65.24 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Невский район",
+   "Невский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Невский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Невский район",
+    "url": "https://ru.wikipedia.org/wiki/Невский_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-petrodvoretsky",
+  "title": "Петродворцовый район (район Санкт-Петербурга)",
+  "summary": "Петродворцовый район — внутригородская территория (район) Санкт-Петербурга. Образован в 1938 году. Население — 134 895 человек (оценка 2025, Википедия). Площадь — 116.66 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Петродворцовый район",
+   "Петродворцовый район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Петродворцовый район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Петродворцовый район",
+    "url": "https://ru.wikipedia.org/wiki/Петродворцовый_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-petrogradsky",
+  "title": "Петроградский район (район Санкт-Петербурга)",
+  "summary": "Петроградский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1917 году. Население — 118 213 человек (оценка 2025, Википедия). Площадь — 20.72 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Петроградский район",
+   "Петроградский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Петроградский район"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Петроградский район",
+    "url": "https://ru.wikipedia.org/wiki/Петроградский_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-primorsky",
+  "title": "Приморский район (район Санкт-Петербурга)",
+  "summary": "Приморский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1936 году. Население — 714 854 человек (оценка 2025, Википедия). Площадь — 116.49 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Приморский район",
+   "Приморский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Приморский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Приморский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Приморский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-pushkinsky",
+  "title": "Пушкинский район (район Санкт-Петербурга)",
+  "summary": "Пушкинский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1938 году. Население — 277 341 человек (оценка 2025, Википедия). Площадь — 253.04 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Пушкинский район",
+   "Пушкинский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Пушкинский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Пушкинский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Пушкинский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-vasileostrovsky",
+  "title": "Василеостровский район (район Санкт-Петербурга)",
+  "summary": "Василеостровский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1917 году. Население — 208 720 человек (оценка 2025, Википедия). Площадь — 22.81 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Василеостровский район",
+   "Василеостровский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Василеостровский район"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Василеостровский район",
+    "url": "https://ru.wikipedia.org/wiki/Василеостровский_район",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-dist-vyborgsky",
+  "title": "Выборгский район (район Санкт-Петербурга)",
+  "summary": "Выборгский район — внутригородская территория (район) Санкт-Петербурга. Образован в 1917 году. Население — 551 925 человек (оценка 2025, Википедия). Площадь — 120.88 км² (OSM-снимок 2026-12-01).",
+  "aliases": [
+   "Выборгский район",
+   "Выборгский район район"
+  ],
+  "keywords": [
+   "Санкт-Петербург",
+   "район",
+   "Выборгский район",
+   "официальный сайт"
+  ],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Выборгский район (Санкт-Петербург)",
+    "url": "https://ru.wikipedia.org/wiki/Выборгский_район_(Санкт-Петербург)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+    "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+    "url": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+    "license": "ODbL 1.0",
+    "retrieved_at": "2026-12-01"
+   }
+  ]
+ },
+ {
+  "id": "a-lindul-grove",
+  "title": "Линдуловская роща",
+  "summary": "Государственный природный заказник «Линдуловская роща» — старейшее в России и Европе искусственное насаждение лиственницы (1738–1750 гг., по указу Петра I, посевы форстмейстера Ф.Г. Фокеля), созданное для кораблестроения.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "nature",
+   "heritage"
+  ],
+  "sources": [
+   {
+    "publisher": "ООПТ Ленинградской области (ooptlo.ru)",
+    "title": "Природный заказник «Линдуловская роща»",
+    "url": "https://ooptlo.ru/",
+    "license": "см. условия правообладателя",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "Kudago City Guides",
+    "title": "Рощино и окрестности (путеводитель)",
+    "url": "https://kudago.com/",
+    "license": "см. условия правообладателя",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-nature-lakes",
+  "title": "Природа Рощино: озёра и леса",
+  "summary": "Речная система Рощинки и проточное Рощинское озеро; в окрестностях посёлка озёра Котловинное, Балоково, Заливное; наблюдения 2015–2021 гг. зафиксировали 77 видов птиц — 23% орнитофауны Ленинградской области.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "nature"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощино (Ленинградская область)",
+    "url": "https://ru.wikipedia.org/wiki/Рощино_(Ленинградская_область)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-raivola-history",
+  "title": "Райвола: история 1559–1948",
+  "summary": "История деревни Райвола: упоминание 1559 года, владения Салтыковых, железоделательный завод 1800 года, дачный бум начала XX века (574 дачи в 1908 г.), переименование 1948 года.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "history"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощино (Ленинградская область)",
+    "url": "https://ru.wikipedia.org/wiki/Рощино_(Ленинградская_область)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "Госуслуги / Госинформация",
+    "title": "Историческая справка о Рощино",
+    "url": "https://www.gosuslugi.ru/",
+    "license": "см. условия правообладателя",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-roshino-overview",
+  "title": "Рощино",
+  "summary": "Рощино (до 1948 — Райвола) — посёлок городского типа в Выборгском районе Ленинградской области, административный центр Рощинского городского поселения; 16 162 жителя по переписи 2021 года.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощино (Ленинградская область)",
+    "url": "https://ru.wikipedia.org/wiki/Рощино_(Ленинградская_область)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощинское городское поселение",
+    "url": "https://ru.wikipedia.org/wiki/Рощинское_городское_поселение",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-settlement-today",
+  "title": "Современное Рощинское поселение",
+  "summary": "Рощинское городское поселение образовано 1 января 2006 года; в составе — Рощино (пгт), Волочаевка, Ганино, Каннельярви, Лебяжье, Мухино, Цвелодубово и другие населённые пункты.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "governance",
+   "population"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощинское городское поселение",
+    "url": "https://ru.wikipedia.org/wiki/Рощинское_городское_поселение",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-sodergran",
+  "title": "Эдит Сёдергран в Райволе",
+  "summary": "Шведоязычная финская поэтесса Эдит Сёдергран (1892–1923) с 1914 года жила в Райволе, где умерла от туберкулёза; её дом разрушен во время Второй мировой войны, могила сохранилась в Рощине.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "culture",
+   "people"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Сёдергран, Эдит",
+    "url": "https://ru.wikipedia.org/wiki/Сёдергран,_Эдит",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-station-lastochka",
+  "title": "Станция Рощино и «Ласточки»",
+  "summary": "Товарно-пассажирская станция Рощино Выборгского направления ОЖД (63-й км, открыта в 1869 году, 6 путей); вокзал открыт после реконструкции 30 мая 2018 года; сообщение с Петербургом электропоездами «Ласточка».",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "transport"
+  ],
+  "sources": [
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощино (станция)",
+    "url": "https://ru.wikipedia.org/wiki/Рощино_(станция)",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "a-volochayevka",
+  "title": "Волочаевка: мемориал и посёлок",
+  "summary": "Посёлок Волочаевка (504 жителя, 2021) у трассы «Скандинавия»; мемориальный комплекс боевой славы на рубеже боёв 1939–1944 годов.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "heritage"
+  ],
+  "sources": [
+   {
+    "publisher": "Госуслуги / Госинформация",
+    "title": "Историческая справка о Рощино",
+    "url": "https://www.gosuslugi.ru/",
+    "license": "см. условия правообладателя",
+    "retrieved_at": "2026-12-08"
+   },
+   {
+    "publisher": "Википедия (рус.)",
+    "title": "Рощинское городское поселение",
+    "url": "https://ru.wikipedia.org/wiki/Рощинское_городское_поселение",
+    "license": "CC BY-SA 4.0",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ },
+ {
+  "id": "article:test-draft",
+  "title": "Черновик-тест",
+  "summary": "Черновик без источников — не должен попасть в публичный индекс.",
+  "aliases": [],
+  "keywords": [],
+  "categories": [
+   "history"
+  ],
+  "sources": []
+ },
+ {
+  "id": "article:test-roshchino",
+  "title": "Рощино (тест)",
+  "summary": "Тестовая статья для проверки quality-gate конвейера базы знаний: должна пройти в dist как reviewed со ссылкой на источник.",
+  "aliases": [
+   "Райвола",
+   "Raivola"
+  ],
+  "keywords": [],
+  "categories": [
+   "territories"
+  ],
+  "sources": [
+   {
+    "publisher": "Правительство ЛО",
+    "title": "Тестовый источник",
+    "url": "https://vbglenobl.ru/",
+    "license": "открытый доступ, пересказ",
+    "retrieved_at": "2026-12-08"
+   }
+  ]
+ }
+]
