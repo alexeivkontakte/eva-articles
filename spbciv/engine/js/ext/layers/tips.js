@@ -1,6 +1,7 @@
 // Hover tooltips for the map-art layers (HTML strings; every data value is escaped). Each says where the number comes
 // from and the caveat that matters for it (FAF values are model estimates; bases have no published headcount; the
 // trade arc is a drawing aid; curated landmarks are an editorial pick).
+// Подписи — по-русски; тоннаж в тоннах, деньги в ₽ (docs/v05/DATA_AUDIT.md §8).
 import { esc, compact, int, pct } from "../../format.js";
 import { FORT_KINDS, fortKind, WONDER_KINDS } from "../../render/art/sites.js";
 import { MODE_STYLE } from "../../render/art/improvements.js";
@@ -8,14 +9,15 @@ import { MODE_STYLE } from "../../render/art/improvements.js";
 const muted = (s) => `<span class="muted">${s}</span>`;
 const num = (n, d = 1) => (n == null || !Number.isFinite(n) ? "–" : compact(n));
 const sign = (x) => (x > 0 ? "+" : x < 0 ? "−" : "±");
+const ru = (s) => s.replace(".", ",");
 
 function usd(n) {
   if (n == null || !Number.isFinite(n)) return "–";
   const a = Math.abs(n);
-  if (a >= 1e12) return `$${(n / 1e12).toFixed(2)} trillion`;
-  if (a >= 1e9) return `$${(n / 1e9).toFixed(a >= 1e10 ? 1 : 2)} billion`;
-  if (a >= 1e6) return `$${(n / 1e6).toFixed(1)} million`;
-  return `$${int(n)}`;
+  if (a >= 1e12) return `₽${ru((n / 1e12).toFixed(2))} трлн`;
+  if (a >= 1e9) return `₽${ru((n / 1e9).toFixed(a >= 1e10 ? 1 : 2))} млрд`;
+  if (a >= 1e6) return `₽${ru((n / 1e6).toFixed(1))} млн`;
+  return `₽${int(n)}`;
 }
 
 const HUB_NAME = { L: "Крупный узел", M: "Средний узел", S: "Малый узел", N: "Аэропорт без хаб-функции" };
@@ -25,27 +27,27 @@ export const tips = {
   port(p, m) {
     const yr = p.year ?? "";
     const lines = [
-      `<b>${esc(p.name)}</b> ${muted(`${esc(PORT_TYPE[p.type] || "Port")}, ${esc(p.state || "")}`)}`,
-      `#${esc(p.rank)} by tonnage · <b>${num(p.tons)}</b> short tons (${esc(yr)})`,
+      `<b>${esc(p.name)}</b> ${muted(`${esc(PORT_TYPE[p.type] || "Порт")}, ${esc(p.state || "")}`)}`,
+      `#${esc(p.rank)} по тоннажу · <b>${num(p.tons)}</b> тонн (${esc(yr)})`,
     ];
-    if (p.foreign != null || p.domestic != null) lines.push(`Foreign ${num(p.foreign)} · domestic ${num(p.domestic)}`);
-    if (p.imports != null || p.exports != null) lines.push(`Imports ${num(p.imports)} · exports ${num(p.exports)}`);
-    lines.push(muted("USACE principal ports; placed at the port area's centre (long river ports are approximate)."));
+    if (p.foreign != null || p.domestic != null) lines.push(`Внешний грузопоток ${num(p.foreign)} · внутренний ${num(p.domestic)}`);
+    if (p.imports != null || p.exports != null) lines.push(`Импорт ${num(p.imports)} · экспорт ${num(p.exports)}`);
+    lines.push(muted("Данные USACE principal ports; точка — центр портной зоны (протяжённые речные порты — приблизительно)."));
     return lines.join("<br>");
   },
   airport(a) {
     const lines = [`<b>${esc(a.id)} · ${esc(a.name)}</b> ${muted(esc([a.city, a.state].filter(Boolean).join(", ")))}`];
-    lines.push(a.hub ? esc(HUB_NAME[a.hub] || a.hub) : "All-cargo airport (not a primary passenger airport)");
+    lines.push(a.hub ? esc(HUB_NAME[a.hub] || a.hub) : "Грузовой аэропорт (не основной пассажирский)");
     if (a.enplanements != null) {
       let ch = "";
       if (a.enplanements_prev > 0) {
         const r = a.enplanements / a.enplanements_prev - 1;
-        ch = ` (${sign(r)}${Math.abs(r * 100).toFixed(1)}% on ${a.year - 1})`;
+        ch = ` (${sign(r)}${ru(Math.abs(r * 100).toFixed(1))}% к ${a.year - 1} году)`;
       }
-      lines.push(`<b>${num(a.enplanements)}</b> boardings in ${esc(a.year)}${ch}`);
+      lines.push(`<b>${num(a.enplanements)}</b> посадок в ${esc(a.year)} году${ch}`);
     }
-    if (a.cargo_lbs != null) lines.push(`All-cargo landed weight ${num(a.cargo_lbs)} lb`);
-    lines.push(muted("FAA CY enplanements and all-cargo data."));
+    if (a.cargo_lbs != null) lines.push(`Вес посадочного грузового груза ${num(a.cargo_lbs)} фунтов`);
+    lines.push(muted("Данные FAA: посадки за календарный год и грузопоток."));
     return lines.join("<br>");
   },
   fort(f, m) {
@@ -55,37 +57,37 @@ export const tips = {
     const status = { act: "", semi: " · неполная активность", care: " · консервация" }[f.status] ?? "";
     const lines = [
       `<b>${esc(f.name)}</b> ${muted(esc(f.state || ""))}`,
-      `${esc(name)}${f.joint ? " · joint base" : ""} · ${esc(tier)}${esc(status)}`,
+      `${esc(name)}${f.joint ? " · объединённая база" : ""} · ${esc(tier)}${esc(status)}`,
     ];
-    if (f.area_km2 != null) lines.push(`Boundary ${int(f.area_km2)} km²`);
-    lines.push(muted("DoD MIRTA. Sized by boundary area: no per-base headcount is published."));
+    if (f.area_km2 != null) lines.push(`Граница объекта: ${int(f.area_km2)} км²`);
+    lines.push(muted("DoD MIRTA. Размер — по площади границы: численность гарнизона не публикуется."));
     return lines.join("<br>");
   },
   range(r, m) {
     const comp = m.data.military?.components?.find((c) => c.id === r.component);
     return [
       `<b>${esc(r.name)}</b> ${muted(esc(r.state || ""))}`,
-      `Restricted ground · ${esc(comp?.name || "")} · ${int(r.area_km2)} km²`,
-      muted("One of the 30 largest DoD boundaries (MIRTA), drawn on the hexes it covers."),
+      `Ограниченная территория · ${esc(comp?.name || "")} · ${int(r.area_km2)} км²`,
+      muted("Одна из 30 крупнейших границ DoD (MIRTA), наложенная на покрываемые гексы."),
     ].join("<br>");
   },
   wonder(x, m) {
-    const k = WONDER_KINDS[x.kind]?.name || "Wonder";
+    const k = WONDER_KINDS[x.kind]?.name || "Чудо";
     const rule = m.data.wonders?.rules?.find((r) => r.id === x.rule);
     const mt = x.metrics || {};
-    const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))}`];
+    const lines = [`<b>${esc(x.name)}</b> ${muted(esc([x.state].filter(Boolean).join("")))} `];
     if (x.kind === "university") {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by research spending`);
-      if (mt.rd_usd != null) lines.push(`R&amp;D ${usd(mt.rd_usd)} (FY${esc(mt.year)})${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} federal` : ""}`);
-      if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} students (12-month headcount, ${esc(mt.enrollment_year)})`);
+      lines.push(`${esc(k)} · #${esc(x.rank)} по расходам на науку`);
+      if (mt.rd_usd != null) lines.push(`НИОКР ${usd(mt.rd_usd)} (${esc(mt.year)} год)${mt.federal_usd != null ? `, ${pct(mt.federal_usd / mt.rd_usd, 0)} — федеральные средства` : ""}`);
+      if (mt.enrollment != null) lines.push(`${int(mt.enrollment)} студентов (за 12 месяцев, ${esc(mt.enrollment_year)} год)`);
     } else if (x.curated) {
-      lines.push(`${esc(k)} · hand-picked (curated, not ranked by data)`);
-      if (mt.visits != null) lines.push(`${num(mt.visits)} recreation visits (${esc(mt.year)})`);
-      if (mt.designated) lines.push(`National Historic Landmark since ${esc(mt.designated)}`);
+      lines.push(`${esc(k)} · отобрано вручную (не по рангам данных)`);
+      if (mt.visits != null) lines.push(`${num(mt.visits)} посещений отдыха (${esc(mt.year)} год)`);
+      if (mt.designated) lines.push(`Памятник национального значения с ${esc(mt.designated)} года`);
     } else {
-      lines.push(`${esc(k)} · #${esc(x.rank)} by visits${mt.unit_type ? ` among ${esc(mt.unit_type === "National Park" ? "National Parks" : "other park units")}` : ""}`);
-      if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> recreation visits (${esc(mt.year)})${mt.visits_of ? ` ${muted(`(${esc(mt.visits_of)})`)}` : ""}`);
-      if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} km²`);
+      lines.push(`${esc(k)} · #${esc(x.rank)} по посещениям${mt.unit_type ? ` среди категорий «${esc(mt.unit_type === "National Park" ? "национальные парки" : "прочие парковые единицы")}»` : ""}`);
+      if (mt.visits != null) lines.push(`<b>${num(mt.visits)}</b> посещений (${esc(mt.year)} год)${mt.visits_of ? ` ${muted(`(${esc(mt.visits_of)})`)}` : ""}`);
+      if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} км²`);
     }
     if (rule?.text) lines.push(muted(esc(rule.text)));
     return lines.join("<br>");
@@ -98,12 +100,12 @@ export const tips = {
       .map(([k, v]) => `${esc(MODE_STYLE[k]?.label || k)} ${Math.round(v * 100)}%`).join(" · ");
     const com = t.commodities?.[r.top_commodity];
     const lines = [
-      `<b>${esc(a)} ⇄ ${esc(b)}</b> ${muted(`trade route #${esc(r.rank)}`)}`,
-      `<b>${usd(r.value_musd * 1e6)}</b> of freight a year, ${num(r.tons_k * 1e3)} short tons (FAF ${esc(t.year ?? "")} estimate)`,
+      `<b>${esc(a)} ⇄ ${esc(b)}</b> ${muted(`торговый маршрут #${esc(r.rank)}`)}`,
+      `Грузооборот <b>${usd(r.value_musd * 1e6)}</b> в год, ${num(r.tons_k * 1e3)} тонн (оценка FAF ${esc(t.year ?? "")})`,
     ];
     if (modes) lines.push(modes);
-    if (com) lines.push(`Top commodity: ${esc(com)}`);
-    lines.push(muted("Both directions summed. Drawn as an arc between each zone's largest city: FAF records where freight starts and ends, not its route."));
+    if (com) lines.push(`Основной груз: ${esc(com)}`);
+    lines.push(muted("Сумма в обе стороны. Дуга между крупнейшими городами зон — условность: FAF фиксирует начало и конец перевозки, а не трассу."));
     return lines.join("<br>");
   },
 };

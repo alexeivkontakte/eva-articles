@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О проекте — СПб‑Civ</title>
+  <meta name="description" content="SPbCiv — самостоятельный неофициальный эксперимент. Движок построен на компонентах USACiv (Andrej Karpathy, MIT); здесь — состав заимствований и ссылки на оригинал и источники.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23120d06'/%3E%3Ccircle cx='32' cy='32' r='29' fill='%23c9a45c'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%232a4d8f'/%3E%3Cpath fill='%23f8f0d8' d='M32 14l4.9 11.3 12.2 1.1-9.3 8.1 2.8 12-10.6-6.4-10.6 6.4 2.8-12-9.3-8.1 12.2-1.1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body class="about-page">
+  <header id="topbar">
+    <div class="brand" title="Санкт‑Петербург"><span class="brand-emblem" aria-hidden="true">★</span><span class="brand-text"><a href="index.html">СПб‑Civ</a></span></div>
+  </header>
+  <main class="about-card">
+    <h1>О проекте <span class="about-sub">SPbCiv · СПб‑Civ — стратегическая карта Петербурга</span></h1>
+    <p class="about-legal"><b>Самостоятельный неофициальный эксперимент.</b> SPbCiv не является официальным ресурсом
+      Санкт‑Петербурга, Правительства Санкт‑Петербурга или ЕМИАС и не публикует официальные ведомственные данные.</p>
+    <p>Карта собрана из открытых данных: геометрия и объекты — OpenStreetMap contributors (лицензия ODbL 1.0,
+      <a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>); административное деление и
+      численность — Википедия (CC BY‑SA 4.0, первичник — Росстат); оценки экономики — открытая статистика
+      (Росстат / Смарт-метки СПб). Полный перечень — в разделе «Источники» Альманаха (<a href="index.html">на главной</a>).</p>
+
+    <h2>Движок и авторство</h2>
+    <p>Каркасный движок (72 ES‑модуля Canvas2D без сборки) построен на компонентах <b>USACiv</b> —
+      «A strategy‑map atlas of the real economy» (<b>Andrej Karpathy</b>, лицензия <b>MIT</b>).
+      Локальные изменения адаптированы под Санкт‑Петербург (гейты, лейблы, форматы — см. журнал изменений <code>v04/engine</code>).</p>
+
+    <h2>Состав заимствований</h2>
+    <p>По <code>v04/engine/SOURCE-MANIFEST.txt</code>:</p>
+    <ul>
+      <li><b>Vendor:</b> USACiv <code>web/js</code> — 72 ES‑модуля (Canvas2D, без сборки);</li>
+      <li><b>Источник архива:</b> <a href="https://karpathy.ai/usaciv/usaciv-source.zip">karpathy.ai/usaciv/usaciv-source.zip</a>;</li>
+      <li><b>SHA‑256 архива:</b> <code>52b3b2c3cf189b8ceff2376c48188db7ec88634d6a0f73ae254077ed50306314</code>;</li>
+      <li><b>Лицензия:</b> MIT © 2026 Andrej Karpathy — полный текст в <code>v04/engine/USACiv-LICENSE.txt</code>;</li>
+      <li><b>Заимствованные модули:</b> <code>engine/js/</code> — форматтеры (<code>format.js</code>, <code>ext/*/fmt.js</code>), карта и рендер (<code>render/</code>, <code>camera.js</code>, <code>hex.js</code>, <code>terrain.js</code>), UI‑панели (<code>ui/</code>), приложение (<code>app/</code>), расширения (<code>ext/advisors</code>, <code>ext/cityView</code>, <code>ext/layers</code>).</li>
+    </ul>
+    <p><b>Оригинал:</b> <a href="https://karpathy.ai/usaciv/">karpathy.ai/usaciv</a>.</p>
+
+    <h2>Название и обозначения</h2>
+    <p>SPbCiv / «СПб‑Civ — стратегическая карта Петербурга». Современные названия — Санкт‑Петербург и Пушкин;
+      Петроград и Царское Село приводятся только как исторические пояснения.</p>
+
+    <p class="about-back"><a class="btn" href="index.html">← К карте</a></p>
+  </main>
+</body>
+</html>

@@ -1,1 +1,146 @@
-[{"id": "osm-nwfd-20261201", "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01", "publisher": "OpenStreetMap contributors (Geofabrik Extract)", "homepage": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html", "license": "ODbL 1.0", "vintage": "2026-12-01", "description": "geometries: districts_from_mo (union 111 МО), waterways, areas, adm_level=8, pois, natural=coastline · качество: primary"}, {"id": "wiki-atd-oldid-156035152", "title": "Административно-территориальное деление Санкт-Петербурга", "publisher": "Википедия (АТД СПб)", "homepage": "https://ru.wikipedia.org/wiki/Административно-территориальное_деление_Санкт-Петербурга", "license": "CC BY-SA 4.0", "vintage": "oldid=156035152", "description": "перечень 18 районов + соответствие МО; полигоны взяты из OSM-union МО · качество: secondary"}, {"id": "wiki-pop-2025", "title": "Население Санкт-Петербурга — оценка Росстата 2025", "publisher": "Википедия (Население СПб)", "homepage": "https://ru.wikipedia.org/wiki/Население_Санкт-Петербурга", "license": "CC BY-SA 4.0", "vintage": "2025", "description": "popNow 2025 по районам; первичник — Росстат · качество: secondary"}, {"id": "nominatim-337422", "title": "Граница Санкт-Петербурга (relation 337422)", "publisher": "OSM Nominatim", "homepage": "https://nominatim.org/release-docs/latest/api/Lookup/", "license": "ODbL 1.0", "vintage": "2026-12-01", "description": "clipping для города/зелени/МО; relation id=337422 · качество: primary"}, {"id": "gdp-vrp-missing", "title": "ВРП и доходы по районам — публичных первичных выгрузок нет", "publisher": "—", "homepage": "", "license": "", "vintage": "", "description": "не сфабриковано: gdp/income = null во всех гексах (ВРП-запись отказана) · качество: rejected"}, {"id": "overpass-water-attempt-20261205", "title": "Пробование внешнего источника водных полигонов (riverbank/водохранилища, bbox СПб)", "publisher": "Overpass public API (overpass-api.de, overpass.kumi.systems)", "homepage": "https://overpass-api.de/api/interpreter", "license": "ODbL 1.0", "vintage": "", "description": "не использован: оба публичных инстанда недоступны (502 at capacity / страница ошибки; запросы 05.12.2026, повторы с backoff). Вода в датасете — реальные полигоны OSM-снимка osm-nwfd-20261201 (72 river + 15 canal полигонов, reservoir/lake/pond) и Финский залив из береговой цепи natural=coastline. Natural Earth water_polygons не подтянут (shapefile-стек в контуре недоступен); геометрии OSM достаточно для задачи. · качество: rejected"}]
+[
+ {
+  "id": "osm-nwfd-20261201",
+  "title": "OSM extract Северо-Западного ФО, снимок 2026-12-01",
+  "publisher": "OpenStreetMap contributors (Geofabrik Extract)",
+  "homepage": "https://download.geofabrik.de/europe/russia/north-west-fed-district.html",
+  "license": "ODbL 1.0",
+  "vintage": "2026-12-01",
+  "description": "geometries: districts_from_mo (union 111 МО), waterways, areas, adm_level=8, pois, natural=coastline · качество: primary"
+ },
+ {
+  "id": "wiki-atd-oldid-156035152",
+  "title": "Административно-территориальное деление Санкт-Петербурга",
+  "publisher": "Википедия (АТД СПб)",
+  "homepage": "https://ru.wikipedia.org/wiki/Административно-территориальное_деление_Санкт-Петербурга",
+  "license": "CC BY-SA 4.0",
+  "vintage": "oldid=156035152",
+  "description": "перечень 18 районов + соответствие МО; полигоны взяты из OSM-union МО · качество: secondary"
+ },
+ {
+  "id": "wiki-pop-2025",
+  "title": "Население Санкт-Петербурга — оценка Росстата 2025",
+  "publisher": "Википедия (Население СПб)",
+  "homepage": "https://ru.wikipedia.org/wiki/Население_Санкт-Петербурга",
+  "license": "CC BY-SA 4.0",
+  "vintage": "2025",
+  "description": "popNow 2025 по районам; первичник — Росстат · качество: secondary"
+ },
+ {
+  "id": "nominatim-337422",
+  "title": "Граница Санкт-Петербурга (relation 337422)",
+  "publisher": "OSM Nominatim",
+  "homepage": "https://nominatim.org/release-docs/latest/api/Lookup/",
+  "license": "ODbL 1.0",
+  "vintage": "2026-12-01",
+  "description": "clipping для города/зелени/МО; relation id=337422 · качество: primary"
+ },
+ {
+  "id": "gdp-vrp-missing",
+  "title": "ВРП и доходы по районам — публичных первичных выгрузок нет",
+  "publisher": "—",
+  "homepage": "",
+  "license": "",
+  "vintage": "",
+  "description": "не сфабриковано: gdp/income = null во всех гексах (ВРП-запись отказана) · качество: rejected"
+ },
+ {
+  "id": "overpass-water-attempt-20261205",
+  "title": "Пробование внешнего источника водных полигонов (riverbank/водохранилища, bbox СПб)",
+  "publisher": "Overpass public API (overpass-api.de, overpass.kumi.systems)",
+  "homepage": "https://overpass-api.de/api/interpreter",
+  "license": "ODbL 1.0",
+  "vintage": "",
+  "description": "не использован: оба публичных инстанда недоступны (502 at capacity / страница ошибки; запросы 05.12.2026, повторы с backoff). Вода в датасете — реальные полигоны OSM-снимка osm-nwfd-20261201 (72 river + 15 canal полигонов, reservoir/lake/pond) и Финский залив из береговой цепи natural=coastline. Natural Earth water_polygons не подтянут (shapefile-стек в контуре недоступен); геометрии OSM достаточно для задачи. · качество: rejected"
+ },
+ {
+  "id": "petrostat-rosstat",
+  "title": "Территориальный орган Росстата по г. СПб и ЛО (Петростат)",
+  "publisher": "peterstat.gks.ru",
+  "url": "https://peterstat.gks.ru/",
+  "date_checked": "2026-12-08",
+  "access": "недоступен с хоста (URLError)",
+  "note": "первичник официальной численности; узел недоступен с этого хоста (повторено 2026-12-08), использовался через вторичник"
+ },
+ {
+  "id": "gov-spb-kronshtadt",
+  "title": "Администрация СПб — Кронштадтский район, общая информация",
+  "publisher": "gov.spb.ru",
+  "url": "https://www.gov.spb.ru/gov/terr/reg_kronsht/information/",
+  "date_checked": "2026-12-08",
+  "access": "HTTP 200 (https://www.gov.spb.ru/gov/terr/reg_kronsht/information/)",
+  "note": "население Кронштадта 44 321 (2019) — официальная публикация; найдено поиском 2026-12-08"
+ },
+ {
+  "id": "gov-spb-territories",
+  "title": "Администрации районов СПб — официальные страницы территорий",
+  "publisher": "gov.spb.ru",
+  "url": "https://www.gov.spb.ru/gov/terr/reg_viborg/",
+  "date_checked": "2026-12-08",
+  "access": "HTTP 200 (https://www.gov.spb.ru/gov/terr/reg_viborg/)",
+  "note": "пример формата официальных публикаций: население Выборгского района 551 925 на 01.01.2025"
+ },
+ {
+  "id": "wonders-curated-20261208",
+  "title": "Кураторский реестр достопримечательностей SPbCiv (32 объекта)",
+  "publisher": "SPbCiv (составлен по открытым публикациям, координаты — OSM)",
+  "homepage": "https://github.com/alexeivkontakte/eva-articles",
+  "license": "CC BY-SA 4.0 (компиляция открытых источников)",
+  "vintage": "2026-12-08",
+  "description": "wonders.json: названия/категории сверены вручную, координаты — OSM · качество: secondary"
+ },
+ {
+  "id": "pp108-2024-02-28",
+  "title": "Постановление Правительства СПб №108 от 28.02.2024 (перечни очередей внедрения ЕМИАС)",
+  "publisher": "Правительство СПб (текст: Гарант.ру)",
+  "homepage": "https://base.garant.ru/408639323/",
+  "license": "открытый правовой источник",
+  "vintage": "2024-02-28",
+  "description": "1-я очередь (2024): 15 стационарных организаций; 2-я очередь (2025) в открытой копии оборвана; 20 организаций 2025 г. подтверждены gov.spb.ru/press/governor/275360/"
+ },
+ {
+  "id": "gov-emias-agreement-275360",
+  "title": "Соглашение Москвы и СПб о внедрении ЕМИАС (пресс-служба губернатора СПб)",
+  "publisher": "Правительство Санкт-Петербурга",
+  "homepage": "https://gov.spb.ru/press/governor/275360/",
+  "license": "официальная публикация",
+  "vintage": "2024-02-29",
+  "description": "поэтапно: 15 организаций при участии Москвы в 2024, 20 — в 2025; остальные силами СПб"
+ },
+ {
+  "id": "dp-emias-pilot-2026-03",
+  "title": "ЕМИАС-пилот: интеграция московской и питерской медицины (Деловой Петербург)",
+  "publisher": "Деловой Петербург",
+  "homepage": "https://www.dp.ru/a/2026-03-02/pomoshh-bez-granic",
+  "license": "СМИ, цитирование",
+  "vintage": "2026-03-02",
+  "description": "тестовое развёртывание в поликлиниках №3/№17/№71; до 164 организаций до конца 2026; в 2025: 20 через Москву + 38 своими силами; работы во всех 73 стационарах"
+ },
+ {
+  "id": "comnews-emias-pilot-2024-11",
+  "title": "Старт пилота ЕМИАС в больницах Петербурга (ComNews/newsroom24)",
+  "publisher": "ComNews / newsroom24",
+  "homepage": "https://newsroom24.ru/spb/news/zdorove/2026/news_372785",
+  "license": "СМИ, цитирование",
+  "vintage": "2024-11-18",
+  "description": "стационары пилота: Боткинская, Джанелидзе, Мариинская и др."
+ },
+ {
+  "id": "gov-emias-agreement-2026-09",
+  "title": "Беглов и Собянин подписали порядок внедрения ЕМИАС (больница св. Георгия)",
+  "publisher": "Правительство Санкт-Петербурга",
+  "homepage": "https://gov.spb.ru/press/governor/320538/",
+  "license": "официальная публикация",
+  "vintage": "2026-09-16",
+  "description": "16.09.2026: порядок внедрения ЕМИАС в медорганизации СПб; ЕМИАС работает в 16 детских поликлиниках; «увидели, как ЕМИАС работает на практике»"
+ },
+ {
+  "id": "emias-open-sources-2026-12-09",
+  "title": "Сводка открытых публикаций о внедрении ЕМИАС в СПб (линза health_emias)",
+  "publisher": "СПб МИАЦ (перечень), Правительство СПб, Деловой Петербург, ComNews",
+  "homepage": "https://gov.spb.ru/press/governor/320538/",
+  "license": "открытые публикации; перечень — СПб МИАЦ",
+  "vintage": "2026-12-09",
+  "description": "emias.json: 5 первичных источников (ПП-108, gov 275360/320538, dp.ru 02.03.2026, ComNews 18.11.2024), raw-копии с SHA256 в web/tools/v04/data/raw/emias/ · качество: secondary"
+ }
+]

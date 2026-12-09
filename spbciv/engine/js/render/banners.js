@@ -556,9 +556,9 @@ function badgeFor(badges, city) {
   return { label: b.label, color: b.color, rgb };
 }
 
-/** Population floor for a hex radius in screen px: national view shows the big metros, close zoom everything. */
+/** Population floor for a hex radius in screen px: СПб-масштаб районов (<5 показываем только миллионники-гиганты, с приближением — всё). */
 function popFloor(Rpx) {
-  return Rpx < 5 ? 2e6 : Rpx < 8 ? 7e5 : Rpx < 14 ? 2.5e5 : Rpx < 24 ? 1.5e5 : Rpx < 40 ? 1e5 : Rpx < 70 ? 4e4 : 0;
+  return Rpx < 5 ? 4e5 : Rpx < 8 ? 2.5e5 : Rpx < 14 ? 1e5 : Rpx < 24 ? 4e4 : 0;
 }
 
 /**

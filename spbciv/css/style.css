@@ -343,6 +343,16 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 .hib { font-weight: 600; }
 .lg-hint { margin-top: 4px; font-size: 10.5px; color: rgba(185,171,136,.75); font-style: italic; }
 .lg-hint.on { color: var(--gold-bright); font-style: normal; }
+/* S4 (ТЗ §9): период актуальности линзы и zoom-детализация («Советник», питерский масштаб). */
+.lg-src { margin-top: 4px; color: var(--ink-dim); font-size: 10.5px; }
+.lg-level { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin-top: 6px; font-size: 10.5px; color: var(--ink-dim); }
+.lv-tag { color: var(--gold-bright); font-weight: 600; }
+.lv-hint { font-style: italic; opacity: .8; }
+.lv-list { list-style: none; margin: 3px 0 0; padding: 0; font-size: 11px; line-height: 1.4; }
+.lv-list li { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; border-bottom: 1px dotted rgba(185,171,136,.18); }
+.lv-list li:last-child { border-bottom: 0; }
+.lv-list b { font-weight: 600; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-list span { color: var(--gold-bright); white-space: nowrap; }
 /* A lens's caveat (lens.note), e.g. what a religion count does and does not measure. Shown everywhere, even on phones. */
 .lg-note { margin: -2px 0 6px; padding: 4px 7px; border-left: 2px solid var(--gold); background: rgba(201,164,92,.08);
   color: var(--ink); font-size: 10.5px; line-height: 1.35; }
@@ -381,7 +391,7 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   body.dock-open #legend:not(.expanded) { width: 230px; padding: 5px 8px 4px; }
   body.dock-open #legend:not(.expanded) .lg-ic { width: 20px; height: 20px; }
   body.dock-open #legend:not(.expanded) .title { font-size: 13px; }
-  body.dock-open #legend:not(.expanded) :is(.desc, .lg-hist, .lg-meta, .lg-hint) { display: none; }
+  body.dock-open #legend:not(.expanded) :is(.desc, .lg-hist, .lg-meta, .lg-hint, .lg-src, .lg-level, .lv-list) { display: none; }
   body.dock-open #legend:not(.expanded) .band-mark { top: -3px; }
   body.dock-open #legend:not(.expanded) .ticks span:nth-child(2n) { display: none; }
   body.dock-open #legend:not(.expanded) .lg-unit { display: block; }

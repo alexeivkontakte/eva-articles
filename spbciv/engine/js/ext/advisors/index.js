@@ -21,11 +21,13 @@ export const ADVISORS = [
   { id: "knowledge", name: "Знания", role: "Придворный учёный", color: "#4a86d6", dark: "#0a1c3a", blurb: "Дипломы, интернет и научные кадры.", load: () => import("./views/knowledge.js") },
   { id: "land", name: "Земля", role: "Главный землемер", color: "#6e9a3c", dark: "#18280a", blurb: "Леса, поля, пустыри и города: чем покрыта страна.", load: () => import("./views/land.js") },
   { id: "military", name: "Армия", role: "Генерал", color: "#8796ab", dark: "#141b26", blurb: "Части и полигоны, служивые и оборонные расходы по регионам, где живут ветераны.", load: () => import("./views/military.js") },
-  { id: "commerce", name: "Торговля", role: "Магистр торговли", color: "#2fa4b8", dark: "#062630", blurb: "Грузовые пути между агломерациями, самые занятые порты и аэропорты.", load: () => import("./views/commerce.js") },
+  { id: "commerce", name: "Торговля", role: "Магистр торговли", color: "#2fa4b8", dark: "#062630", blurb: "Грузовые пути между агломерациями, самые занятые порты и аэропорты.", hidden: true /* trade.json/infrastructure.json в v04 нет — экран был бы пустым (DATA_AUDIT §8); код сохранён */, load: () => import("./views/commerce.js") },
   { id: "culture", name: "Культура", role: "Хранитель чудес", color: "#c25b9a", dark: "#2e0c22", blurb: "Чудеса края, вера и благополучие, и что выпадает на долю мест.", load: () => import("./views/culture.js") },
   { id: "explorer", name: "Исследователь", role: "Картограф", color: "#9a7bc9", dark: "#1e1236", blurb: "Разбирай любую цифру: любой уровень, любые колонки, любой график.", load: () => import("./views/explorer.js") },
 ];
 const byId = new Map(ADVISORS.map((a) => [a.id, a]));
+// Hidden advisors (no data files in this build) stay out of tabs, council and direct links; code kept for later.
+const SHOWN = ADVISORS.filter((a) => !a.hidden);
 // The council picker groups its advisors (any advisor not listed here is added to the last group).
 const COUNCIL = (() => {
   const g = [
@@ -35,7 +37,7 @@ const COUNCIL = (() => {
     { label: "Свои вопросы", ids: ["explorer"] },
   ];
   const listed = new Set(g.flatMap((x) => x.ids));
-  g[g.length - 1].ids.push(...ADVISORS.filter((a) => !listed.has(a.id)).map((a) => a.id));
+  g[g.length - 1].ids.push(...SHOWN.filter((a) => !listed.has(a.id)).map((a) => a.id));
   return g;
 })();
 // 460 px, narrower below 1200 px wide so the whole country still fits beside the dock (matches advisors.css).
@@ -89,7 +91,7 @@ export function install(app) {
       <div class="adv-grip" aria-hidden="true"></div>
       <header class="adv-head">
         <button type="button" class="adv-council-btn" data-adv="council" title="Все советники">${icon("g-people", "👥", { size: 14 })}<span>Совет</span></button>
-        <nav class="adv-tabs" role="tablist" aria-label="Советники">${ADVISORS.map((a) => `<button type="button" role="tab" data-adv="${a.id}" aria-selected="false" title="${esc(`${a.name}: ${a.role}`)}" style="--adv:${a.color}">${emblem(a, 30)}<span class="sr-only">${esc(a.name)}</span></button>`).join("")}</nav>
+        <nav class="adv-tabs" role="tablist" aria-label="Советники">${SHOWN.map((a) => `<button type="button" role="tab" data-adv="${a.id}" aria-selected="false" title="${esc(`${a.name}: ${a.role}`)}" style="--adv:${a.color}">${emblem(a, 30)}<span class="sr-only">${esc(a.name)}</span></button>`).join("")}</nav>
         <button type="button" class="icon-btn adv-close" aria-label="Закрыть советников (Esc)" title="Закрыть (Esc)">${icon("close", "✕", { size: 12 })}</button>
       </header>
       <div class="adv-main" tabindex="-1"></div>`;
@@ -139,7 +141,8 @@ export function install(app) {
   async function show(id, params) {
     const my = ++token;
     const root = shell();
-    const adv = id ? byId.get(id) : null;
+    const adv0 = id ? byId.get(id) : null;
+    const adv = adv0 && !adv0.hidden ? adv0 : null; // скрытые советники — как ссылка в никуда: открываем Совет
     current = adv ? adv.id : "council";
     if (adv) lastId = adv.id;
     root.style.setProperty("--adv", adv?.color || "#c9a45c");
@@ -246,7 +249,7 @@ export function install(app) {
   function councilHtml() {
     return `<div class="adv-title council"><div class="adv-titles"><div class="adv-kind">Ваш совет</div><h2>Советники</h2>
       <p>Каждый советник открывает панель по одной стороне реальной экономики. Наведите курсор на строку — увидите её на карте; наведите на карту — найдёте её в графиках; кликните, чтобы рассмотреть ближе.</p></div></div>
-      ${COUNCIL.map((g) => `<h4 class="adv-council-h">${esc(g.label)}</h4><div class="adv-council">${g.ids.map((id) => byId.get(id)).filter(Boolean).map((a) => `<button type="button" class="adv-card" data-adv="${a.id}" style="--adv:${a.color}">
+      ${COUNCIL.map((g) => `<h4 class="adv-council-h">${esc(g.label)}</h4><div class="adv-council">${g.ids.map((id) => byId.get(id)).filter((a) => a && !a.hidden).map((a) => `<button type="button" class="adv-card" data-adv="${a.id}" style="--adv:${a.color}">
         ${emblem(a, 48)}<span class="t"><span class="r">${esc(a.role)}</span><b>${esc(a.name)}</b><span class="d">${esc(a.blurb)}</span></span></button>`).join("")}</div>`).join("")}
       <p class="adv-note pad">Все цифры — открытая статистика (Росстат/СМ СПб). Внизу каждой панели — источники и оговорки.</p>`;
   }
@@ -331,7 +334,7 @@ export function install(app) {
     get: () => (app.mode === "advisor" ? current || "council" : null),
     set(v) {
       if (v) {
-        const id = byId.has(v) ? v : null;
+        const id = byId.has(v) && !byId.get(v).hidden ? v : null;
         if (app.mode !== "advisor" || (id || "council") !== current) app.setMode("advisor", { id });
       } else if (app.mode === "advisor") app.setMode(null);
     },

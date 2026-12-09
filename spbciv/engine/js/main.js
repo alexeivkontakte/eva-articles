@@ -511,12 +511,64 @@ async function main() {
     state.band = null;
     applyLens(w, lens, null);
     dock.render(lens, null);
+    pushLensDetail(); // S4 (ТЗ §9): легенда сразу получает zoom-детализацию активной линзы
     rebuildMinimap();
     describeCanvas();
     requestDraw();
     url.schedule();
     if (changed) events.emit("lens", lens);
   }
+
+  // S4 (ТЗ §9): детализация активной линзы по уровню зума. Дальний — top-3 по всей линзе;
+  // средний — top-4 в поле зрения; ближний — до 5 гексов с значениями в кадре. Названия честные:
+  // город из cityByCell, иначе район + номер гекса; значений-агрегатов районов не выдумываем.
+  function lensDetailFor(lens) {
+    if (!lens || !Array.isArray(lens.values)) return null;
+    const vals = lens.values;
+    const fmt = (v) => formatLensValue(lens, v);
+    const worse = lens.higher_is === "bad";
+    const cmp = (a, b) => (worse ? vals[a] - vals[b] : vals[b] - vals[a]);
+    const label = (i) => {
+      const c = w.cityByCell.get(i);
+      if (c) return c.name;
+      const o = w.raw.owner[i];
+      return o >= 0 ? `${stateName(o)} · гекс ${i}` : `гекс ${i}`;
+    };
+    const z = fitScale() > 0 ? cam.scale / fitScale() : 1;
+    const items = [];
+    if (z < 2) {
+      const all = [];
+      for (let i = 0; i < vals.length; i++) if (vals[i] != null) all.push(i);
+      all.sort(cmp);
+      for (const i of all.slice(0, 3)) items.push({ name: label(i), text: fmt(vals[i]) });
+      return { level: "Дальний зум — топ-3 по всей линзе", hint: "", items };
+    }
+    const a = visibleArea();
+    const [p0x, p0y] = cam.toWorld(a.x0, a.y0);
+    const [p1x, p1y] = cam.toWorld(a.x1, a.y1);
+    const [wx0, wx1] = p0x <= p1x ? [p0x, p1x] : [p1x, p0x];
+    const [wy0, wy1] = p0y <= p1y ? [p0y, p1y] : [p1y, p0y];
+    const inView = [];
+    for (let i = 0; i < vals.length; i++) {
+      if (vals[i] == null) continue;
+      const cx = w.grid.cx(i), cy = w.grid.cy(i);
+      if (cx >= wx0 && cx <= wx1 && cy >= wy0 && cy <= wy1) inView.push(i);
+    }
+    inView.sort(cmp);
+    const near = z < 6;
+    for (const i of inView.slice(0, near ? 4 : 5)) items.push({ name: label(i), text: fmt(vals[i]) });
+    return near
+      ? { level: "Средний зум — топ-4 в поле зрения", hint: "по значению линзы", items }
+      : { level: "Ближний зум — объекты в кадре", hint: `${inView.length} гекс(ов) со значением в кадре`, items };
+  }
+  function pushLensDetail() {
+    try {
+      dock.setDetail(lensDetailFor(state.lens));
+    } catch {
+      dock.setDetail(null); // детализация не должна ронять карту
+    }
+  }
+  events.on("camera", pushLensDetail); // emitCamera троттлит сам (≤100 мс), как и hover
 
   function setBand(band) {
     if (!state.lens) return;

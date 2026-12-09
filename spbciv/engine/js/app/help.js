@@ -39,7 +39,7 @@ export function initHelp() {
         <div class="help-row"><span class="keys">${keys.map((k) => `<kbd>${k}</kbd>`).join("")}</span><span>${what}</span></div>`).join("")}
       </section>`).join("")}</div>
     <p class="help-foot">Каждое число восходит к открытым данным: источники — в <b>Альманахе</b>.
-      Ссылка в адресной строке всегда открывает этот же вид.</p>`;
+      Ссылка в адресной строке всегда открывает этот же вид. Ещё: <a href="about.html">О проекте</a> (авторство и лицензии).</p>`;
 
   const close = () => {
     if (modal.hidden) return;

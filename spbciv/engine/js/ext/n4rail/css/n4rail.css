@@ -1,0 +1,30 @@
+/* n4rail (V0.6 N4): the dock card of a station on the Saint-Petersburg — Roshino line.
+   Palette comes from css/style.css (--panel, --ink, --gold …), same family as cityview.css. */
+
+.n4-card { padding: 14px 16px 16px; font: 14px/1.5 var(--serif, Georgia, serif); color: var(--ink, #e9dfc8); }
+.n4-kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim, #b9ab8a); }
+.n4-name { margin: 2px 0 6px; font-size: 21px; font-weight: 600; color: var(--gold-bright, #f3dc9c); }
+.n4-km { font-size: 12.5px; color: var(--ink-dim, #b9ab8a); margin-bottom: 12px; }
+.n4-km-sep { margin: 0 4px; opacity: .6; }
+
+.n4-msg { display: flex; gap: 10px; padding: 11px 12px; border-radius: 6px;
+  background: linear-gradient(180deg, rgba(47,143,78,.16), rgba(47,143,78,.05));
+  border: 1px solid rgba(127,212,160,.4); }
+.n4-msg.n4-sub { background: rgba(201,164,92,.08); border-color: rgba(201,164,92,.35); }
+.n4-msg-ic { font-size: 20px; line-height: 1.2; }
+.n4-msg-t { font-size: 13px; font-weight: 700; letter-spacing: .03em; color: #bfe8cf; margin-bottom: 4px; }
+.n4-msg.n4-sub .n4-msg-t { color: var(--gold-bright, #f3dc9c); }
+.n4-msg-b { font-size: 13px; color: var(--ink, #e9dfc8); }
+.n4-quote { margin-top: 7px; padding-left: 9px; border-left: 2px solid rgba(127,212,160,.5);
+  font-style: italic; font-size: 12.5px; color: var(--ink-dim, #cbbf9e); }
+
+.n4-src { margin-top: 12px; font-size: 12px; color: var(--ink-dim, #b9ab8a); }
+.n4-src a { color: var(--gold-bright, #f3dc9c); text-decoration: underline dotted; }
+
+.n4-actions { display: flex; gap: 8px; margin-top: 14px; }
+.n4-btn { cursor: pointer; font: 12px var(--serif, Georgia, serif); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold-bright, #f3dc9c); background: rgba(201,164,92,.12);
+  border: 1px solid rgba(201,164,92,.55); border-radius: 3px; padding: 6px 12px; }
+.n4-btn:hover, .n4-btn:focus-visible { background: rgba(201,164,92,.25); }
+.n4-btn.n4-show { color: #1c1408; background: linear-gradient(180deg, #f3dc9c, #c9a45c 55%, #a8843f);
+  border-color: #120d06; }

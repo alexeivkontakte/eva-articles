@@ -255,7 +255,7 @@ function inkStroke(g, upx, wPx = 1.1, col = "rgba(28,20,10,.9)") {
 
 // --- ports ----------------------------------------------------------------------------------------------------------
 
-/** 0: 100M+ short tons, 1: 25–100M, 2: under 25M (the research's tonnage tiers). */
+/** 0: 100 млн+ тонн, 1: 25–100 млн, 2: <25 млн (тоннажные ярусы). */
 export function portTier(p) {
   const t = p?.tons;
   return t == null ? 2 : t >= 1e8 ? 0 : t >= 2.5e7 ? 1 : 2;

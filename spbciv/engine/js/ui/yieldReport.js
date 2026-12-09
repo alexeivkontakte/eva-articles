@@ -37,11 +37,11 @@ export const signedPct = (g, d = 1) => (fin(g) ? `${g >= 0 ? "+" : "−"}${Math.
 export function count3(n) {
   if (!fin(n)) return "–";
   const a = Math.abs(n);
-  const sig = (d, unit) => (n / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2) + unit;
-  if (a >= 1e12) return sig(1e12, "T");
-  if (a >= 1e9) return sig(1e9, "B");
-  if (a >= 1e6) return sig(1e6, "M");
-  if (a >= 1e4) return sig(1e3, "K");
+  const sig = (d, unit) => `${(n / d).toFixed(a / d >= 100 ? 0 : a / d >= 10 ? 1 : 2).replace(".", ",")} ${unit}`;
+  if (a >= 1e12) return sig(1e12, "трлн");
+  if (a >= 1e9) return sig(1e9, "млрд");
+  if (a >= 1e6) return sig(1e6, "млн");
+  if (a >= 1e4) return sig(1e3, "тыс.");
   return int(n);
 }
 

@@ -68,7 +68,7 @@ export function buildData(app) {
   const econFields = (src) => [
     F("population", "Население", "int", { unit: "человек", source: src, group: "Население", description: `Жители (по открытой статистике).`, lens: "density" }),
     F("growth", "Рост", "signed", { unit: "изменение населения", higher_is: "neutral", source: "pep_population", group: "Население", description: `Изменение населения ${(nat.growth_years || []).join("–")} (оценки численности, границы за оба года одни).` }),
-    F("gdp", "ВРП", "money", { unit: "$ в год", source: "bea_gdp", description: `ВРП в текущих долларах, считаемый там, где работает предприятие (${nation.gdp_vintage || "по открытой статистике (Росстат/СМ СПб)"}).` }),
+    F("gdp", "ВРП", "money", { unit: "₽ в год", source: "bea_gdp", description: `ВРП в текущих ценах, считаемый там, где работает предприятие (${nation.gdp_vintage || "по открытой статистике (Росстат/СМ СПб)"}).` }),
     F("gdp_pc", "ВРП на человека", "usd", { unit: "$ на жителя", higher_is: "good", source: "bea_gdp", description: "ВРП ÷ жители (год ВРП ÷ год численности)." }),
     F("median_income", "Доход", "usd", { unit: "медианный доход домохозяйства", higher_is: "good", source: src, group: "Достаток", description: `Медианный доход домохозяйства (${vintage}).`, lens: "income" }),
     F("median_rent", "Аренда", "usd", { unit: "медианная аренда / месяц", source: src, group: "Достаток", description: `Медианная аренда в месяц (${vintage}).` }),
@@ -357,7 +357,7 @@ function extendMilitary(data, mil) {
     F4("mil_active", "Служивые-контрактники", "int", { unit: "человек, по месту службы", source: src.personnel, group: "Армия", description: `Военнослужащие по контракту всех видов и родов войск, по месту службы (${v.personnel || "по открытой статистике"}). Без командировок и временных назначений.` }),
     F4("mil_guard_reserve", "Гвардия и резерв", "int", { unit: "человек", source: src.personnel, group: "Армия", description: `В гвардии и резерве по региону (${v.personnel || "по открытой статистике"}).` }),
     F4("mil_civilian", "Вольнонаёмные оборонки", "int", { unit: "человек", source: src.personnel, group: "Армия", description: `Гражданские сотрудники оборонного ведомства по месту службы (${v.personnel || "по открытой статистике"}).` }),
-    F4("def_spending", "Оборонные расходы", "money", { unit: "$ в год", source: src.spending, group: "Армия", description: `Оборонные контракты, гранты и жалованье в регионе (${v.spending || "по открытой статистике"}). Контракты — по месту исполнения, а не где стоят части.` }),
+    F4("def_spending", "Оборонные расходы", "money", { unit: "₽ в год", source: src.spending, group: "Армия", description: `Оборонные контракты, гранты и жалованье в регионе (${v.spending || "по открытой статистике"}). Контракты — по месту исполнения, а не где стоят части.` }),
     F4("def_per_resident", "Оборонные $ на жителя", "usd", { unit: "$ на жителя", source: src.spending, group: "Армия", description: `Оборонные расходы ÷ жители (${v.spending || "по открытой статистике"}).` }),
     F4("def_pct_gdp", "Оборона в ВРП", "pct", { unit: "от ВРП региона", source: src.spending, group: "Армия", description: `Оборонные расходы ÷ ВРП региона (${v.spending || "по открытой статистике"}).` }),
     F4("installations", "Военные объекты", "int", { unit: "объектов", source: "mirta", group: "Армия", description: `Действующие, законсервированные и охраняемые военные объекты региона (${v.installations || "по открытой статистике"}). Размеры несопоставимы: объектом числится и контора, и полигон.` }),

@@ -37,7 +37,7 @@ export function mount(ctx) {
   // --- headline -------------------------------------------------------------------------------------------------
   const topInd = Object.entries(gdpInd).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1])[0];
   el.insertAdjacentHTML("beforeend", tiles([
-    { label: `ВРП ${n.gdp_year || ""}`, value: money(n.gdp), sub: "текущие доллары" },
+    { label: `ВРП ${n.gdp_year || ""}`, value: money(n.gdp), sub: "в текущих ценах" },
     { label: "На человека", value: money(ratio(n.gdp, n.population)), sub: "ВРП ÷ жители" },
     { label: "Ведущая отрасль", value: topInd ? short(nation.gdp_industries?.[topInd[0]] || topInd[0]) : "–", sub: topInd ? `${pct(topInd[1] / n.gdp)} ВРП` : "" },
   ]));

@@ -16,7 +16,7 @@ export function formatLensValue(lens, v) {
   if (v == null || !Number.isFinite(v)) return "нет данных";
   switch (lens.format) {
     case "category": return lens.categories?.[Math.round(v)]?.name ?? "нет данных";
-    case "usd": return "$" + compact(v);
+    case "usd": return "₽" + compact(v);
     case "pct": return (v * 100).toFixed(v < 0.1 ? 1 : 0) + "%";
     case "int": return intish(v) + (lens.unit?.startsWith("people") ? " /км²" : lens.unit ? " " + lens.unit : "");
     case "minutes": return v.toFixed(0) + " мин";
@@ -52,7 +52,7 @@ export function lensValueAt(lens, t) {
 
 const TERRAIN = { id: null, icon: "terrain", emoji: "🗺️", name: "Местность" };
 const RECENT_KEY = "civusa.recentLenses";
-const DEFAULT_RECENT = ["density", "income", "bachelors"];
+const DEFAULT_RECENT = ["density", "developed", "wonders"];
 const BINS = 40;
 const HOVER_HALF = 0.08; // half-width of the hover band, in ramp units
 const QUANT = 80; // band edges snap to 1/80 of the ramp so tiny mouse moves don't re-render the map
@@ -83,6 +83,7 @@ export function initLensDock(opts) {
   const legend = document.getElementById("legend");
   let active = null;
   let band = null;
+  let detail = null; // S4 (ТЗ §9): zoom-детализация активной линзы, её push-ует main через setDetail
   let recent = (loadRecent() || DEFAULT_RECENT).filter((id) => byId.has(id));
   for (const l of lenses) if (recent.length < 3 && !recent.includes(l.id)) recent.push(l.id);
   recent = recent.slice(0, 3);
@@ -205,6 +206,11 @@ export function initLensDock(opts) {
     const vintage = src?.vintage || lensFile?.vintage || "";
     return [name, vintage].filter(Boolean).map(esc).join(" · ");
   }
+  // Период актуальности — обязательная строка легенды (ТЗ §9); detail — уровни детализации от main.
+  const periodHtml = (l) => (l.period ? `<div class="lg-src">🗓 ${esc(l.period)}</div>` : "");
+  const detailHtml = () => (!detail || !detail.items || !detail.items.length ? "" :
+    `<div class="lg-level"><span class="lv-tag">${esc(detail.level)}</span><span class="lv-hint">${esc(detail.hint || "")}</span></div>`
+    + `<ul class="lv-list">${detail.items.map((it) => `<li><b>${esc(it.name)}</b><span>${esc(it.text)}</span></li>`).join("")}</ul>`);
 
   // Categorical lenses (format "category"): values are indices into lens.categories, whose colours are the ramp
   // stops (domain [0, n-1], linear), so world.js colours them exactly. The legend is a row of swatches; clicking
@@ -245,6 +251,8 @@ export function initLensDock(opts) {
       ${noteHtml(l)}
       <div class="lg-cats" role="group" aria-label="Категории «${esc(l.name)}»: нажмите, чтобы показать только эту">${sw}</div>
       <div class="lg-meta"><span class="src">${sourceLine(l)}</span></div>
+      ${periodHtml(l)}
+      ${detailHtml()}
       <div class="lg-hint" aria-live="polite">Нажмите категорию, чтобы показать только её</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);
@@ -306,6 +314,8 @@ export function initLensDock(opts) {
       <div class="ticks">${ticks}</div>
       ${l.unit ? `<div class="lg-unit">${esc(l.unit)}</div>` : ""}
       <div class="lg-meta">${hib}<span class="src">${l.unit ? esc(l.unit) + " · " : ""}${sourceLine(l)}</span></div>
+      ${periodHtml(l)}
+      ${detailHtml()}
       <div class="lg-hint" aria-live="polite">Наведите или тяните по шкале — останется только этот диапазон</div>`;
     legend.querySelector(".lg-close").onclick = () => opts.onPick(null);
     legend.classList.toggle("expanded", legendExpanded);
@@ -461,6 +471,11 @@ export function initLensDock(opts) {
     },
     openPicker,
     closePicker,
+    // S4: main пушит zoom-детализацию {level, hint, items:[{name,text}]} активной линзы.
+    setDetail(d) {
+      detail = d;
+      if (active) { renderLegend(); showBand(); }
+    },
     clearBand() { setBand(null); },
     get pickerOpen() { return !picker.hidden; },
     get band() { return band; },
