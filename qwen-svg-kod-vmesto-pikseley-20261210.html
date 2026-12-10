@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Qwen представила Qwen-SVG: эксперимент по генерации изображений, анимации и звука в едином SVG-коде</title>
+<meta name="description" content="Команда Qwen (Alibaba) опубликовала технический отчёт и репозиторий Qwen-SVG — экспериментальной системы, которая описывает визуальные, текстовые и аудиоданные не пикселями и волнами, а единым редактируемым SVG-файлом. Веса модели и код генератора пока не выпущены.">
+<meta property="og:title" content="⚡ Qwen представила Qwen-SVG: эксперимент по генерации изображений, анимации и звука в едином SVG-коде">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/qwen-svg-kod-vmesto-pikseley-20261210.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Qwen представила Qwen-SVG: эксперимент по генерации изображений, анимации и звука в едином SVG-коде</h1>
+<div class="meta">10.12.2026 · публикация</div>
+<img class="cover" src="qwen-svg-kod-vmesto-pikseley-20261210.cover.png" alt="">
+<div class="lead">Команда Qwen (Alibaba) опубликовала технический отчёт и репозиторий Qwen-SVG — экспериментальной системы, которая описывает визуальные, текстовые и аудиоданные не пикселями и волнами, а единым редактируемым SVG-файлом. Веса модели и код генератора пока не выпущены.</div>
+<h3>Суть проекта</h3>
+<p>10 декабря команда Qwen представила Qwen-SVG. Идея системы заключается в отказе от «непрозрачных» латентных пространств, используемых в обычных мультимодальных моделях, в пользу явного представления данных. Изображение, анимация, субтитры и аудиодорожка записываются в одном SVG-файле кодом, который можно читать и править вручную <a href="https://github.com/QwenLM/qwen-svg" rel="noopener">GitHub Repository QwenLM/Qwen-SVG</a>.</p>
+<h3>Как это работает</h3>
+<p>Визуальная часть строится стандартными SVG-элементами: формы рисуются через `&lt;path&gt;`, движение описывается `&lt;animateTransform&gt;` или CSS-анимациями. Текст добавляется через `&lt;text&gt;`. Аудио кодируется с помощью кастомных элементов `&lt;cosine&gt;`, хранящих квантованные коэффициенты преобразования MDCT, и `&lt;band&gt;` для фонового шума. Для воспроизведения звука в браузере используется JavaScript-декодер, который синтезирует волну из этих параметров <a href="https://github.com/QwenLM/qwen-svg" rel="noopener">GitHub Repository QwenLM/Qwen-SVG</a>.</p>
+<p>В демонстрационных примерах один файл содержит одновременно картинку, движение, субтитры и голос. Например, сцена с персонажем Doraemon включает анимацию чаепития, субтитры и озвучку, где 107 строк кода восстанавливают 73 168 аудиосемплов <a href="https://github.com/QwenLM/qwen-svg" rel="noopener">GitHub Repository QwenLM/Qwen-SVG</a>.</p>
+<h3>Ограничения и статус</h3>
+<p>Авторы прямо называют работу «первой попыткой» и начальным исследованием, признавая, что выразительности SVG пока не хватает для передачи полной сложности реального мира <a href="https://github.com/QwenLM/qwen-svg" rel="noopener">GitHub Repository QwenLM/Qwen-SVG</a>. На момент публикации доступны только технический отчёт, блог и репозиторий с примерами; весов модели, кода генератора и лицензии нет, поэтому использовать систему как готовый инструмент генерации нельзя <a href="https://explainx.ai/blog/qwen-svg-alibaba-images-video-audio-as-code-paper-no-weights-december-2026" rel="noopener">ExplainX Blog</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — GitHub Repository QwenLM/Qwen-SVG. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Веса модели и код генератора не опубликованы; доступна только документация и примеры. Система находится на стадии начального исследования.</p>
+<p>Дата события — 2026-12-10.</p>
+<h3>Источники</h3><ul>
+<li>Репозиторий — <a href="https://github.com/QwenLM/qwen-svg" rel="noopener">GitHub Repository QwenLM/Qwen-SVG</a></li>
+<li>Пересказ — <a href="https://explainx.ai/blog/qwen-svg-alibaba-images-video-audio-as-code-paper-no-weights-december-2026" rel="noopener">ExplainX Blog</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
