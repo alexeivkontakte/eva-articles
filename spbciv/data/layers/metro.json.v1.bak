@@ -1,0 +1,666 @@
+{
+ "source": "raw/nwfd-261201.osm.pbf (OSM, ODbL)",
+ "source_note": "внутренний датасет проекта, OSM ODbL",
+ "fix_date": "2026-12-09",
+ "lines_method": "stations_only",
+ "lines": [],
+ "stations": [
+  {
+   "osm_id": 258760945,
+   "name": "Автово",
+   "lon": 30.261004,
+   "lat": 59.866479,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 1440436739,
+   "name": "Адмиралтейская",
+   "lon": 30.313898,
+   "lat": 59.936134,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036865229,
+   "name": "Академическая",
+   "lon": 30.392738,
+   "lat": 60.012116,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 312393508,
+   "name": "Балтийская",
+   "lon": 30.302677,
+   "lat": 59.907681,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5644650789,
+   "name": "Беговая",
+   "lon": 30.202194,
+   "lat": 59.987266,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 695134921,
+   "name": "Бухарестская",
+   "lon": 30.370319,
+   "lat": 59.882328,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2468455392,
+   "name": "Василеостровская",
+   "lon": 30.275359,
+   "lat": 59.943176,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5369186787,
+   "name": "Владимирская",
+   "lon": 30.347344,
+   "lat": 59.925985,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 359711515,
+   "name": "Волковская",
+   "lon": 30.360401,
+   "lat": 59.896578,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036840002,
+   "name": "Выборгская",
+   "lon": 30.34951,
+   "lat": 59.969371,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 12452281516,
+   "name": "Горный институт",
+   "lon": 30.263811,
+   "lat": 59.931152,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 88803981,
+   "name": "Горьковская",
+   "lon": 30.319457,
+   "lat": 59.955156,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249307183,
+   "name": "Гостиный двор",
+   "lon": 30.330203,
+   "lat": 59.934244,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036899257,
+   "name": "Гражданский проспект",
+   "lon": 30.416814,
+   "lat": 60.033241,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 158694484,
+   "name": "Девяткино",
+   "lon": 30.442639,
+   "lat": 60.050266,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94858991,
+   "name": "Достоевская",
+   "lon": 30.345848,
+   "lat": 59.926826,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 4709806343,
+   "name": "Дунайская",
+   "lon": 30.410896,
+   "lat": 59.839993,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5628614983,
+   "name": "Елизаровская",
+   "lon": 30.421701,
+   "lat": 59.898062,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2080777576,
+   "name": "Звенигородская",
+   "lon": 30.332765,
+   "lat": 59.921906,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 315051539,
+   "name": "Звёздная",
+   "lon": 30.351465,
+   "lat": 59.832875,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5614907439,
+   "name": "Зенит",
+   "lon": 30.211915,
+   "lat": 59.971956,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 313476034,
+   "name": "Кировский завод",
+   "lon": 30.260573,
+   "lat": 59.878232,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 6242445475,
+   "name": "Комендантский проспект",
+   "lon": 30.256485,
+   "lat": 60.01032,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 91264383,
+   "name": "Крестовский остров",
+   "lon": 30.262192,
+   "lat": 59.970596,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 298969888,
+   "name": "Купчино",
+   "lon": 30.375491,
+   "lat": 59.829681,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94896142,
+   "name": "Ладожская",
+   "lon": 30.442437,
+   "lat": 59.931526,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 344890527,
+   "name": "Ленинский проспект",
+   "lon": 30.268388,
+   "lat": 59.850646,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5385958164,
+   "name": "Лесная",
+   "lon": 30.34566,
+   "lat": 59.986547,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94877075,
+   "name": "Лиговский проспект",
+   "lon": 30.359266,
+   "lat": 59.921588,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249302441,
+   "name": "Ломоносовская",
+   "lon": 30.440148,
+   "lat": 59.878826,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5369186762,
+   "name": "Маяковская",
+   "lon": 30.35762,
+   "lat": 59.930542,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 695134915,
+   "name": "Международная",
+   "lon": 30.381878,
+   "lat": 59.868623,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 648222978,
+   "name": "Московская",
+   "lon": 30.322382,
+   "lat": 59.851403,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249898478,
+   "name": "Московские ворота",
+   "lon": 30.318071,
+   "lat": 59.892649,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 313475956,
+   "name": "Нарвская",
+   "lon": 30.274058,
+   "lat": 59.899708,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 291557399,
+   "name": "Невский проспект",
+   "lon": 30.328402,
+   "lat": 59.933976,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94891390,
+   "name": "Новочеркасская",
+   "lon": 30.415209,
+   "lat": 59.929595,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 359711518,
+   "name": "Обводный канал",
+   "lon": 30.350888,
+   "lat": 59.913169,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 248088210,
+   "name": "Обухово",
+   "lon": 30.459925,
+   "lat": 59.849783,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 96459081,
+   "name": "Озерки",
+   "lon": 30.32103,
+   "lat": 60.035319,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2238315693,
+   "name": "Парнас",
+   "lon": 30.334045,
+   "lat": 60.066904,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 88802787,
+   "name": "Петроградская",
+   "lon": 30.31284,
+   "lat": 59.964913,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 96453108,
+   "name": "Пионерская",
+   "lon": 30.296348,
+   "lat": 60.004309,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94890886,
+   "name": "Площадь Александра Невского 1",
+   "lon": 30.386834,
+   "lat": 59.923347,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 4946155636,
+   "name": "Площадь Александра Невского 2",
+   "lon": 30.38486,
+   "lat": 59.922222,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 97036546,
+   "name": "Площадь Восстания",
+   "lon": 30.359024,
+   "lat": 59.929993,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036827694,
+   "name": "Площадь Ленина",
+   "lon": 30.355349,
+   "lat": 59.957216,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036851507,
+   "name": "Площадь Мужества",
+   "lon": 30.367352,
+   "lat": 60.001492,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2036864189,
+   "name": "Политехническая",
+   "lon": 30.370763,
+   "lat": 60.008959,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249307184,
+   "name": "Приморская",
+   "lon": 30.23794,
+   "lat": 59.948736,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249304980,
+   "name": "Пролетарская",
+   "lon": 30.467311,
+   "lat": 59.866264,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 211439603,
+   "name": "Проспект Большевиков",
+   "lon": 30.464006,
+   "lat": 59.921034,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 344890631,
+   "name": "Проспект Ветеранов",
+   "lon": 30.252018,
+   "lat": 59.84195,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 5898596228,
+   "name": "Проспект Просвещения",
+   "lon": 30.332904,
+   "lat": 60.049423,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 4709806342,
+   "name": "Проспект Славы",
+   "lon": 30.395301,
+   "lat": 59.856713,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 13408956405,
+   "name": "Путиловская",
+   "lon": 30.262416,
+   "lat": 59.877739,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 2194446558,
+   "name": "Пушкинская",
+   "lon": 30.332857,
+   "lat": 59.921298,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 248088101,
+   "name": "Рыбацкое",
+   "lon": 30.500291,
+   "lat": 59.83084,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 92580819,
+   "name": "Садовая",
+   "lon": 30.319382,
+   "lat": 59.927603,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 94857612,
+   "name": "Сенная площадь",
+   "lon": 30.320052,
+   "lat": 59.925977,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 1109163153,
+   "name": "Спасская",
+   "lon": 30.317694,
+   "lat": 59.926262,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 88833360,
+   "name": "Спортивная",
+   "lon": 30.289065,
+   "lat": 59.950128,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 91264384,
+   "name": "Старая Деревня",
+   "lon": 30.255635,
+   "lat": 59.987678,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 1669571976,
+   "name": "Технологический институт 1",
+   "lon": 30.317338,
+   "lat": 59.915188,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 1669571977,
+   "name": "Технологический институт 2",
+   "lon": 30.318387,
+   "lat": 59.915335,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 90551453,
+   "name": "Удельная",
+   "lon": 30.318159,
+   "lat": 60.017931,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 211439601,
+   "name": "Улица Дыбенко",
+   "lon": 30.481764,
+   "lat": 59.909009,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 4179047476,
+   "name": "Чернышевская",
+   "lon": 30.360777,
+   "lat": 59.94311,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 88833366,
+   "name": "Чкаловская",
+   "lon": 30.29242,
+   "lat": 59.959334,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 96449579,
+   "name": "Чёрная речка",
+   "lon": 30.300904,
+   "lat": 59.987227,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 4709806344,
+   "name": "Шушары",
+   "lon": 30.432824,
+   "lat": 59.82007,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 249904416,
+   "name": "Электросила",
+   "lon": 30.319072,
+   "lat": 59.88026,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  },
+  {
+   "osm_id": 3361808916,
+   "name": "Юго-Западная",
+   "lon": 30.231328,
+   "lat": 59.86003,
+   "line": null,
+   "line_color": null,
+   "source_note": "внутренний датасет проекта, OSM ODbL"
+  }
+ ]
+}

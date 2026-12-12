@@ -382,6 +382,10 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
 .ml-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink-dim); transition: left .12s; }
 .ml-row.on .ml-switch { background: #5a4a24; border-color: var(--gold-bright); }
 .ml-row.on .ml-switch::after { left: 14px; background: var(--gold-bright); }
+/* LAY01 единый реестр: подзаголовки категорий и строка-счётчик в поповере «Слои карты».
+   Держим вне @media (max-width: 700px) — там живёт правило шторки z:26, которое сверяет test_dock_mobile_v08. */
+.map-layers-pop .ml-count { padding: 0 12px 5px; font-size: 11px; color: var(--ink-dim); border-bottom: 1px solid var(--line); margin-bottom: 2px; }
+.map-layers-pop .ml-cat { padding: 7px 12px 2px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); opacity: .75; }
 /* The details toggle only matters beside a docked dashboard (advisors), where the legend is a compact strip at the
    top right of the map instead of a card over the south-east. */
 .lg-more { display: none; width: 20px; height: 20px; font-size: 14px; line-height: 1; }
@@ -507,6 +511,9 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
   .res-toggle span, .lens-more span:not(.caret) { display: none; }
   .map-layers-pop { margin: 0 8px; width: auto; align-self: stretch; }
   .ml-row { min-height: 42px; }
+  /* Открытый поповер «Слои» — шторка: поверх городской панели (z 25) и дока-шторки (z 24), иначе он
+     сидит внутри #lens-area (z 13) и неотключаем, когда снизу открыта любая шторка. */
+  #lens-area:has(#map-layers-pop:not([hidden])) { z-index: 26; }
   .legend { width: auto; margin: 0 8px; }
   .legend .desc { display: none; }
   .lens-picker { width: auto; margin: 0 8px; max-height: 60vh; }

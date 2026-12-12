@@ -14,7 +14,12 @@
 import { esc } from "../../format.js";
 
 // Безопасность innerHTML: все поля JSON интерполируются только через esc() (format.js: &<>"'), ссылки — через /^https?:\u002F\u002F/i.
+// B18 lazy: индекс (метаданные без body) + тела по запросу. Fallback на
+// districts.json целиком — dev-режим без index.json не должен ломаться.
 const DATA_URL = "data/civilopedia/districts.json";
+const INDEX_URL = "data/civilopedia/index.json";
+const COVERAGE_URL = "data/civilopedia/coverage.json";
+const bodyUrl = (id) => `data/civilopedia/bodies/${encodeURIComponent(id)}.json`;
 const CAT_LABELS = {
   territories: "Территории", nature: "Природа", heritage: "Наследие", history: "История",
   governance: "Управление", population: "Население", culture: "Культура", people: "Люди", transport: "Транспорт",
@@ -42,12 +47,15 @@ export async function install(app) {
   let dataP = null;
   let arts = []; // статьи (массив)
   let byId = new Map();
+  const bodyCache = new Map(); // id → Promise<body-doc|null> (кэш тел, B18)
+  const getJson = (url) =>
+    fetch(url).then((r) => {
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      return r.json();
+    });
   const ensureData = () =>
-    (dataP ??= fetch(DATA_URL)
-      .then((r) => {
-        if (!r.ok) throw new Error(`${DATA_URL}: HTTP ${r.status}`);
-        return r.json();
-      })
+    (dataP ??= getJson(INDEX_URL)
+      .catch(() => getJson(DATA_URL)) // index 404 → полный файл (dev без mirror)
       .then((d) => {
         arts = Array.isArray(d) ? d : [];
         byId = new Map(arts.map((a) => [a.id, a]));
@@ -60,6 +68,42 @@ export async function install(app) {
         console.info(`civilopedia: ${err.message || err}`);
         return [];
       }));
+
+  // V08 CP02-COVERAGE: отчёт «раздел -> число статей» (18 разделов таксономии
+  // SPEC_V08 §8.3). Только помечает пустые разделы; lazy-механизм не трогает.
+  let covP = null;
+  let coverageSecs = []; // разделы coverage.json ([] при недоступности — UI как прежде)
+  const ensureCoverage = () =>
+    (covP ??= getJson(COVERAGE_URL)
+      .then((c) => {
+        coverageSecs = Array.isArray(c?.sections) ? c.sections : [];
+        return coverageSecs;
+      })
+      .catch((err) => {
+        console.info(`civilopedia coverage: ${err.message || err}`);
+        return [];
+      }));
+
+  /** Тело статьи по id: fetch bodies/<id>.json при открытии, кэш в Map (B18). */
+  function loadBody(id) {
+    const a = byId.get(id);
+    if (!a || a.body) return;
+    let p = bodyCache.get(id);
+    if (!p) {
+      p = getJson(bodyUrl(id)).catch((err) => {
+        console.info(`civilopedia body: ${err.message || err}`);
+        return null;
+      });
+      bodyCache.set(id, p);
+    }
+    p.then((doc) => {
+      if (!doc || typeof doc.body !== "string") return;
+      a.body = doc.body;
+      if (doc.body_source) a.body_source = doc.body_source;
+      if (doc.body_status) a.body_status = doc.body_status;
+      if (!root.hidden && state.focus === id) renderList();
+    });
+  }
 
   // alias/title → [articleId] (по нормализованным ключам)
   const aliasMap = () => {
@@ -178,7 +222,10 @@ export async function install(app) {
     elMeta.innerHTML = state.focus
       ? `Статья <button type="button" class="cip-back">← Каталог</button>${focusRef || focusCity ? ` <button type="button" class="cip-tomap" data-tomap="${esc(state.focus)}" title="Закрыть статью и выделить объект на карте">📍 Показать на карте</button>` : ""}`
       : `${vis.length} ${plural(vis.length, "статья", "статьи", "статей")} · всего ${arts.length}`;
-    elList.innerHTML = vis.length ? vis.map(cardHtml).join("") : `<p class="cip-empty">Ничего не найдено. Попробуйте другое слово или сбросьте фильтр категории.</p>`;
+    const covSec = state.cat ? coverageSecs.find((s) => s.id === state.cat && s.empty) : null;
+    const covEmpty = covSec ? `<p class="cip-empty">В разделе «${esc(covSec.title_ru || covSec.id)}» статей пока нет.</p>` : "";
+    elList.innerHTML = vis.length ? vis.map(cardHtml).join("") : covEmpty
+      || `<p class="cip-empty">Ничего не найдено. Попробуйте другое слово или сбросьте фильтр категории.</p>`;
     elCats.querySelectorAll("button").forEach((b) => {
       const c = b.dataset.cat || null;
       b.classList.toggle("on", c === state.cat && !state.focus);
@@ -190,10 +237,20 @@ export async function install(app) {
     return n === 1 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c;
   };
   function renderCats() {
-    const cats = [...new Set(arts.flatMap((a) => a.categories || []))].sort();
+    const cats = [...new Set(arts.flatMap((a) => a.categories || []))];
+    // V08 CP02-COVERAGE: разделы таксономии без статей — отдельным чипом с
+    // честной отметкой; данных больше ниоткуда, битых ссылок на статьи нет.
+    for (const s of coverageSecs) if (s.empty && !cats.includes(s.id)) cats.push(s.id);
+    cats.sort();
+    const chipLabel = (c) => CAT_LABELS[c] || coverageSecs.find((s) => s.id === c)?.title_ru || c;
+    const chip = (c) => {
+      const n = arts.reduce((acc, a) => acc + ((a.categories || []).includes(c) ? 1 : 0), 0);
+      const mark = n ? "" : " · статей пока нет";
+      return `<button type="button" data-cat="${esc(c)}" class="cip-chip${n ? "" : " cip-chip-empty"}" aria-pressed="false">${esc(chipLabel(c))}${mark}</button>`;
+    };
     elCats.innerHTML =
       `<button type="button" data-cat="" class="cip-chip on" aria-pressed="true">Все</button>` +
-      cats.map((c) => `<button type="button" data-cat="${esc(c)}" class="cip-chip" aria-pressed="false">${esc(CAT_LABELS[c] || c)}</button>`).join("");
+      cats.map(chip).join("");
   }
 
   function open(opts = {}) {
@@ -205,6 +262,7 @@ export async function install(app) {
     root.hidden = false;
     document.body.classList.add("cip-open");
     setHash(state.focus);
+    if (state.focus) loadBody(state.focus); // B18: тело догружается при открытии
     restoreFocus = document.activeElement;
     elQ.focus?.();
     if (state.focus) requestAnimationFrame(() => document.getElementById(`cip-${CSS.escape(state.focus)}`)?.scrollIntoView({ block: "start" }));
@@ -277,6 +335,7 @@ export async function install(app) {
   app.on("mode", () => btn?.setAttribute("aria-pressed", String(!root.hidden)));
 
   await ensureData();
+  await ensureCoverage(); // V08 CP02: без этого чипов разделов станет меньше 18
   amap = aliasMap();
   renderCats();
   const bootId = hashArticle(BOOT_HASH) || hashArticle(); // index.html#/civ/<id> открывает статью напрямую (хэш мог быть снят роутером — берём заголоша)

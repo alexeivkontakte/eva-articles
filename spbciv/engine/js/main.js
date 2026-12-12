@@ -56,6 +56,9 @@ const SELECT_ANIM_MS = 33; // ~30 fps while a state's border highlight animates
 const DRIVE_SETTLE_MS = 260; // a driven camera is considered settled after this quiet period
 const REBUILD_THROTTLE_MS = 250; // min gap between static cache rebuilds while the camera is driven
 const REBUILD_SLACK_PX = 24; // screen px the view may run past the cache edge before a driven rebuild
+// B10 (SPEC_V08 §5 аудит): кап devicePixelRatio для всех canvas. На мобильной эмуляции DPR=3
+// раздувал backing store карты в 2.25x против DPR=2 без выигрыша в читаемости.
+const DPR_CAP = 2;
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main() {
@@ -111,6 +114,23 @@ async function main() {
   let dpr = 1;
   let hits = [];
   let queued = false;
+  // P08 (SPEC_V08 §2): хуки производительности для CDP-харнеса tests/perf/bench.mjs.
+  // Реально измеримое из страницы: число и время отрисовок (frameTimeP95 по recent draw), JS heap через
+  // performance.memory (есть только в Chromium; вне него — null), состояние слоёв через mapToggles.
+  // Декодированный tile-кэш в V0.7.4 отсутствует (тайлового протокола нет) — его экспортор layers.tiles
+  // добавит будущий тайл-менеджер слоёв; здесь поля нет, чтобы не выдумывать байты.
+  window.__perf = {
+    drawCount: 0, lastDrawAt: 0, _times: [],
+    heapMiB() { const m = performance.memory; return m ? Math.round(m.usedJSHeapSize / 10485.76) / 100 : null; },
+    frameTimeP95() {
+      if (this._times.length < 5) return null;
+      const a = this._times.slice().sort((x, y) => x - y);
+      return a[Math.min(a.length - 1, Math.floor(a.length * 0.95))];
+    },
+    layersSnapshot() {
+      try { return Object.fromEntries((mapToggles.list() || []).map(t => [t.id, !!t.on])); } catch (e) { return {}; }
+    },
+  };
   let userMoved = false;
   let gestureZoom = false; // a two-finger pinch is in progress: keep blitting the scaled cache, render at the end
   let dockFramed = false; // the camera was framed for open docks (onDocksChanged) and the user has not moved it since
@@ -290,7 +310,12 @@ async function main() {
     if (overlays.length) drawOverlays(ctx, cam, overlays, app, { dpr, zMin: 100 });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     minimap.draw();
-    record(perf.frame, performance.now() - t0);
+    const __drawMs = performance.now() - t0;
+    record(perf.frame, __drawMs);
+    // P08: счётчики для харнеса (число отрисовок, время последних отрисовок для frameTimeP95).
+    window.__perf.drawCount++;
+    window.__perf.lastDrawAt = Math.round(performance.now());
+    if (window.__perf._times.length < 400) window.__perf._times.push(Math.round(__drawMs * 10) / 10);
   }
 
   function frame(now) {
@@ -407,7 +432,8 @@ async function main() {
   }
 
   function resize() {
-    dpr = window.devicePixelRatio || 1;
+    // B10 (SPEC_V08 §5 аудит): кап DPR — на мобильной эмуляции DPR=3 раздувал backing store карты в 2.25x.
+    dpr = Math.min(DPR_CAP, window.devicePixelRatio || 1);
     const cw = Math.max(1, innerWidth), ch = Math.max(1, innerHeight);
     canvas.width = Math.round(cw * dpr);
     canvas.height = Math.round(ch * dpr);
@@ -670,6 +696,9 @@ async function main() {
   }
 
   function selectState(idx, { fly = false } = {}) {
+    // EMI04: строковый slug района (fips из world.json) — тоже валидный аргумент.
+    // раньше строка всегда означала clearSelection; числовые пути не затронуты.
+    if (typeof idx === "string" && !/^\d+$/.test(idx)) idx = w.raw.states.findIndex((s) => (s.fips || "") === idx);
     if (idx == null || !w.raw.states[idx]) return clearSelection();
     state.selectedCity = null;
     state.selectedState = idx;

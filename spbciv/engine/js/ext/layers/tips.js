@@ -21,9 +21,26 @@ function usd(n) {
 }
 
 const HUB_NAME = { L: "Крупный узел", M: "Средний узел", S: "Малый узел", N: "Аэропорт без хаб-функции" };
+
+// DAT03 (V0.8 WONDERLINK): статья Цивилопедии для чуда — детерминированно:
+// article_ref (есть только у чудес, где статья реально рассказывает об объекте)
+// → иначе lookup района по title/aliases. Выдуманных связей нет: null — ссылки нет.
+export function wonderArticleId(x, pedia) {
+  if (!pedia) return null;
+  if (x.article_ref) return pedia.articles?.().some((a) => a.id === x.article_ref) ? x.article_ref : null;
+  return x.district ? pedia.articleIdForPlace?.({ name: x.district }) ?? null : null;
+}
+export const wonderPedia = (x) => {
+  const pedia = typeof window !== "undefined" ? window.__spbcivPedia : null;
+  const id = wonderArticleId(x, pedia);
+  if (!id) return null;
+  return { id, title: pedia.articles?.().find((a) => a.id === id)?.title || id };
+};
 const PORT_TYPE = { coastal: "Морской порт", great_lakes: "Порт на озере", inland: "Речной порт" };
 
 export const tips = {
+  // DAT03: клик-хендер слоя чудес берёт helper отсюда (makeLayers({tips, app})).
+  wonderArticleId,
   port(p, m) {
     const yr = p.year ?? "";
     const lines = [
@@ -90,6 +107,12 @@ export const tips = {
       if (mt.area_km2 != null) lines.push(`${int(mt.area_km2)} км²`);
     }
     if (rule?.text) lines.push(muted(esc(rule.text)));
+    // DAT03 (V0.8 WONDERLINK): ссылка карточки чуда в Цивилопедию. article_ref —
+    // явная связь «в статье есть содержательный текст об объекте» (валидируется
+    // tests/test_wonderlink_v08.py против districts.json); иначе — статья района
+    // lookup'ом по title/aliases (тот же механизм, что articleButton в City View).
+    const art = wonderPedia(x);
+    if (art) lines.push(`${muted("В Цивилопедии")} <b>${esc(art.title)}</b> ${muted("· клик по маркеру — открыть")}`);
     return lines.join("<br>");
   },
   route(rt, m) {

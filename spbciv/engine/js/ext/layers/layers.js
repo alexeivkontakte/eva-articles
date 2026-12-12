@@ -127,6 +127,16 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     warm(ctx, vp, w, o) { wonders.draw(ctx, vp, w, o); },
     hit: (x, y, Rpx) => hitSites(wonders.list(Rpx), x, y, Rpx, grid()),
     tooltip: (it) => moved(it, tips.wonder?.(it.data, m) ?? null),
+    // DAT03 (V0.8 WONDERLINK): клик по маркеру чуда открывает статью Цивилопедии
+    // (article_ref → статья об объекте; иначе — статья района lookup'ом по
+    // title/aliases). Consumed только когда статья найдена — остальной клик
+    // идёт обычным путём (город/клетка), интерактивность карты не сужается.
+    click: (it) => {
+      const id = tips.wonderArticleId?.(it.data, app?.civilopedia);
+      if (!id || !app?.civilopedia) return false;
+      app.civilopedia.open({ article: id });
+      return true;
+    },
   };
   const trade = {
     id: "trade", z: 85, minRpx: 2,
@@ -141,7 +151,6 @@ export function makeLayers(model, on, { tips = {}, app = null } = {}) {
     },
     tooltip: (it) => tips.route?.(it.data, m) ?? null,
   };
-
   // Name plates under the forts (major ones, close in) and wonders, laid out together in one pass (wonders first, by
   // rank), so no two overlap; each keeps clear of where city banners stand and, in the City View, of the hexes that
   // hold a district plaque.

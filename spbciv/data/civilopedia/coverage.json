@@ -1,0 +1,193 @@
+{
+ "source": "Таксономия 18 разделов — docs/specs/SPEC_V08.md §8.3 «Civilopedia»: «Таксономия 18 разделов из Northern Lands: территории, история, Wonders/наследие, архитектура, культура, наука, образование, экономика, промышленность, транспорт, природа, население, городская среда, ЕМИАС/здравоохранение, спорт, туризм, люди/эпохи, цифровизация»",
+ "generated_by": "web/tools/v04/export-civilopedia.py",
+ "article_source": "v04/data/civilopedia/districts.json",
+ "total_articles": 38,
+ "count_rule": "count — статьи, где раздел является основным (первым) category, сумма counts == числу статей; tagged — статьи с любой пометкой раздела; empty == (tagged == 0)",
+ "sections": [
+  {
+   "id": "territories",
+   "title_ru": "Территории",
+   "aliases": [
+    "territories"
+   ],
+   "count": 19,
+   "tagged": 19,
+   "empty": false
+  },
+  {
+   "id": "history",
+   "title_ru": "История",
+   "aliases": [
+    "history"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "heritage",
+   "title_ru": "Wonders/Наследие",
+   "aliases": [
+    "heritage",
+    "wonders"
+   ],
+   "count": 1,
+   "tagged": 2,
+   "empty": false
+  },
+  {
+   "id": "architecture",
+   "title_ru": "Архитектура",
+   "aliases": [
+    "architecture"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "culture",
+   "title_ru": "Культура",
+   "aliases": [
+    "culture"
+   ],
+   "count": 2,
+   "tagged": 2,
+   "empty": false
+  },
+  {
+   "id": "science",
+   "title_ru": "Наука",
+   "aliases": [
+    "science"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "education",
+   "title_ru": "Образование",
+   "aliases": [
+    "education"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "economy",
+   "title_ru": "Экономика",
+   "aliases": [
+    "economy"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "industry",
+   "title_ru": "Промышленность",
+   "aliases": [
+    "industry"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "transport",
+   "title_ru": "Транспорт",
+   "aliases": [
+    "transport"
+   ],
+   "count": 3,
+   "tagged": 3,
+   "empty": false
+  },
+  {
+   "id": "nature",
+   "title_ru": "Природа",
+   "aliases": [
+    "nature"
+   ],
+   "count": 2,
+   "tagged": 2,
+   "empty": false
+  },
+  {
+   "id": "population",
+   "title_ru": "Население",
+   "aliases": [
+    "population"
+   ],
+   "count": 2,
+   "tagged": 3,
+   "empty": false
+  },
+  {
+   "id": "urban",
+   "title_ru": "Городская среда",
+   "aliases": [
+    "urban",
+    "governance",
+    "city-environment"
+   ],
+   "count": 2,
+   "tagged": 2,
+   "empty": false
+  },
+  {
+   "id": "health",
+   "title_ru": "ЕМИАС/Здравоохранение",
+   "aliases": [
+    "health",
+    "emias"
+   ],
+   "count": 0,
+   "tagged": 0,
+   "empty": true
+  },
+  {
+   "id": "sports",
+   "title_ru": "Спорт",
+   "aliases": [
+    "sports"
+   ],
+   "count": 1,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "tourism",
+   "title_ru": "Туризм",
+   "aliases": [
+    "tourism"
+   ],
+   "count": 0,
+   "tagged": 0,
+   "empty": true
+  },
+  {
+   "id": "people",
+   "title_ru": "Люди/Эпохи",
+   "aliases": [
+    "people"
+   ],
+   "count": 0,
+   "tagged": 1,
+   "empty": false
+  },
+  {
+   "id": "digital",
+   "title_ru": "Цифровизация",
+   "aliases": [
+    "digital"
+   ],
+   "count": 0,
+   "tagged": 0,
+   "empty": true
+  }
+ ]
+}

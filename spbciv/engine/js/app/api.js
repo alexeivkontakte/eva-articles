@@ -380,7 +380,8 @@ export function createUi(app, { toast, onLayout }) {
  *   get() at the time of adding).
  *   The URL hash key `layers` lists the toggles that are on (`#layers=roads,rail,military`; `layers=none` = all
  *   off) and is written only while some toggle differs from its default; a toggle added after the page loaded is
- *   set from the current hash right away. Calling it again with the same id replaces the toggle.
+ *   set from the current hash right away. Calling it again with the same id is ignored with a console warning —
+ *   the first registration wins (LAY01 dedup). Optional `category` groups the row in the popover.
  * app.ui.setMapToggle(id, on) → bool       switch one from code, as the menu would (false if no such toggle)
  * app.ui.mapToggles() → [{id, label, on}]   for debugging and tests
  *
@@ -424,6 +425,11 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     if (wanted) wanted = new Set([...[...toggles.values()].filter(isOn).map((t) => t.id), ...pending()]);
   };
   hash.register("layers", { get: hashGet, set: hashSet });
+  // The button and popover mount at once, not on the first add(): extensions (ext/layers, ext/emias, ext/n4rail)
+  // load asynchronously, and on a throttled mobile network the census/user saw neither #btn-maplayers nor rows
+  // at start ("no-button" in docs/evidence/v08/perf/raw/03-mobile-layers.json). The button stays hidden until
+  // the first toggle arrives (render sets btn.hidden).
+  ensureDom();
 
   function ensureDom() {
     if (btn) return;
@@ -469,6 +475,11 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     });
   }
 
+  // LAY01: единый реестр слоёв — категория для известных id и порядок групп в поповере;
+  // toggle без категории (включая будущие расширения) попадает в «Прочее».
+  const LAY01_CATS = { roads: "Карта", rail: "Карта", hubs: "Карта", metro: "Транспорт", wonders: "Город", emias_sites: "Город" };
+  const LAY01_ORDER = ["Карта", "Транспорт", "Город", "Прочее"];
+
   function render() {
     if (!btn) return;
     const list = [...toggles.values()];
@@ -477,13 +488,25 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     btn.classList.toggle("active", nOn > 0);
     btn.setAttribute("aria-label", `Слои карты: включено ${nOn} из ${list.length}`);
     btn.innerHTML = `${glyph("terrain", 15)}<span>Слои</span>${nOn ? `<b class="ml-count">${nOn}</b>` : ""}`;
-    if (pop.hidden) return;
-    pop.innerHTML = `<div class="ml-head">Слои карты</div>` + list.map((t) => {
+    // Rows live in the DOM even while the popover is closed (pop[hidden] ⇒ display:none): the P06 census and
+    // pytest find [data-toggle] rows without opening the menu; opening/closing only toggles visibility.
+    // LAY01: группировка строк по категориям (подзаголовки ml-cat) + строка-счётчик ml-count.
+    const catOf = (t) => t.category || "Прочее";
+    const cats = LAY01_ORDER.filter((c) => list.some((t) => catOf(t) === c))
+      .concat([...new Set(list.map(catOf))].filter((c) => !LAY01_ORDER.includes(c)));
+    const rowHtml = (t) => {
       const on = isOn(t);
       return `<button type="button" class="ml-row${on ? " on" : ""}" role="menuitemcheckbox" aria-checked="${on}" data-toggle="${esc(t.id)}"
         ${t.title ? `title="${esc(t.title)}"` : ""}><span class="ml-ic">${glyph(t.icon, 16)}</span><span class="ml-lbl">${esc(t.label)}</span>
         <span class="ml-switch" aria-hidden="true"></span></button>`;
-    }).join("");
+    };
+    pop.innerHTML = `<div class="ml-head">Слои карты</div>
+      <div class="ml-count">Слои: включено ${nOn} из ${list.length}</div>` +
+      cats.map((c) => `<div class="ml-cat">${esc(c)}</div>` + list.filter((t) => catOf(t) === c).map(rowHtml).join("")).join("") +
+    // Честный статус LAY04: трамвайных данных в проекте пока нет (отдельный будущий датасет), поэтому здесь
+    // только неактивная подпись — без data-toggle, без id в mapToggles и без участия в hash layers=.
+    `<div class="ml-row ml-note toggle-disabled" role="menuitem" aria-disabled="true"
+      style="cursor:default;opacity:.55;color:var(--ink-dim)"><span class="ml-lbl">Трамвай — данные пока не подключены</span></div>`;
   }
 
   function open() {
@@ -502,9 +525,16 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     return true;
   }
 
-  function add({ id, label, icon: ic = "", get, set, title = "", default: def } = {}) {
+  function add({ id, label, icon: ic = "", get, set, title = "", default: def, category = "" } = {}) {
     if (!id || typeof get !== "function" || typeof set !== "function") throw new Error("addMapToggle({id, label, icon, get, set})");
-    const t = { id: String(id), label: label || String(id), icon: ic, title, get, set, def: false };
+    if (toggles.has(String(id))) {
+      // LAY01 дедуп: расширения грузятся async и порядок не гарантирован — повтор id НЕ плодит строку,
+      // первая регистрация побеждает, тихий warning в консоль (не throw — иначе падало бы расширение).
+      console.warn(`mapToggles: повторный addMapToggle id="${id}" игнорирован (первая регистрация побеждает)`);
+      return () => {};
+    }
+    const t = { id: String(id), label: label || String(id), icon: ic, title, get, set, def: false,
+      category: category || LAY01_CATS[String(id)] || "" };
     t.def = def === undefined ? isOn(t) : !!def;
     toggles.set(t.id, t);
     ensureDom();

@@ -40,9 +40,9 @@ const CURRENT_SRC = {
   url: "https://ppk-piter.ru/passenger/lastochka",
   fixDate: "09.12.2026",
   fact: "«Ласточки» курсируют на маршруте Санкт-Петербург – Выборг (перевозчик АО «СЗППК»); " +
-        "на участке Санкт-Петербург – Рощино, помимо ускоренных «Ласточек», ходят обычные пригородные "
-        "электропоезда — актуальные номера и время рейсов публикует официальное расписание перевозчика; "
-        "остановки и время конкретного современного рейса источником не опубликованы — "
+        "на участке Санкт-Петербург – Рощино, помимо ускоренных «Ласточек», ходят обычные пригородные " +
+        "электропоезда — актуальные номера и время рейсов публикует официальное расписание перевозчика; " +
+        "остановки и время конкретного современного рейса источником не опубликованы — " +
         "список остановок ниже и сведения «Ласточки» above даны по историческому пресс-релизу 02.09.2016.",
 };
 
@@ -273,43 +273,162 @@ export async function install(app) {
 
   function isMobileLabel(cam) { return cam.w < 620; }
 
-  // --- метро: слой станций из внутреннего датасета (SPEC V07 A14) --------------------------
-  // data/layers/metro.json — 73 станции (OSM nwfd-261201, ODbL, ETL docs/evidence/v07/transport/build_metro.py).
-  // Route-relations линий в срезе нет → станции без линий (stations_only, см. метрику слоя).
-  let metroStations = [];
-  try {
-    const mj = await fetch(new URL("../../../../data/layers/metro.json", import.meta.url)).then((r) => (r.ok ? r.json() : null));
-    metroStations = (mj?.stations || [])
+  // --- метро: линии + станции из внутреннего датасета v2 (SPEC V08 §6.2, ACCEPTANCE LAY03/LAY04) ---
+  // data/layers/metro.json schema_version:2 — 6 линий (OSM route relations: номер/цвет/название,
+  // geometry_kind=osm_route) + 71 станция + 15 пересадок (ETL docs/evidence/v07/transport/build_metro.py,
+  // OSM nwfd-261201, ODbL; сверка metro.spb.ru — docs/evidence/v08/metro/metro-report.md).
+  // P12 (V0.8): слой выключен по умолчанию, metro.json грузится лениво при ПЕРВОМ включении;
+  // при выключенном слое — ноль отрисовки и ноль fetch. Тумблер — единый реестр «Слои карты»
+  // (app.ui.addMapToggle / createMapToggles, состояние в hash layers=), как roads/rail/emias_sites.
+  let metroOn = false;                 // состояние слоя (map toggle «metro»)
+  let metroData = null;                // metro.json после первой загрузки
+  let metroLoad = null;                // in-flight promise (двойной fetch исключён)
+  let metroLines = [];                 // {routeId, number, name, color, geometryKind, pts[[x,y]…]}
+  let metroStations = [];              // {name, line, color, transfer, transferLines, x, y}
+  const metroStats = { segments: 0, lines: 0, stations: 0, transfers: 0 };
+  const HEX = /^#[0-9a-fA-F]{6}$/;
+  // LOD по cam.scale (px на world-км): LOW — только тонкие линии; HIGH — линии + станции + пересадки;
+  // подписи метро — при s>=5 в n4rail-train (общий декластер, V07 §4).
+  const METRO_HIGH_LOD_SCALE = 2.2;
+
+  function buildMetro(mj) {
+    metroLines = (mj.lines || [])
+      .filter((ln) => Array.isArray(ln.geometry) && ln.geometry.length >= 2 &&
+        (ln.service_status || "active") === "active")
+      .map((ln) => ({
+        routeId: String(ln.route_id || ""),
+        number: String(ln.line_number || ""),
+        name: String(ln.public_name || ""),
+        color: HEX.test(String(ln.color_hex || "")) ? ln.color_hex : "#8f8fa8",
+        geometryKind: String(ln.geometry_kind || ""),
+        pts: ln.geometry.filter((p) => p && Number.isFinite(p[0]) && Number.isFinite(p[1])).map((p) => xy(p[0], p[1])),
+      }))
+      .filter((ln) => ln.pts.length >= 2);
+    metroStations = (mj.stations || [])
       .filter((p) => Number.isFinite(p.lon) && Number.isFinite(p.lat))
       .map((p) => {
         const [x, y] = xy(p.lon, p.lat);
-        return { name: String(p.name || "без названия"), line: String(p.line || ""), x, y };
+        const tl = Array.isArray(p.transfer_lines) ? p.transfer_lines.filter(Boolean) : [];
+        return {
+          name: String(p.name || "без названия"),
+          line: String(p.line || ""),
+          color: HEX.test(String(p.line_color || "")) ? p.line_color : "#c07fd4",
+          transfer: tl.length >= 2 || p.transfer === true,
+          transferLines: tl,
+          x, y,
+        };
       });
-  } catch { /* нет файла — метро молча не рисуем */ }
+  }
+
+  function ensureMetroLoaded() {
+    if (metroData) return Promise.resolve(true);
+    if (!metroLoad) {
+      metroLoad = fetch(new URL("../../../../data/layers/metro.json", import.meta.url))
+        .then((r) => (r && r.ok ? r.json() : null))
+        .then((mj) => {
+          if (!mj) { metroLoad = null; return false; }
+          metroData = mj;
+          buildMetro(mj);
+          return true;
+        })
+        .catch(() => { metroLoad = null; return false; }); // нет файла — метро молча не рисуем
+    }
+    return metroLoad;
+  }
+
+  // Линии рисуются ПОД станциями (z 116 < 118): тёмный «кант» + цвет route_hex, ширина постоянна
+  // на экране (делим на cam.scale): LOW — 1.6 px, HIGH — 2.6 px.
+  const metroLineOv = {
+    id: "n4rail-metro-lines", z: 116, space: "world", hidden: true,
+    draw(ctx, cam) {
+      if (!metroData) { metroStats.segments = 0; metroStats.lines = 0; return; }
+      const s = cam.scale;
+      const lw = (s < METRO_HIGH_LOD_SCALE ? 1.6 : 2.6) / s;
+      ctx.lineJoin = "round"; ctx.lineCap = "round";
+      let segs = 0, drawn = 0;
+      for (const ln of metroLines) {
+        ctx.beginPath();
+        ctx.moveTo(ln.pts[0][0], ln.pts[0][1]);
+        for (let i = 1; i < ln.pts.length; i++) ctx.lineTo(ln.pts[i][0], ln.pts[i][1]);
+        ctx.strokeStyle = "rgba(8,10,14,.55)";
+        ctx.lineWidth = lw + 1.6 / s;
+        ctx.stroke();
+        ctx.strokeStyle = ln.color;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+        segs += ln.pts.length - 1;
+        drawn++;
+      }
+      metroStats.segments = segs;
+      metroStats.lines = drawn;
+    },
+  };
 
   const metroOv = {
-    id: "n4rail-metro", z: 118, space: "world", hidden: false,
+    id: "n4rail-metro", z: 118, space: "world", hidden: true,
     draw(ctx, cam) {
       const s = cam.scale;
+      // LOW LOD — станции не рисуем (тонкая линия остаётся в n4rail-metro-lines).
+      if (!metroData || s < METRO_HIGH_LOD_SCALE) { metroStats.stations = 0; metroStats.transfers = 0; return; }
       const r = dotR(cam) * 0.9;
+      let n = 0, tr = 0;
       for (const st of metroStations) {
         ctx.beginPath();
         ctx.arc(st.x, st.y, r * 1.7, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(8,10,14,.7)";
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(st.x, st.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = "#c07fd4"; // фиолетовый — отличается от пригородных станций
+        ctx.arc(st.x, st.y, r * (st.transfer ? 1.35 : 1), 0, Math.PI * 2);
+        ctx.fillStyle = st.color; // цвет СВОЕЙ линии (LAY03: не приписывать всем один цвет)
         ctx.fill();
-        // V07 §4: подписи метро переехали в n4rail-train (там общий декластер с пригородными,
-        // у пригородных приоритет выше; линза «Без подписей» гасит их там же, точки остаются).
+        if (st.transfer) {
+          // пересадка (transfer_lines>=2) — визуально выделенная точка: белое кольцо
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, r * 1.7, 0, Math.PI * 2);
+          ctx.strokeStyle = "#f5f2e8";
+          ctx.lineWidth = Math.max(1.2 / s, r * 0.32);
+          ctx.stroke();
+          tr++;
+        }
+        n++;
       }
+      // V07 §4: подписи метро рисуются в n4rail-train (общий декластер с пригородными,
+      // у пригородных приоритет выше; линза «Без подписей» гасит их там же, точки остаются).
+      metroStats.stations = n;
+      metroStats.transfers = tr;
     },
   };
 
+  function setMetroEnabled(on) {
+    on = !!on;
+    if (on === metroOn) return;
+    metroOn = on;
+    metroLineOv.hidden = !on;
+    metroOv.hidden = !on;
+    if (!on) { metroStats.segments = 0; metroStats.lines = 0; metroStats.stations = 0; metroStats.transfers = 0; }
+    app.requestDraw();
+    // P12: fetch только при первом включении; кэш в памяти, при повторном включении — без сети.
+    if (on) ensureMetroLoaded().then((ok) => { if (ok && metroOn) app.requestDraw(); });
+  }
+
   app.registerOverlay(lineOv);
   app.registerOverlay(trainOv);
+  app.registerOverlay(metroLineOv);
   app.registerOverlay(metroOv);
+
+  // Тумблер в единый реестр «Слои карты» (createMapToggles) — тот же слой, что roads/rail/emias_sites;
+  // состояние живёт в URL hash (layers=). Иного общего реестра слоёв в движке пока нет — см. отчёт
+  // docs/evidence/v08/metro/render/report.md (точка интеграции единого менеджера слоёв — отдельный ADR).
+  try {
+    app.ui.addMapToggle({
+      id: "metro", label: "Метро", icon: "🚇", default: false,
+      title: "Линии и станции метрополитена (OSM route relations, ODbL; сверка metro.spb.ru). " +
+             "Геометрия путей OSM (geometry_kind=osm_route), не условная схема. " +
+             "Данные грузятся при первом включении.",
+      get: () => metroOn,
+      set: (v) => setMetroEnabled(v),
+    });
+  } catch (e) { console.info("n4rail: переключатель метро не зарегистрирован", e); }
 
   // --- dock card ----------------------------------------------------------------------------
   let cardStation = null;
@@ -440,7 +559,18 @@ export async function install(app) {
 
   // For acceptance and the console: what is on the map, and deterministic hooks.
   app.n4rail = {
-    line, stations, train, overlays: [lineOv.id, trainOv.id, metroOv.id], metroCount: metroStations.length,
+    line, stations, train,
+    overlays: [lineOv.id, trainOv.id, metroLineOv.id, metroOv.id],
+    get metroCount() { return metroStations.length; },
+    metro: {
+      get enabled() { return metroOn; },
+      get loaded() { return !!metroData; },
+      get lines() { return metroLines; },
+      get stations() { return metroStations; },
+      stats: metroStats,
+      highLodScale: METRO_HIGH_LOD_SCALE,
+      setEnabled: (v) => setMetroEnabled(v),
+    },
     release: RELEASE,
     hitStation,
     openStationCard: (name) => {

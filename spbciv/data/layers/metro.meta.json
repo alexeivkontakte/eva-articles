@@ -1,0 +1,91 @@
+{
+ "dataset": "v04/data/layers/metro.json",
+ "schema_version": 2,
+ "generated_by": "scripts/build_metro.py",
+ "run_date": "2026-12-11",
+ "osm_pbf": {
+  "path": "/home/alexeivkontakte/spbciv/raw/spb.osm.pbf",
+  "sha256": "4ddd7ace601a1a44d65f86ceee9845f449571f55ee63ae88b165202e45ca920a",
+  "size_bytes": 79211707
+ },
+ "license": "OSM data ODbL (OpenStreetMap contributors)",
+ "query": "pyosmium SimpleHandler: relations[type=route,route~subway] + route_master subway; node stop_position coords; way role='' geometry (locations=True)",
+ "counts": {
+  "route_relations": 12,
+  "route_masters_matched": 6,
+  "lines": 6,
+  "stations": 71,
+  "transfers": 15
+ },
+ "lines": [
+  {
+   "number": "1",
+   "name": "Кировско-Выборгская линия",
+   "color": "red",
+   "n_stations": 19,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  },
+  {
+   "number": "2",
+   "name": "Московско-Петроградская линия",
+   "color": "blue",
+   "n_stations": 16,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  },
+  {
+   "number": "3",
+   "name": "Невско-Василеостровская линия",
+   "color": "green",
+   "n_stations": 12,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  },
+  {
+   "number": "4",
+   "name": "Правобережная линия",
+   "color": "orange",
+   "n_stations": 9,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  },
+  {
+   "number": "5",
+   "name": "Фрунзенско-Приморская линия",
+   "color": "purple",
+   "n_stations": 15,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  },
+  {
+   "number": "6",
+   "name": "Красносельско-Калининская линия",
+   "color": "brown",
+   "n_stations": 2,
+   "geometry_kind": "osm_route",
+   "geometry_gaps": 0,
+   "service_status": "active"
+  }
+ ],
+ "official_check": {
+  "url": "https://metro.spb.ru/map1/route.html",
+  "checked_at": "2026-12-11",
+  "tls": "curl -k (у узла нет цепочки сертификатов Минцифры) — см. отчёт",
+  "http_status": 200,
+  "body_sha256": "c99c9470f9a7c8274634745a6686325f2a24b5167516dcd755cd8cf08f628207",
+  "official_stations": 73,
+  "osm_not_in_official": [],
+  "official_not_in_osm_lines": []
+ },
+ "gaps": [
+  "геометрия линий — по ways relation c допусками (см. geometry_gaps) либо station_spine",
+  "даты открытия станций только если есть opening_date/start_date в OSM",
+  "station_id/transfer_fields добавлены сверх v1-схемы; v1-ключи сохранены"
+ ]
+}

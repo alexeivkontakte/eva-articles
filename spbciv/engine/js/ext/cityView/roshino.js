@@ -9,6 +9,10 @@ export const ROSHINO_TABS = [
   ["cv-population", "Население", "pop"],
   ["cv-transport", "Транспорт", "rail"],
   ["cv-landmarks", "Достопримечательности", "wonders"],
+  ["cv-sodergran", "Сёдергран", "book"],
+  ["cv-architecture", "Архитектура", "temple"],
+  ["cv-public-spaces", "Пространства", "park"],
+  ["cv-economy", "Экономика", "factory"],
 ];
 
 // Синхронная оболочка: секции есть в DOM сразу (табы/скролл-спай работают), содержимое приходит с loadData.
