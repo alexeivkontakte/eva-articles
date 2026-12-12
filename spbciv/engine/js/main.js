@@ -1001,6 +1001,8 @@ async function main() {
   ui.addMapToggle = mapToggles.add;
   ui.mapToggles = mapToggles.list;
   ui.setMapToggle = mapToggles.set;
+  ui.setMapPreset = mapToggles.preset;   // LAY01: применить именованный пресет слоёв по id
+  ui.mapPresets = mapToggles.presets;    // LAY01: [{id,label,layers,active}] для тестов и отладки
 
   // --- input -----------------------------------------------------------------------------------------------------
   const hitCity = (mx, my) => hits.find((h) => mx >= h.x && mx <= h.x + h.w && my >= h.y && my <= h.y + h.h)?.city;

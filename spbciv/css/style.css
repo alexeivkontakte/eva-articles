@@ -386,6 +386,10 @@ body.panel-open #lens-area { right: calc(394px + var(--dock-right, 0px)); }
    Держим вне @media (max-width: 700px) — там живёт правило шторки z:26, которое сверяет test_dock_mobile_v08. */
 .map-layers-pop .ml-count { padding: 0 12px 5px; font-size: 11px; color: var(--ink-dim); border-bottom: 1px solid var(--line); margin-bottom: 2px; }
 .map-layers-pop .ml-cat { padding: 7px 12px 2px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); opacity: .75; }
+/* LAY01 пресеты: чипы-радио над категориями (тот же тёмный стиль поповера). */
+.map-layers-pop .ml-presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 12px 4px; }
+.map-layers-pop .ml-preset { flex: 0 1 auto; padding: 3px 9px; font-size: 11px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink-dim); cursor: pointer; }
+.map-layers-pop .ml-preset.on { border-color: var(--accent, #e0b64c); color: var(--ink); background: rgba(224, 182, 76, .12); }
 /* The details toggle only matters beside a docked dashboard (advisors), where the legend is a compact strip at the
    top right of the map instead of a card over the south-east. */
 .lg-more { display: none; width: 20px; height: 20px; font-size: 14px; line-height: 1; }

@@ -451,6 +451,14 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     (area || document.body).insertBefore(pop, (area || document.body).firstChild);
     btn.onclick = () => (pop.hidden ? open() : close());
     pop.onclick = (e) => {
+      // LAY01 пресеты. innerHTML ниже безопасен: все динамические значения проходят через esc(),
+      // а списки слоёв/пресетов — литералы исходника, не пользовательский ввод.
+      const chip = e.target.closest("[data-preset]");
+      if (chip) {
+        applyPreset(chip.dataset.preset);
+        hash.update();
+        return;
+      }
       const row = e.target.closest("[data-toggle]");
       if (!row) return;
       const t = toggles.get(row.dataset.toggle);
@@ -479,6 +487,30 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
   // toggle без категории (включая будущие расширения) попадает в «Прочее».
   const LAY01_CATS = { roads: "Карта", rail: "Карта", hubs: "Карта", metro: "Транспорт", wonders: "Город", emias_sites: "Город" };
   const LAY01_ORDER = ["Карта", "Транспорт", "Город", "Прочее"];
+  // LAY01 пресеты (ACCEPTANCE_V08: «registry … с пресетами»): именованные комбинации. Пресет задаёт СОСТОЯНИЕ
+  // всех зарегистрированных слоёв: перечисленные вкл, остальные выкл (off=zero work). Применяется к тому
+  // подмножеству id, что уже зарегистрировано — async-расширения не ломают применение.
+  const LAY01_PRESETS = [
+    { id: "guide", label: "Пресет: Путеводитель", layers: ["wonders", "metro", "roads"] },
+    { id: "infra", label: "Пресет: Инфраструктура", layers: ["roads", "rail", "hubs", "metro"] },
+    { id: "base", label: "Пресет: Только карта", layers: ["roads", "rail"] },
+  ];
+  const presetMatch = (p) => {
+    const want = new Set(p.layers);
+    const list = [...toggles.values()];
+    return list.length > 0 && list.every((t) => isOn(t) === want.has(t.id));
+  };
+  function applyPreset(pid) {
+    const p = LAY01_PRESETS.find((x) => x.id === String(pid));
+    if (!p) return false;
+    const want = new Set(p.layers);
+    for (const t of toggles.values()) setOn(t, want.has(t.id));
+    syncWanted();
+    render();
+    onChange?.();
+    hash.update();
+    return true;
+  }
 
   function render() {
     if (!btn) return;
@@ -502,6 +534,11 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
     };
     pop.innerHTML = `<div class="ml-head">Слои карты</div>
       <div class="ml-count">Слои: включено ${nOn} из ${list.length}</div>` +
+      // LAY01 пресеты — чипы над категориями; активный = состояние слоёв точно совпадает с пресетом.
+      `<div class="ml-cat">Пресеты</div><div class="ml-presets">` +
+      LAY01_PRESETS.map((p) => `<button type="button" class="ml-preset${presetMatch(p) ? " on" : ""}"
+        role="menuitemradio" aria-checked="${presetMatch(p)}" data-preset="${esc(p.id)}">${esc(p.label.replace(/^Пресет: /, ""))}</button>`).join("") +
+      `</div>` +
       cats.map((c) => `<div class="ml-cat">${esc(c)}</div>` + list.filter((t) => catOf(t) === c).map(rowHtml).join("")).join("") +
     // Честный статус LAY04: трамвайных данных в проекте пока нет (отдельный будущий датасет), поэтому здесь
     // только неактивная подпись — без data-toggle, без id в mapToggles и без участия в hash layers=.
@@ -566,6 +603,8 @@ export function createMapToggles({ dock, after, area, hash, onChange }) {
   return {
     add,
     set: setToggle,
+    preset: applyPreset,
+    presets: () => LAY01_PRESETS.map((p) => ({ id: p.id, label: p.label, layers: [...p.layers], active: presetMatch(p) })),
     list: () => [...toggles.values()].map((t) => ({ id: t.id, label: t.label, on: isOn(t) })),
     close,
     get isOpen() { return !!pop && !pop.hidden; },
