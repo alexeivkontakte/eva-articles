@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ GERT: вымогатели BlackNevas уничтожили инфраструктуру VMware, используя только штатные интерфейсы</title>
+<meta name="description" content="Эксперты «Лаборатории Касперского» (GERT) опубликовали расследование атаки группы BlackNevas, в ходе которой за десять дней были выведены из строя четыре хоста ESXi и вся связанная инфраструктура. Ключевой особенностью кампании стало отсутствие эксплуатации уязвимостей гипервизора: разрушение выполнялось через легитимные механизмы управления VMware.">
+<meta property="og:title" content="⚡ GERT: вымогатели BlackNevas уничтожили инфраструктуру VMware, используя только штатные интерфейсы">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/esxi-blacknevas-gert-20261213.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ GERT: вымогатели BlackNevas уничтожили инфраструктуру VMware, используя только штатные интерфейсы</h1>
+<div class="meta">13.12.2026 · публикация</div>
+<img class="cover" src="esxi-blacknevas-gert-20261213.cover.png" alt="">
+<div class="lead">Эксперты «Лаборатории Касперского» (GERT) опубликовали расследование атаки группы BlackNevas, в ходе которой за десять дней были выведены из строя четыре хоста ESXi и вся связанная инфраструктура. Ключевой особенностью кампании стало отсутствие эксплуатации уязвимостей гипервизора: разрушение выполнялось через легитимные механизмы управления VMware.</div>
+<p>Согласно отчету GERT, жертвой атаки стала организация, использующая виртуализацию VMware. Вредоносная кампания затронула четыре хоста ESXi, все виртуальные машины на них, два экземпляра vCenter Server Appliance и подключенную систему резервного копирования. Сообщения о выкупе указывали на группировку BlackNevas, активность которой впервые была зафиксирована в ноябре 2024 года <a href="https://securelist.ru/esxi-ransomware/117734/" rel="noopener">Securelist (Kaspersky GERT)</a>.</p>
+<p>Главный вывод расследования заключается в том, что атакующие не использовали уязвимости уровня виртуализации, такие как побег из гостевой ОС на хост или повреждение памяти гипервизора. Все деструктивные действия выполнялись через штатные интерфейсы управления VMware. Для доступа к инфраструктуре злоумышленники использовали ошибки в гигиене безопасности: слабые места интеграции с Active Directory, переиспользование учетных данных и пароли систем резервного копирования <a href="https://securelist.ru/esxi-ransomware/117734/" rel="noopener">Securelist (Kaspersky GERT)</a>.</p>
+<p>Особое внимание в отчете уделено тактике уничтожения средств восстановления. Злоумышленники отключили антивирусную защиту в среде резервного копирования за несколько дней до основной атаки, остановили службы бэкапа и зашифровали инфраструктуру восстановления до начала детонации в среде ESXi. Это лишило ИБ-команду возможности оперативно восстановить производственную среду <a href="https://securelist.ru/esxi-ransomware/117734/" rel="noopener">Securelist (Kaspersky GERT)</a>.</p>
+<p>В качестве рекомендаций эксперты предлагают рассматривать vCenter как актив уровня Tier 0, изолировать учетные данные среды виртуализации от обычного администрирования и проектировать резервное копирование как отдельный периметр безопасности, чтобы компрометация производственной среды не позволяла уничтожить системы восстановления <a href="https://securelist.ru/esxi-ransomware/117734/" rel="noopener">Securelist (Kaspersky GERT)</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Securelist (Kaspersky GERT). Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Данные относятся к конкретному инциденту, расследованному GERT. Методология атаки (отсутствие эксплойтов гипервизора) характерна для данного случая, но не исключает использования уязвимостей в других атаках.</p>
+<h3>Источники</h3><ul>
+<li>Первичный отчёт — <a href="https://securelist.ru/esxi-ransomware/117734/" rel="noopener">Securelist (Kaspersky GERT)</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
