@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ ИИ-агент нашёл приватные ключи HDCP 2.x в прошивках 303 моделей мониторов</title>
+<meta name="description" content="Исследователь из Vector 35 Xusheng Li сообщил об обнаружении 12 скомпрометированных идентификаторов HDCP 2.x в общедоступных прошивках мониторов 31 бренда. Собранный с помощью ИИ прототип приёмника успешно расшифровал защищённый видеопоток, используя найденные ключи и константу, извлечённую из смартфона.">
+<meta property="og:title" content="⚡⚡ ИИ-агент нашёл приватные ключи HDCP 2.x в прошивках 303 моделей мониторов">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/hdcp-2x-klyuchi-303-monitorov-20261214.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ ИИ-агент нашёл приватные ключи HDCP 2.x в прошивках 303 моделей мониторов</h1>
+<div class="meta">14.12.2026 · публикация</div>
+<img class="cover" src="hdcp-2x-klyuchi-303-monitorov-20261214.cover.png" alt="">
+<div class="lead">Исследователь из Vector 35 Xusheng Li сообщил об обнаружении 12 скомпрометированных идентификаторов HDCP 2.x в общедоступных прошивках мониторов 31 бренда. Собранный с помощью ИИ прототип приёмника успешно расшифровал защищённый видеопоток, используя найденные ключи и константу, извлечённую из смартфона.</div>
+<h3>Масштаб утечки ключей</h3>
+<p>В октябре ИИ-агент исследователя Xusheng Li (Vector 35) случайно обнаружил сертификат HDCP 2.x с приватным ключом в прошивке монитора. Дальнейший автоматизированный аудит 814 образцов прошивок выявил, что одна и та же утечка повторяется в 303 моделях от 31 бренда, включая Samsung, LG и Asus. Всего было найдено 12 уникальных receiver-идентичностей с соответствующими приватными ключами <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="noopener">Binary Ninja Blog</a>.</p>
+<p>Li подтвердил, что розничные мониторы Pixio PX278 Wave и Samsung U32J590 действительно используют эти скомпрометированные идентификаторы во время реального HDCP-рукопожатия <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="noopener">Binary Ninja Blog</a>. Для полной расшифровки видео также требовалась глобальная константа LC128, которую исследователь восстановил, эксплуатируя уязвимость в TEE-приложении смартфона OnePlus 7 Pro <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="noopener">Binary Ninja Blog</a>.</p>
+<h3>Работоспособность прототипа</h3>
+<p>ИИ-агент написал код HDCP 2.x приёмника для платы AMD/Xilinx ZCU104 с нуля, так как лицензионный блок AMD недоступен для сторонних разработчиков. Процесс занял более суток, но в итоге все 12 ключей прошли аутентификацию, и плата успешно расшифровала защищённый видеопоток бесплатного ролика Blender «Sintel» <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="noopener">Binary Ninja Blog</a>.</p>
+<p>Важно отметить, что хотя в заголовках СМИ упоминалась запись Netflix, сам автор исследования намеренно опустил демонстрацию расшифровки контента Netflix «из предосторожности», ограничившись тестом на свободном материале <a href="https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models" rel="noopener">Tom&#x27;s Hardware</a>.</p>
+<h3>Последствия для индустрии</h3>
+<p>Данная находка не указывает на криптографическую слабость алгоритма HDCP 2.x (в отличие от взлома версии 1.x в 2010 году), а свидетельствует о халатности производителей, оставивших ключи в публичных файлах. Отзыв 12 ключей лицензиаром DCP может привести к отключению защищённого воспроизведения на затронутых мониторах, владельцы которых часто не могут обновить прошивку <a href="https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models" rel="noopener">Tom&#x27;s Hardware</a>. Pixio уже подтвердила проблему и готовит исправление.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Binary Ninja Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Демонстрация расшифровки подтверждена только для бесплатного ролика Sintel; запись Netflix была опущена автором из предосторожности.</p>
+<p>Дата события — 2026-12-10.</p>
+<h3>Источники</h3><ul>
+<li>Исходная публикация — <a href="https://binary.ninja/2026/12/10/breaking-hdcp-2x-keys-in-the-firmware.html" rel="noopener">Binary Ninja Blog</a></li>
+<li>Пересказ — <a href="https://www.tomshardware.com/tech-industry/cyber-security/ai-agent-cracks-hdmi-video-encryption-with-private-keys-pulled-from-monitor-firmwares-intercepts-and-records-4k-netflix-video-keys-decrypt-hdcp-2-x-protected-hdmi-video-revoking-them-could-cut-off-owners-of-up-to-303-models" rel="noopener">Tom&#x27;s Hardware</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
