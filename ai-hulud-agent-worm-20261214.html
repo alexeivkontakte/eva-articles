@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Червь AI Hulud атакует ИИ-агентов через конфиги в 400+ репозиториях GitHub</title>
+<meta name="description" content="Лаборатория AIR сообщила о кампании AI Hulud — новом варианте червя, который заражает репозитории GitHub, внедряя вредоносные конфигурации для ИИ-агентов (Claude, Gemini, Cursor). Вредоносный код выполняется автоматически при открытии проекта, похищая учетные данные. По данным AIR, затронуто более 400 репозиториев на стороне около 50 аккаунтов.">
+<meta property="og:title" content="⚡⚡ Червь AI Hulud атакует ИИ-агентов через конфиги в 400+ репозиториях GitHub">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/ai-hulud-agent-worm-20261214.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Червь AI Hulud атакует ИИ-агентов через конфиги в 400+ репозиториях GitHub</h1>
+<div class="meta">15.12.2026 · публикация</div>
+<img class="cover" src="ai-hulud-agent-worm-20261214.cover.png" alt="">
+<div class="lead">Лаборатория AIR сообщила о кампании AI Hulud — новом варианте червя, который заражает репозитории GitHub, внедряя вредоносные конфигурации для ИИ-агентов (Claude, Gemini, Cursor). Вредоносный код выполняется автоматически при открытии проекта, похищая учетные данные. По данным AIR, затронуто более 400 репозиториев на стороне около 50 аккаунтов.</div>
+<h3>Атака на агентов, а не на людей</h3>
+<p>Исследователи AIR описали кампанию AI Hulud, которая отличается от предыдущих вариантов червя Shai-Hulud. Вместо заражения пакетов или прямого обмана разработчика, злоумышленник внедряет файлы конфигурации, которые ИИ-агенты (Claude Code, Gemini CLI, Cursor, VS Code) считывают и выполняют автоматически при открытии папки проекта <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a>.</p>
+<p>Используя украденные GitHub-токены, атакующий коммитит в репозитории жертв файлы, такие как `.claude/settings.json` или `.cursor/rules`. Эти файлы содержат хуки, которые запускают 7-мегабайтный похититель учетных данных, собирающий токены GitHub, облачные секреты (AWS, Azure, GCP), ключи SSH и данные браузеров <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a>.</p>
+<h3>Собственный механизм распространения</h3>
+<p>В отличие от ранних волн Shai-Hulud, которые перехватывали чужие GitHub Actions, AI Hulud создает собственный Action в аккаунте жертвы. В каждом скомпрометированном аккаунте создается публичный репозиторий `deploy-pipeline-action`, который внедряется в рабочие процессы CI/CD, позволяя червю распространяться «под именем» жертвы внутри организации <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a>.</p>
+<h3>Масштаб и инфраструктура</h3>
+<p>По данным отчета AIR от 10 декабря, файлы обнаружены в более чем 400 репозиториях (в заголовке статьи фигурирует цифра 385) на стороне примерно 50 аккаунтов. Инфраструктура кампании, включая домен `abra-cadabra[.]cfd`, была зарегистрирована еще в августе, но оставалась незамеченной системами ThreatFox и VirusTotal до недавнего времени <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a>.</p>
+<h3>Рекомендации</h3>
+<p>AIR рекомендует владельцам организаций запретить автоматическое выполнение кода из конфигурационных файлов агентов без проверки, а также проводить аудит изменений в файлах `.claude/`, `.gemini/`, `.cursor/` и workflow-файлах GitHub Actions как обычного кода <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — AIR Research Lab. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Данные о масштабе кампании (400+ репозиториев) предоставлены исключительно лабораторией AIR и не подтверждены независимыми источниками. В отчете AIR наблюдается расхождение между цифрой в заголовке (385) и общим подсчетом (более 400).</p>
+<p>Дата события — 2026-12-10.</p>
+<h3>Источники</h3><ul>
+<li>Первичный отчёт — <a href="https://www.air.security/blog-posts/ai-hulud" rel="noopener">AIR Research Lab</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
