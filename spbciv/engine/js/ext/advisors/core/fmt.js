@@ -68,9 +68,9 @@ export function fmtShort(format, v) {
   if (!fin(v)) return "–";
   switch (format) {
     case "usd": case "money": return money(v);
-    case "pct": return `${ru(+(v * 100).toFixed(Math.abs(v) < 0.1 && v !== 0 ? 1 : 0))}%`;
-    case "signed": return `${v > 0 ? "+" : v < 0 ? "−" : ""}${ru(+Math.abs(v * 100).toFixed(1))}%`;
-    case "lq": case "ratio": return `×${ru(+v.toFixed(1))}`;
+    case "pct": return `${ru((v * 100).toFixed(Math.abs(v) < 0.1 && v !== 0 ? 1 : 0))}%`;
+    case "signed": return `${v > 0 ? "+" : v < 0 ? "−" : ""}${ru(Math.abs(v * 100).toFixed(1))}%`;
+    case "lq": case "ratio": return `×${ru(v.toFixed(1))}`;
     case "mw": return mw(v);
     case "minutes": case "years": return String(+v.toFixed(0));
     default: return Math.abs(v) >= 1000 ? compact(v) : String(+v.toPrecision(3));

@@ -132,6 +132,10 @@ async function main() {
     },
   };
   let userMoved = false;
+  // STARVATION-01 attempt2: гейт насоса чанков (пауза в окне клика+1200 мс, DELTA_20261214 §6).
+  let lastUserActivity = 0;
+  let clickDrawPending = false, clickDrawAt = 0;
+  const markClickDraw = () => { clickDrawPending = true; };
   let gestureZoom = false; // a two-finger pinch is in progress: keep blitting the scaled cache, render at the end
   let dockFramed = false; // the camera was framed for open docks (onDocksChanged) and the user has not moved it since
   let lastFrame = 0;
@@ -316,6 +320,13 @@ async function main() {
     window.__perf.drawCount++;
     window.__perf.lastDrawAt = Math.round(performance.now());
     if (window.__perf._times.length < 400) window.__perf._times.push(Math.round(__drawMs * 10) / 10);
+    // МЕТРИКА-01 (STARVATION-01 attempt2, санкц. родителя): реальные таймстампы фактических
+    // отрисовок. firstAppDrawAfter80ms в харнесе берёт ПЕРВЫЙ кадр после клика из drawTimes,
+    // а не lastDrawAt из окна харвеста (1.2 с), которое наказывало любую законную докачку
+    // (артефакт отказов p06-opt и STARVATION-01 attempt1). Запись поведения не меняет.
+    if (!window.__perf.drawTimes) window.__perf.drawTimes = [];
+    if (window.__perf.drawTimes.length < 2000) window.__perf.drawTimes.push(performance.now());
+    if (clickDrawPending) { clickDrawPending = false; clickDrawAt = performance.now(); } // STARVATION-01
   }
 
   function frame(now) {
@@ -996,7 +1007,7 @@ async function main() {
   const mapToggles = createMapToggles({
     dock: document.getElementById("lens-dock"), after: resBtn, area: document.getElementById("lens-area"),
     hash: { register: url.register, update: url.schedule, value: url.value },
-    onChange: () => requestDraw(),
+    onChange: () => { lastUserActivity = performance.now(); markClickDraw(); requestDraw(); }, // STARVATION-01
   });
   ui.addMapToggle = mapToggles.add;
   ui.mapToggles = mapToggles.list;
@@ -1352,6 +1363,29 @@ async function main() {
     // drawing
     requestDraw,
     invalidate() { cache.key = null; invalidateHighlight(); requestDraw(); },
+    // STARVATION-01 attempt2 (DELTA_20261214 §3а/§6): инкрементальная дорисовка прибывшего чанка
+    // поверх свежего статического кэша (матрица та же, что worldT() в drawStatic) — без invalidate:
+    // кадр клика никогда не наследует полную пересборку (регресс метро в 215a5e2/attempt1).
+    paintStaticRegion(bbox, painter) {
+      const c = cache.vp;
+      if (!c || cache.key !== cacheKey()) return false;
+      if (bbox[2] < c.x0 || bbox[0] > c.x1 || bbox[3] < c.y0 || bbox[1] > c.y1) return false;
+      try {
+        cctx.save();
+        cctx.setTransform(c.dpr * c.s, 0, 0, c.dpr * c.s, -c.x0 * c.dpr * c.s, -c.y0 * c.dpr * c.s);
+        painter(cctx);
+        cctx.restore();
+      } catch (err) {
+        cctx.restore();
+        cache.key = null; // кэш повреждён краской — честная штатная пересборка
+        console.warn("paintStaticRegion failed, cache rebuilt next frame", err);
+        return false;
+      }
+      requestDraw();
+      return true;
+    },
+    userActivityAt: () => lastUserActivity, // STARVATION-01: гейт паузы насоса (окно клика+1200 мс)
+    clickDrawnAt: () => clickDrawAt,        // STARVATION-01: момент отрисованного кадра клика (0 = нет ожидаемого)
     registerOverlay(o) {
       if (!o || typeof o.draw !== "function") throw new Error("registerOverlay({id, z, space, draw})");
       const k = overlays.findIndex((x) => x.id === o.id && o.id != null);
@@ -1435,6 +1469,10 @@ async function main() {
     labelStats: { get: () => (window.__labelsLens ? window.__labelsLens.labelStats() : null), enumerable: true },
     modeParams: { get: () => modes.modeParams, enumerable: true },
   });
+  // Отладочный шов (тесты B15/B18): хит-зоны баннеров текущего кадра — тот же список,
+  // по которому клику сопоставляется город (hitCity). Физическому пользователю доступен
+  // тот же баннер; значение только для навигации тестом к пикселю плашки.
+  app.bannerHits = () => hits.map((h) => ({ x: h.x, y: h.y, w: h.w, h: h.h, name: h.city?.name || "" }));
   window.__app = app;
 
   // --- go --------------------------------------------------------------------------------------------------------
