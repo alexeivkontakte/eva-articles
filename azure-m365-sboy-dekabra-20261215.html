@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡⚡ Microsoft устранила сбой Azure Storage: причиной стал отказ Host Agent, а не атака</title>
+<meta name="description" content="13 декабря 2026 года часть кластеров Azure Storage в нескольких регионах испытывала сбои, вызвавшие ошибки операций и повышенные задержки. Microsoft официально назвала причиной отказ программного компонента Host Agent (RDAgent), исключив версию с кибератакой. Инцидент был полностью устранен к 04:30 UTC 14 декабря, затронув также виртуальные машины и базы данных, но не приложения Microsoft 365 напрямую.">
+<meta property="og:title" content="⚡⚡⚡ Microsoft устранила сбой Azure Storage: причиной стал отказ Host Agent, а не атака">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/azure-m365-sboy-dekabra-20261215.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡⚡ Microsoft устранила сбой Azure Storage: причиной стал отказ Host Agent, а не атака</h1>
+<div class="meta">16.12.2026 · публикация</div>
+<img class="cover" src="azure-m365-sboy-dekabra-20261215.cover.png" alt="">
+<div class="lead">13 декабря 2026 года часть кластеров Azure Storage в нескольких регионах испытывала сбои, вызвавшие ошибки операций и повышенные задержки. Microsoft официально назвала причиной отказ программного компонента Host Agent (RDAgent), исключив версию с кибератакой. Инцидент был полностью устранен к 04:30 UTC 14 декабря, затронув также виртуальные машины и базы данных, но не приложения Microsoft 365 напрямую.</div>
+<p>Согласно официальному журналу статуса Azure, сбой начался около 17:20 UTC 13 декабря и затронул подмножество кластеров хранения в нескольких регионах <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Azure Status History</a>. Клиенты сталкивались с недоступностью ресурсов, ошибками операций и ростом задержек. Проблема распространялась на зависимые службы, такие как виртуальные машины и базы данных, однако не затрагивала все ресурсы Azure Storage в регионах <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Azure Status History</a>.</p>
+<p>В ходе расследования инженеры Microsoft не обнаружили признаков кибератаки. Причиной стал сбой Host Agent (RDAgent) — программного компонента, управляющего серверами хранения. Агент неожиданно завершал работу или не запускался, что приводило к переводу серверов в некорректное состояние <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Azure Status History</a>. Для восстановления использовалась процедура очистки состояния агента и его перезапуска без полной перезагрузки серверов <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Azure Status History</a>.</p>
+<p>Важно отметить, что официальное уведомление Azure не упоминает сервисы Microsoft 365 (Outlook, Teams). Если пользователи испытывали проблемы с этими приложениями, им следует проверять отдельный статус Microsoft 365, так как инфраструктурный сбой Azure Storage не обязательно означает сбой прикладных сервисов <a href="https://insighttechtalk.com/tech-news/azure-outage-december-2026/" rel="noopener">Insight Tech Talk</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Azure Status History. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Сбой затронул только часть кластеров Azure Storage в нескольких регионах, а не все ресурсы. Приложения Microsoft 365 не упоминались в официальном уведомлении Azure как напрямую затронутые этим инцидентом.</p>
+<p>Дата события — 2026-12-13.</p>
+<h3>Источники</h3><ul>
+<li>Документация — <a href="https://azure.status.microsoft/en-us/status/history/" rel="noopener">Azure Status History</a></li>
+<li>Пересказ — <a href="https://insighttechtalk.com/tech-news/azure-outage-december-2026/" rel="noopener">Insight Tech Talk</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
