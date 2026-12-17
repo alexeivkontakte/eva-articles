@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ AdminVPS предупредил о подстановке SSH-ключей через уязвимость в личном кабинете</title>
+<meta name="description" content="Хостинг-провайдер AdminVPS сообщил об инциденте безопасности: злоумышленники эксплуатировали уязвимость в модуле личного кабинета, чтобы через qemu-agent подставлять свои SSH-ключи на виртуальные серверы клиентов. По заявлению компании, физические узлы и общая инфраструктура не пострадали, а затронутым признано ограниченное число VPS. Клиентам рекомендовано проверить журналы авторизации на предмет входов с IP 45.128.206.69 и сменить пароли и ключи.">
+<meta property="og:title" content="⚡ AdminVPS предупредил о подстановке SSH-ключей через уязвимость в личном кабинете">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/adminvps-vzlom-ssh-klyuchej-20261217.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ AdminVPS предупредил о подстановке SSH-ключей через уязвимость в личном кабинете</h1>
+<div class="meta">17.12.2026 · публикация</div>
+<img class="cover" src="adminvps-vzlom-ssh-klyuchej-20261217.cover.png" alt="">
+<div class="lead">Хостинг-провайдер AdminVPS сообщил об инциденте безопасности: злоумышленники эксплуатировали уязвимость в модуле личного кабинета, чтобы через qemu-agent подставлять свои SSH-ключи на виртуальные серверы клиентов. По заявлению компании, физические узлы и общая инфраструктура не пострадали, а затронутым признано ограниченное число VPS. Клиентам рекомендовано проверить журналы авторизации на предмет входов с IP 45.128.206.69 и сменить пароли и ключи.</div>
+<h3>Суть инцидента</h3>
+<p>AdminVPS уведомил клиентов о компрометации внутреннего компонента, отвечающего за установку SSH-ключей через qemu-agent из личного кабинета <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. Злоумышленник использовал уязвимость в этом модуле для формирования запросов на добавление своих ключей к VPS пользователей <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. В компании подчеркнули, что признаки массовой компрометации отсутствуют, а инфраструктура и физические серверы не затронуты <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. Масштаб инцидента оценивается как ограниченный, однако точное количество пострадавших серверов не раскрывается <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>.</p>
+<h3>Рекомендации клиентам</h3>
+<p>Для проверки безопасности серверов AdminVPS рекомендует изучить журналы авторизации на наличие записей о входе с IP-адреса 45.128.206.69 <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. Также необходимо проверить активные сессии, задачи cron и содержимое файла `~/.ssh/authorized_keys` <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. Независимо от результатов проверки, клиентам предписано сменить пароли root и всех пользователей, удалить неизвестные SSH-ключи и сгенерировать новые <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>. В качестве дополнительных мер безопасности предлагается ограничить доступ к SSH по IP и отключить аутентификацию по паролю <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — AdminVPS Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Информация о масштабе инцидента и состоянии инфраструктуры основана на предварительной оценке самого хостера AdminVPS.</p>
+<p>Дата события — 2026-12-16.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://adminvps.ru/blog/vnimanie-vazhnoe-uvedomlenie-o-bezopasnosti-vashih-vps/" rel="noopener">AdminVPS Blog</a></li>
+<li>Пересказ — <a href="https://rg.ru/2026/12/17/provajder-adminvps-soobshchil-o-hakerskoj-atake.html" rel="noopener">Российская газета</a></li>
+<li>Пересказ — <a href="https://habr.com/ru/articles/1121176/" rel="noopener">Хабр</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
