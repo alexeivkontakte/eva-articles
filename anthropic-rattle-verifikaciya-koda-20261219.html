@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Anthropic выпустила Rattle: язык для формальной верификации кода вплоть до байтов</title>
+<meta name="description" content="Anthropic опубликовала на GitHub Rattle — исследовательский язык программирования, похожий на Rust, но с зависимыми типами для сквозной формальной верификации. Проект обещает проверять корректность программ вплоть до исполняемых байтов на целевом процессоре, включая память и безопасность, но пока является превью без аудита безопасности.">
+<meta property="og:title" content="⚡ Anthropic выпустила Rattle: язык для формальной верификации кода вплоть до байтов">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/anthropic-rattle-verifikaciya-koda-20261219.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Anthropic выпустила Rattle: язык для формальной верификации кода вплоть до байтов</h1>
+<div class="meta">19.12.2026 · публикация</div>
+<img class="cover" src="anthropic-rattle-verifikaciya-koda-20261219.cover.png" alt="">
+<div class="lead">Anthropic опубликовала на GitHub Rattle — исследовательский язык программирования, похожий на Rust, но с зависимыми типами для сквозной формальной верификации. Проект обещает проверять корректность программ вплоть до исполняемых байтов на целевом процессоре, включая память и безопасность, но пока является превью без аудита безопасности.</div>
+<h3>Что такое Rattle</h3>
+<p>Rattle — это Rust-подобный язык со встроенной поддержкой формальной верификации. Функции аннотируются контрактами `requires` и `ensures`, которые компилятор превращает в обязательства доказательств над промежуточным представлением (MIR). В проект входит формальная модель процессоров x86 и процессов Linux, а также верифицированный бэкенд оптимизации O3, который авторы называют конкурентным с LLVM O3 <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a>.</p>
+<h3>Цели и возможности</h3>
+<p>Авторы ставят амбициозные цели по производительности: debug-сборки должны быть в 10 раз быстрее, чем у Rust, а инкрементальная пересборка занимать менее 100 мс <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a>. Язык предназначен для системного программирования, от ядер ОС до драйверов, с гарантией безопасности памяти по умолчанию. В репозитории уже представлены верифицированная реализация zlib и перевод более 230 000 теорем из библиотеки Mathlib языка Lean в формат AnTT <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a>.</p>
+<h3>Важные ограничения</h3>
+<p>Репозиторий явно помечен как *research preview*: он не поддерживается, не принимает контрибуции и, что критично, не прошёл аудит безопасности. Документация запрещает использовать его для верификации недоверенного или вредоносного кода <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a>. Кроме того, фронтенд компилятора (перевод исходного кода в MIR) пока не верифицирован, так как у поверхностного языка нет формальной семантики <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a>.</p>
+<h3>Контекст</h3>
+<p>Выход Rattle продолжает линию Anthropic по интеграции ИИ в формальную верификацию. Ранее лаборатория публиковала исследования о том, как LLM делают верификацию практичной, и демонстрировала машинно-проверенные доказательства сложных математических теорем <a href="https://www.anthropic.com/research/formal-verification" rel="noopener">Anthropic Research: Formal Verification</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — GitHub Repository: anthropics/rattle. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Проект является исследовательским превью без аудита безопасности; фронтенд компилятора не верифицирован.</p>
+<p>Дата события — 2026-12-17.</p>
+<h3>Источники</h3><ul>
+<li>Репозиторий — <a href="https://github.com/anthropics/rattle" rel="noopener">GitHub Repository: anthropics/rattle</a></li>
+<li>Пересказ — <a href="https://thenewstack.io/anthropic-rattle-verified-language/" rel="noopener">The New Stack</a></li>
+<li>Пересказ — <a href="https://habr.com/ru/articles/1122334/" rel="noopener">Habr</a></li>
+<li>Первичный отчёт — <a href="https://www.anthropic.com/research/formal-verification" rel="noopener">Anthropic Research: Formal Verification</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
