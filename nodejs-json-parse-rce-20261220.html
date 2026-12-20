@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Node.js 26.15.1 закрывает критическую уязвимость в JSON.parse</title>
+<meta name="description" content="Проект Node.js выпустил версию 26.15.1 с исправлением критической уязвимости CVE-2026-143945 в функции JSON.parse. Патч вышел 17 декабря в составе обычного релиза, а полную тяжесть проблемы, включающую риск удаленного выполнения кода, проект подтвердил уже после подготовки сборки. Обновление обязательно для всех версий 26.x ниже 26.15.1.">
+<meta property="og:title" content="⚡ Node.js 26.15.1 закрывает критическую уязвимость в JSON.parse">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/nodejs-json-parse-rce-20261220.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Node.js 26.15.1 закрывает критическую уязвимость в JSON.parse</h1>
+<div class="meta">20.12.2026 · публикация</div>
+<img class="cover" src="nodejs-json-parse-rce-20261220.cover.png" alt="">
+<div class="lead">Проект Node.js выпустил версию 26.15.1 с исправлением критической уязвимости CVE-2026-143945 в функции JSON.parse. Патч вышел 17 декабря в составе обычного релиза, а полную тяжесть проблемы, включающую риск удаленного выполнения кода, проект подтвердил уже после подготовки сборки. Обновление обязательно для всех версий 26.x ниже 26.15.1.</div>
+<h3>Суть уязвимости</h3>
+<p>Уязвимость CVE-2026-143945 представляет собой повреждение памяти в встроенном парсере JSON, реализованном в движке V8. Она затрагивает все релизы ветки 26.x до версии 26.15.1, а также альфа-версии 27.x <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>. Версии 22.x и 24.x не подвержены риску, так как используют более старые версии V8 без уязвимого кода <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>.</p>
+<p>Атака возможна удаленно и без аутентификации: злоумышленник, отправляющий специально сформированный JSON на сервер, может вызвать сбой процесса (DoS) или, как было продемонстрировано команде безопасности, выполнить произвольный код <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>. Однако для успешной эксплуатации RCE требуются специфические условия: отсутствие промежуточного reverse proxy (например, nginx), точное совпадение с бинарной сборкой, для которой написан эксплойт, и возврат разобранных данных в ответе сервера <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>. При этом даже при наличии nginx или других защитных мер риск отказа в обслуживании сохраняется <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>.</p>
+<h3>Хронология и рекомендации</h3>
+<p>Исправление было включено в регулярный релиз 26.15.1, вышедший 17 декабря. Проект признал критический характер уязвимости и опубликовал предупреждение только после того, как сборка была готова, чтобы пользователи отнеслись к обновлению как к срочному, а не рутинному <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>. Okta Security сообщает, что на текущий момент признаков эксплуатации уязвимости в их инфраструктуре не обнаружено <a href="https://sec.okta.com/articles/2026/12/nodejs-26-x-security-update-cve-2026-143945/" rel="noopener">Okta Security</a>.</p>
+<p>Администраторам необходимо обновить Node.js до версии 26.15.1 или выше и перезапустить все процессы, включая контейнеры, собранные на основе старых образов <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a>. Если немедленное обновление невозможно, рекомендуется ограничить разбор недоверенного JSON на периферии, проверяя размер и глубину структуры до передачи данных в рантайм.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Node.js Project. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Эксплойт для удаленного выполнения кода требует специфических условий (отсутствие reverse proxy, точная версия бинарника), однако риск отказа в обслуживании сохраняется для всех уязвимых версий.</p>
+<p>Дата события — 2026-12-17.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" rel="noopener">Node.js Project</a></li>
+<li>Пересказ — <a href="https://www.heise.de/news/Node-js-26-15-1-schliesst-kritische-Sicherheitsluecke-11566952.html" rel="noopener">heise online</a></li>
+<li>Бюллетень безопасности — <a href="https://sec.okta.com/articles/2026/12/nodejs-26-x-security-update-cve-2026-143945/" rel="noopener">Okta Security</a></li>
+<li>Бюллетень безопасности — <a href="https://www.cyber.gc.ca/en/alerts-advisories/nodejs-security-advisory-av26-1286" rel="noopener">Canadian Centre for Cyber Security</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
