@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Критическая уязвимость в Keycloak позволяет захватывать аккаунты администраторов</title>
+<meta name="description" content="В Keycloak закрыта критическая уязвимость CVE-2026-127227 (CVSS 9.6), позволяющая атакующему войти в чужой аккаунт, включая администраторский, без пароля и двухфакторной защиты. Ошибка возникает при использовании внешнего брокеринга идентичности (вход через Google, GitHub, Microsoft Entra ID). Исправления выпущены 15 декабря, публичный эксплойт уже доступен, а CERT-EU предупреждает о рисках для корпоративных внедрений.">
+<meta property="og:title" content="⚡⚡ Критическая уязвимость в Keycloak позволяет захватывать аккаунты администраторов">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/keycloak-obhod-identifikacii-vzlom-20261221.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Критическая уязвимость в Keycloak позволяет захватывать аккаунты администраторов</h1>
+<div class="meta">21.12.2026 · публикация</div>
+<img class="cover" src="keycloak-obhod-identifikacii-vzlom-20261221.cover.png" alt="">
+<div class="lead">В Keycloak закрыта критическая уязвимость CVE-2026-127227 (CVSS 9.6), позволяющая атакующему войти в чужой аккаунт, включая администраторский, без пароля и двухфакторной защиты. Ошибка возникает при использовании внешнего брокеринга идентичности (вход через Google, GitHub, Microsoft Entra ID). Исправления выпущены 15 декабря, публичный эксплойт уже доступен, а CERT-EU предупреждает о рисках для корпоративных внедрений.</div>
+<h3>Суть уязвимости</h3>
+<p>Keycloak — популярная открытая платформа управления доступом, часто используемая для единого входа (SSO) в корпоративных сервисах. Уязвимость CVE-2026-127227 затрагивает механизм «брокеринга идентичности», который позволяет пользователям входить через внешние провайдеры, такие как Google или GitHub.</p>
+<p>Проблема заключается в том, что при завершении внешней авторизации Keycloak фиксирует факт прохождения шага, но не привязывает его к конкретному пользователю в сессии. Атакующий, имеющий легитимный аккаунт у внешнего провайдера, может манипулировать активной сессией и войти под именем любого локального пользователя, включая администратора realm. Для этого не требуются пароль жертвы или второй фактор аутентификации <a href="https://access.redhat.com/security/cve/cve-2026-127227" rel="noopener">Red Hat Security</a>.</p>
+<h3>Затронутые версии и исправления</h3>
+<p>Уязвимость исправлена в Keycloak 26.8.3, выпущенном 15 декабря 2026 года. Также обновлены продукты Red Hat: Red Hat build of Keycloak версий 26.4.19 и 26.6.10, а также Red Hat Single Sign-On 7.6.15. Полный диапазон затронутых upstream-версий до 26.8.3 не установлен, однако подтверждено влияние на сборки, основанные на Keycloak 18 и 26.4 <a href="https://censys.com/advisory/cve-2026-127227/" rel="noopener">Censys</a>.</p>
+<p>Важно отметить, что уязвимы только те установки, где настроен внешний брокеринг идентичности. Red Hat не предоставляет временных мер смягчения (mitigation), кроме отключения этой функции до установки патча <a href="https://access.redhat.com/security/cve/cve-2026-127227" rel="noopener">Red Hat Security</a>.</p>
+<h3>Статус эксплуатации</h3>
+<p>16 декабря 2026 года на GitHub был опубликован публичный proof-of-concept (PoC) на Python, демонстрирующий захват аккаунта. CERT-EU выпустил предупреждение 17 декабря, рекомендуя срочно обновляться. BleepingComputer сообщает, что инцидент-респондеры расследуют атаки, где эта уязвимость могла быть использована для первоначального доступа, однако из-за ограничений логирования Keycloak подтвердить факт эксплуатации сложно <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" rel="noopener">BleepingComputer</a>. Censys на 18 декабря отмечает, что официальные источники не сообщают о подтвержденной массовой эксплуатации в дикой природе, но наличие публичного кода делает риск высоким <a href="https://censys.com/advisory/cve-2026-127227/" rel="noopener">Censys</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Red Hat Security. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Уязвимость актуальна только для инсталляций Keycloak с включенным внешним брокерингом идентичности (identity brokering). Атакующему необходим легитимный аккаунт у настроенного внешнего провайдера.</p>
+<p>Дата события — 2026-12-15.</p>
+<h3>Источники</h3><ul>
+<li>Бюллетень безопасности — <a href="https://access.redhat.com/security/cve/cve-2026-127227" rel="noopener">Red Hat Security</a></li>
+<li>Исходная публикация — <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" rel="noopener">BleepingComputer</a></li>
+<li>Бюллетень безопасности — <a href="https://censys.com/advisory/cve-2026-127227/" rel="noopener">Censys</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
