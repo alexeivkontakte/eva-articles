@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Apple экстренно выпустила iOS 27.3.1: пропатчена уязвимость, эксплуатируемая в атаках</title>
+<meta name="description" content="Apple выпустила внеочередное обновление iOS 27.3.1 и других операционных систем. Компания подтвердила, что одна из исправленных уязвимостей в компоненте MobileBackup уже использовалась в «крайне изощрённых» атаках на конкретных людей. Патч также закрывает дыры в boringssl и WebKit.">
+<meta property="og:title" content="⚡⚡ Apple экстренно выпустила iOS 27.3.1: пропатчена уязвимость, эксплуатируемая в атаках">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/apple-ios-27-3-1-zero-day-20261222.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Apple экстренно выпустила iOS 27.3.1: пропатчена уязвимость, эксплуатируемая в атаках</h1>
+<div class="meta">22.12.2026 · публикация</div>
+<img class="cover" src="apple-ios-27-3-1-zero-day-20261222.cover.png" alt="">
+<div class="lead">Apple выпустила внеочередное обновление iOS 27.3.1 и других операционных систем. Компания подтвердила, что одна из исправленных уязвимостей в компоненте MobileBackup уже использовалась в «крайне изощрённых» атаках на конкретных людей. Патч также закрывает дыры в boringssl и WebKit.</div>
+<h3>Эксплуатируемая уязвимость</h3>
+<p>Apple выпустила внеочередные обновления iOS 27.3.1, iPadOS 27.3.1 и других платформ через неделю после выхода основной версии 27.3. Такой шаг обычно означает, что уязвимость уже эксплуатируется. В описании безопасности Apple указывает, что ошибка в компоненте MobileBackup (CVE-2026-145459) «возможно использовалась в крайне изощрённой атаке против конкретных целевых лиц» <a href="https://support.apple.com/en-us/100100" rel="noopener">Apple Support</a><a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a>.</p>
+<p>Согласно данным, уязвимость позволяла выполнить произвольный код, если во время резервного копирования подменить SQLite-базу данных. Apple исправила проблему, ограничив права доступа к папкам, где обрабатываются эти базы <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a>.</p>
+<h3>Другие исправления</h3>
+<p>Помимо MobileBackup, обновление устраняет уязвимость в компоненте boringssl (форке OpenSSL), которая позволяла злоумышленнику в локальной сети перехватывать зашифрованный трафик из-за ошибки валидации сертификатов <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a>. Также исправлена ошибка в движке WebKit, позволявшая сайтам обходить iCloud Private Relay. Для macOS это исправление вышло отдельным обновлением Safari 27.3.1 <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a>.</p>
+<h3>Кто обнаружил</h3>
+<p>Находку уязвимости в MobileBackup приписывают исследователям из Citizen Lab (Университет Торонто) и OpenAI <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a>. Участие ИИ-лабораторий в поиске критических уязвимостей в мобильных ОС — заметный тренд в индустрии безопасности.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Apple Support. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Атаки с использованием уязвимости MobileBackup были направлены на конкретных целевых лиц, а не на всех пользователей устройств Apple.</p>
+<p>Дата события — 2026-12-21.</p>
+<h3>Источники</h3><ul>
+<li>Документация — <a href="https://support.apple.com/en-us/100100" rel="noopener">Apple Support</a></li>
+<li>Пересказ — <a href="https://www.heise.de/news/Apple-gibt-iOS-27-3-1-und-weitere-Updates-raus-Patch-fuer-ausgenutzte-Luecke-11568892.html" rel="noopener">heise online</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
