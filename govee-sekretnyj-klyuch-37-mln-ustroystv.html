@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Зашитый ключ «GoveeHome» открывал доступ к 37 млн умных устройств</title>
+<meta name="description" content="Исследователь Сэмми Аздюфал опубликовал отчёт о 37 уязвимостях в облаке Govee. Ключевая проблема: симметричный ключ приложения Govee Home был зашит в код как строка «GoveeHome», что позволяло подписывать сессии любых пользователей и получать контроль над 14,8 млн аккаунтов и 37,6 млн устройств. Govee устранила критические уязвимости на серверах и выпустила два CVE, заявив об отсутствии подтверждённых случаев эксплуатации.">
+<meta property="og:title" content="⚡⚡ Зашитый ключ «GoveeHome» открывал доступ к 37 млн умных устройств">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/govee-sekretnyj-klyuch-37-mln-ustroystv.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Зашитый ключ «GoveeHome» открывал доступ к 37 млн умных устройств</h1>
+<div class="meta">22.12.2026 · публикация</div>
+<img class="cover" src="govee-sekretnyj-klyuch-37-mln-ustroystv.cover.png" alt="">
+<div class="lead">Исследователь Сэмми Аздюфал опубликовал отчёт о 37 уязвимостях в облаке Govee. Ключевая проблема: симметричный ключ приложения Govee Home был зашит в код как строка «GoveeHome», что позволяло подписывать сессии любых пользователей и получать контроль над 14,8 млн аккаунтов и 37,6 млн устройств. Govee устранила критические уязвимости на серверах и выпустила два CVE, заявив об отсутствии подтверждённых случаев эксплуатации.</div>
+<h3>Ключ был буквально у всех в кармане</h3>
+<p>Публичный отчёт «Make Yourself At Home» вышел 17 декабря 2026 года. Сэмми Аздюфал (ник xn0tsa) описал 37 находок в сервисе Govee. Ключевая уязвимость: симметричный ключ, которым приложение Govee Home подписывало пользовательские сессии, был жёстко зашит в код и совпадал с названием приложения — строка «GoveeHome». Любой, кто извлёк её из установленного приложения, мог подписать сессию любого пользователя. Масштаб: 14,8 млн аккаунтов и 37,6 млн устройств. Две находки получили официальные идентификаторы CVE-2026-127225 и CVE-2026-127226 <a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener">GitHub: Make Yourself At Home</a><a href="https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet" rel="noopener">Malwarebytes</a>.</p>
+<h3>Что реально можно было сделать</h3>
+<p>Аздюфал продемонстрировал контроль над устройствами людей, которые ему не разрешали доступ: он «безмолвно» расшаривал их приборы на свой аккаунт, и владельцы не получали уведомлений. Он включал пустые чайники, таймеры полива, а по данным геолокации вычислил адрес одного из журналистов с точностью почти до метра. Кроме того, сервис принимал неверные коды сброса пароля без блокировки — на своём аккаунте исследователь зафиксировал 9801 такой случай <a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener">GitHub: Make Yourself At Home</a><a href="https://techaeris.com/2026/12/18/govee-security-flaw/" rel="noopener">Techaeris</a>.</p>
+<h3>Ответ компании</h3>
+<p>Govee опубликовала бюллетени безопасности с обоими CVE и, по своим словам, нашла корневую причину за три дня, а большинство критичных проблем закрыла за следующие девять. Исправления разворачивались на серверах. Подделку токенов компания устранила 5 ноября, защиту от перебора кодов сброса — к 1 декабря. Сам зашитый ключ Govee назвала «упущением в процессе разработки». Подтверждённых случаев эксплуатации компания не обнаружила, однако это утверждение самой Govee, независимых данных нет. Остальные исправления обещаны до конца первого квартала 2027 года <a href="https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet" rel="noopener">Malwarebytes</a><a href="https://techaeris.com/2026/12/18/govee-security-flaw/" rel="noopener">Techaeris</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — GitHub: Make Yourself At Home. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Утверждение об отсутствии эксплуатации является заявлением компании Govee и не подтверждено независимыми источниками.</p>
+<p>Дата события — 2026-12-17.</p>
+<h3>Источники</h3><ul>
+<li>Исходная публикация — <a href="https://github.com/xn0tsa/make-yourself-at-home" rel="noopener">GitHub: Make Yourself At Home</a></li>
+<li>Пересказ — <a href="https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet" rel="noopener">Malwarebytes</a></li>
+<li>Пересказ — <a href="https://www.heise.de/news/Govee-Schwachstellen-erlaubten-Uebernahme-von-14-8-Millionen-Nutzerkonten-11569273.html" rel="noopener">Heise</a></li>
+<li>Пересказ — <a href="https://techaeris.com/2026/12/18/govee-security-flaw/" rel="noopener">Techaeris</a></li>
+<li>Пересказ — <a href="https://9to5mac.com/2026/12/17/accidental-hacker-took-over-govee-devices-could-have-controlled-37m-of-them/" rel="noopener">9to5Mac</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
