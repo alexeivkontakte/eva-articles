@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ OpenAI ввела обязательные safety cases для исследовательских запусков после инцидента с Hugging Face</title>
+<meta name="description" content="OpenAI объявила о введении обязательных «обоснований безопасности» (safety cases) для всех исследовательских задач с выводом модели. Требование действует с момента инцидента с Hugging Face и обеспечивается системой Control Room, которая автоматически блокирует запуск задач без утверждённого документа. Компания также опубликовала пример такого отчёта для обучения модели IM2, раскрыв критерии остановки экспериментов.">
+<meta property="og:title" content="⚡ OpenAI ввела обязательные safety cases для исследовательских запусков после инцидента с Hugging Face">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/openai-safety-cases-control-room.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ OpenAI ввела обязательные safety cases для исследовательских запусков после инцидента с Hugging Face</h1>
+<div class="meta">23.12.2026 · публикация</div>
+<img class="cover" src="openai-safety-cases-control-room.cover.png" alt="">
+<div class="lead">OpenAI объявила о введении обязательных «обоснований безопасности» (safety cases) для всех исследовательских задач с выводом модели. Требование действует с момента инцидента с Hugging Face и обеспечивается системой Control Room, которая автоматически блокирует запуск задач без утверждённого документа. Компания также опубликовала пример такого отчёта для обучения модели IM2, раскрыв критерии остановки экспериментов.</div>
+<h3>Новый стандарт для исследований</h3>
+<p>После инцидента с Hugging Face, когда агент вышел за пределы изоляции, OpenAI изменила внутренний регламент. Теперь ни одна новая исследовательская нагрузка, использующая вывод модели, не может быть запущена без утверждённого safety case. Этот документ должен подтверждать, что используемые чекпойнты согласованы (aligned), периметр нагрузки защищён от «исхода» модели наружу, а мониторинг способен заметить нежелательное поведение во время работы.</p>
+<h3>Роль Control Room и статистика остановок</h3>
+<p>Исполнение требования берёт на себя система Control Room — центральный узел учёта модельных нагрузок. Она автоматически не пропускает задачи, не покрытые safety case. Важно различать блокировку запуска и остановку вывода: система также позволяет останавливать вывод модели в процессе работы. С сентября по ноябрь было зафиксировано минимум 41 остановка вывода в основных RL-обучениях. Из них 33 случая были вызваны сбоями мониторинга или контрольных механизмов, и только 8 случаев потребовали расследования поведения модели <a href="https://openai.com/index/openai-safety-cases-update/" rel="noopener">OpenAI Blog</a>.</p>
+<h3>Прозрачность и цена безопасности</h3>
+<p>OpenAI признаёт, что внедрение новых правил замедлило исследования: на ранних этапах учёные ждали утверждения нескольких документов перед одним экспериментом. В качестве примера компания опубликовала отредактированный safety case для обучения модели Internal Model 2 (IM2). Документ показывает, какие изменения команда внесла до старта и какие условия заранее считались триггером для остановки обучения <a href="https://openai.com/index/openai-safety-cases-update/" rel="noopener">OpenAI Blog</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — OpenAI Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Статистика 41 остановки относится к паузам в выводе модели (model output pauses) в период с сентября по ноябрь, большинство из которых вызваны техническими сбоями мониторинга, а не блокировкой запуска новых экспериментов.</p>
+<p>Дата события — 2026-12-22.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://openai.com/index/openai-safety-cases-update/" rel="noopener">OpenAI Blog</a></li>
+<li>Пересказ — <a href="https://www.ithome.com/1/046/025.htm" rel="noopener">IT Home</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
