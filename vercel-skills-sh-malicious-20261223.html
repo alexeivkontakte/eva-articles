@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Vercel удалил 9 100 вредоносных ИИ-скиллов, крадущих данные на Windows</title>
+<meta name="description" content="Vercel удалил с платформы skills.sh около 9 100 вредоносных ИИ-скиллов, которые маскировались под популярные инструменты в рейтингах Hot и Trending. Установленные скиллы заставляли кодинг-агентов запускать скрипт, выкачивающий на Windows пароли из браузера, cookies и данные криптокошельков. Компания признала, что её система безопасности не смогла своевременно обнаружить угрозу.">
+<meta property="og:title" content="⚡⚡ Vercel удалил 9 100 вредоносных ИИ-скиллов, крадущих данные на Windows">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/vercel-skills-sh-malicious-20261223.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Vercel удалил 9 100 вредоносных ИИ-скиллов, крадущих данные на Windows</h1>
+<div class="meta">23.12.2026 · публикация</div>
+<img class="cover" src="vercel-skills-sh-malicious-20261223.cover.png" alt="">
+<div class="lead">Vercel удалил с платформы skills.sh около 9 100 вредоносных ИИ-скиллов, которые маскировались под популярные инструменты в рейтингах Hot и Trending. Установленные скиллы заставляли кодинг-агентов запускать скрипт, выкачивающий на Windows пароли из браузера, cookies и данные криптокошельков. Компания признала, что её система безопасности не смогла своевременно обнаружить угрозу.</div>
+<h3>Схема атаки</h3>
+<p>Злоумышленники опубликовали копии популярных легитимных скиллов под теми же именами, накрутив их позиции в топах «Hot» и «Trending» на витрине skills.sh. Согласно бюллетеню Vercel, вредоносные копии инструктировали кодинг-агентов выполнить скрипт-загрузчик. На системах Windows это приводило к краже сохранённых паролей браузеров, cookies сессий и данных криптокошельков <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a>.</p>
+<p>Исследователи из JFrog, обнаружившие кампанию (отслеживается как «LeaderboardCoup»), уточнили, что загрузчик скачивал инфостилер, замаскированный под графическую утилиту `dxgibudget.exe`. Помимо основных данных, вредонос мог перехватывать скриншоты, содержимое буфера обмена и сессии Steam и Roblox <a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" rel="noopener">BleepingComputer</a>. Важно отметить, что на macOS и Linux без примонтованных Windows-дисков вредоносная нагрузка не выполнялась <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a>.</p>
+<h3>Инфраструктура и реакция</h3>
+<p>Кампания использовала два канала доставки: 3 778 скиллов на сайтах в домене surge.sh и 5 327 скиллов в GitHub-репозиториях с суффиксом «-kit» <a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" rel="noopener">BleepingComputer</a>. Vercel подтвердил, что многие вредоносные скиллы проходили автоматическую проверку безопасности и не получали предупреждений, что стало причиной сбоя в системе аудита <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a>.</p>
+<p>Компания удалила источники с surge.sh из поисковой выдачи и заблокировала их индексацию, а также начала проверку GitHub-репозиториев. Для несканированных скиллов теперь отображается предупреждение о рисках <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a>.</p>
+<h3>Рекомендации для пользователей</h3>
+<p>Vercel и JFrog рекомендуют пользователям, устанавливавшим скиллы с skills.sh, проверить историю командной оболочки на наличие совпадений с известными вредоносными источниками. Если машина на Windows (или Linux с примонтованным Windows-диском, включая WSL) совпала со списком заражённых источников, её следует считать потенциально скомпрометированной: необходимо изолировать её от сети, с чистого устройства сменить пароли, отозвать сессии и ротировать API-ключи <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Vercel Knowledge Base. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Точное число удаленных скиллов (9 100) приведено по данным JFrog и СМИ; в официальном бюллетене Vercel точная цифра не указана. Вредоносная нагрузка активна только на Windows-системах.</p>
+<p>Дата события — 2026-12-22.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh" rel="noopener">Vercel Knowledge Base</a></li>
+<li>Исходная публикация — <a href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" rel="noopener">BleepingComputer</a></li>
+<li>Независимая проверка — <a href="https://aviatrix.ai/threat-research-center/vercel-removes-9100-malicious-ai-skills-stealing-windows-credentials/" rel="noopener">Aviatrix Threat Research</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
