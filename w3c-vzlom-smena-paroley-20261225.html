@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ W3C сбросил пароли всех аккаунтов после взлома через HTML-валидатор</title>
+<meta name="description" content="Консорциум W3C подтвердил взлом внутренней инфраструктуры 19–20 декабря 2026 года. Злоумышленник проник через уязвимость в публичном сервисе Nu HTML Checker, получил доступ к SSH-ключам и паролям, а затем в течение 32 часов читал данные на серверах, в системе управления конфигурациями и репозиториях кода. В качестве меры предосторожности W3C сбросил пароли всех аккаунтов, так как были скопированы хешированные пароли пользователей.">
+<meta property="og:title" content="⚡ W3C сбросил пароли всех аккаунтов после взлома через HTML-валидатор">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/w3c-vzlom-smena-paroley-20261225.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ W3C сбросил пароли всех аккаунтов после взлома через HTML-валидатор</h1>
+<div class="meta">25.12.2026 · публикация</div>
+<img class="cover" src="w3c-vzlom-smena-paroley-20261225.cover.png" alt="">
+<div class="lead">Консорциум W3C подтвердил взлом внутренней инфраструктуры 19–20 декабря 2026 года. Злоумышленник проник через уязвимость в публичном сервисе Nu HTML Checker, получил доступ к SSH-ключам и паролям, а затем в течение 32 часов читал данные на серверах, в системе управления конфигурациями и репозиториях кода. В качестве меры предосторожности W3C сбросил пароли всех аккаунтов, так как были скопированы хешированные пароли пользователей.</div>
+<h3>Хронология и вектор атаки</h3>
+<p>Инцидент произошел 19 и 20 декабря 2026 года. Точкой входа стала уязвимость в публичном веб-сервисе Nu HTML Checker, который лежит в основе валидатора HTML W3C <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. Атакующий использовал её для выполнения команд на серверах сервиса, а затем, используя найденные SSH-ключи и системные пароли (включая доступы к системам резервного копирования), перемещался по внутренней сети в течение 32 часов <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>.</p>
+<h3>Что было скомпрометировано</h3>
+<p>Злоумышленник получил права на чтение данных на многих серверах, в системе управления конфигурациями и в репозиториях исходного кода <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. Среди скомпрометированных данных — хешированные пароли аккаунтов W3C, внутренние базы данных участников, почтовые ящики сотрудников и членов совета директоров, а также внутренние документы и исходный код <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. W3C уточняет, что пароли хранились в хешированном виде, но хеши могут быть атакованы офлайн, поэтому сброс паролей является необходимой мерой <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>.</p>
+<h3>Реакция и последствия</h3>
+<p>Взлом был обнаружен 20 декабря после срабатывания оповещения о несанкционированном токене доступа <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. W3C отозвал украденные ключи и токены, заблокировал адреса атакующего и остановил пострадавшие сервисы, включая HTML-валидатор <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. Активность злоумышленника прекратилась в 16:40 UTC 20 декабря <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. Консорциум подтвердил, что опубликованные спецификации и документы не были изменены, а злоумышленник не отправлял письма от имени W3C <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>.</p>
+<h3>Рекомендации</h3>
+<p>W3C сбросил пароли всех аккаунтов и рекомендует пользователям сменить пароли, особенно если они использовались повторно на других сервисах <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>. Также консорциум предупреждает о возможных фишинговых атаках и мошеннических запросах на оплату, так как атакующий искал в украденной почте финансовые данные <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — W3C Blog. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Пароли аккаунтов W3C были скомпрометированы в хешированном виде, что требует сброса паролей для защиты от офлайн-атак на хеши. Опубликованные спецификации W3C не были изменены.</p>
+<p>Дата события — 2026-12-19.</p>
+<h3>Источники</h3><ul>
+<li>Официальный анонс — <a href="https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/" rel="noopener">W3C Blog</a></li>
+<li>Пересказ — <a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" rel="noopener">BleepingComputer</a></li>
+<li>Пересказ — <a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" rel="noopener">The Hacker News</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
