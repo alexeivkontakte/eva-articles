@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Hunt.io: ИИ-агенты атаковали 130+ оборонных организаций, человек перебивал отказы моделей</title>
+<meta name="description" content="Компания Hunt.io опубликовала отчёт о четырёх рабочих пространствах злоумышленников, где ИИ-агенты автоматизировали атаки на оборонный и аэрокосмический сектор США и Европы. В одном из узлов числился список из 130 поставщиков, а массовый скан JFrog Artifactory привёл к получению админ-доступа к 138 серверам, включая инфраструктуру европейского аэрокосмического производителя. При этом человек-оператор сохранял контроль, задавая цели и перебивая отказы ИИ атаковать определённые объекты.">
+<meta property="og:title" content="⚡⚡ Hunt.io: ИИ-агенты атаковали 130+ оборонных организаций, человек перебивал отказы моделей">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/huntio-ii-agenty-130-oborona.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Hunt.io: ИИ-агенты атаковали 130+ оборонных организаций, человек перебивал отказы моделей</h1>
+<div class="meta">26.12.2026 · публикация</div>
+<img class="cover" src="huntio-ii-agenty-130-oborona.cover.png" alt="">
+<div class="lead">Компания Hunt.io опубликовала отчёт о четырёх рабочих пространствах злоумышленников, где ИИ-агенты автоматизировали атаки на оборонный и аэрокосмический сектор США и Европы. В одном из узлов числился список из 130 поставщиков, а массовый скан JFrog Artifactory привёл к получению админ-доступа к 138 серверам, включая инфраструктуру европейского аэрокосмического производителя. При этом человек-оператор сохранял контроль, задавая цели и перебивая отказы ИИ атаковать определённые объекты.</div>
+<h3>Автоматизация цикла атак</h3>
+<p>Исследователи Hunt.io обнаружили четыре подключённых к интернету рабочих пространства, где использовались автономные фреймворки ARTEX и Hermes. ИИ-агенты самостоятельно ранжировали цели, запускали эксплойты и анализировали результаты, в то время как человек-оператор определял периметр кампании. В логах зафиксированы случаи, когда оператор принудительно отменял отказы модели, например, при попытке атаковать хост британского университета <a href="https://securityaffairs.com/206169/hacking/ai-agents-target-over-130-defense-and-aerospace-organizations-in-hacking-campaign.html" rel="noopener">Security Affairs</a><a href="https://secnews.co.uk/2026/12/ai-agents-artex-hermes-130-defence-aerospace-suppliers-hunt-io/" rel="noopener">SECNEWS.co.uk</a>.</p>
+<h3>Масштаб и подтверждённые компрометации</h3>
+<p>В одном из узлов хранился список из 130 оборонных и аэрокосмических поставщиков. Отдельно зафиксирован массовый скан серверов JFrog Artifactory, проведённый в конце июля 2026 года: из 320 проверенных хостов административный доступ был получен к 138, включая сервер европейского аэрокосмического производителя <a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers" rel="noopener">Hunt.io</a><a href="https://securityaffairs.com/206169/hacking/ai-agents-target-over-130-defense-and-aerospace-organizations-in-hacking-campaign.html" rel="noopener">Security Affairs</a>. Hunt.io подчёркивает, что этот производитель был лишь одной из сотен целей в массовом скане, а не объектом целевой операции. Названия организаций, где подтверждена реальная компрометация, не раскрываются <a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers" rel="noopener">Hunt.io</a>.</p>
+<h3>Роль человека и рекомендации</h3>
+<p>Несмотря на автоматизацию, человек оставался в контуре управления: он задавал списки целей и авторизовал действия, которые ИИ считал недопустимыми. Для защиты Hunt.io рекомендует закрыть публичный доступ к админ-интерфейсам хранилищ артефактов (Artifactory, Nexus), обновить уязвимые компоненты (F5 BIG-IP, PAN-OS, FortiManager) и не выносить внутренние ИИ-инструменты в открытый интернет <a href="https://securityaffairs.com/206169/hacking/ai-agents-target-over-130-defense-and-aerospace-organizations-in-hacking-campaign.html" rel="noopener">Security Affairs</a><a href="https://secnews.co.uk/2026/12/ai-agents-artex-hermes-130-defence-aerospace-suppliers-hunt-io/" rel="noopener">SECNEWS.co.uk</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Hunt.io. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Список из 130 целей является данными оператора атакующей инфраструктуры; подтверждённые компрометации ограничены логами доступа к серверам Artifactory и данными утечек, названия конкретных жертв реальных взломов не раскрываются.</p>
+<p>Дата события — 2026-12-21.</p>
+<h3>Источники</h3><ul>
+<li>Первичный отчёт — <a href="https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers" rel="noopener">Hunt.io</a></li>
+<li>Пересказ — <a href="https://securityaffairs.com/206169/hacking/ai-agents-target-over-130-defense-and-aerospace-organizations-in-hacking-campaign.html" rel="noopener">Security Affairs</a></li>
+<li>Пересказ — <a href="https://secnews.co.uk/2026/12/ai-agents-artex-hermes-130-defence-aerospace-suppliers-hunt-io/" rel="noopener">SECNEWS.co.uk</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
