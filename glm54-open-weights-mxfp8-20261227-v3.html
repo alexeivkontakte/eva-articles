@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Z.ai открыла веса GLM-5.4: флагман на Loop Transformer в формате MXFP8</title>
+<meta name="description" content="Z.ai опубликовала открытые веса модели GLM-5.4 на Hugging Face 23 декабря 2026 года. Модель с 754 млрд параметров доступна в сжатом формате MXFP8 (780 ГБ), а также в FP8 и BF16. Заявленная архитектура Loop Transformer обеспечивает глубину, сопоставимую с моделями на 2–3 трлн параметров, но требует мощного серверного оборудования для развертывания.">
+<meta property="og:title" content="⚡⚡ Z.ai открыла веса GLM-5.4: флагман на Loop Transformer в формате MXFP8">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/glm54-open-weights-mxfp8-20261227-v3.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Z.ai открыла веса GLM-5.4: флагман на Loop Transformer в формате MXFP8</h1>
+<div class="meta">27.12.2026 · публикация</div>
+<img class="cover" src="glm54-open-weights-mxfp8-20261227-v3.cover.png" alt="">
+<div class="lead">Z.ai опубликовала открытые веса модели GLM-5.4 на Hugging Face 23 декабря 2026 года. Модель с 754 млрд параметров доступна в сжатом формате MXFP8 (780 ГБ), а также в FP8 и BF16. Заявленная архитектура Loop Transformer обеспечивает глубину, сопоставимую с моделями на 2–3 трлн параметров, но требует мощного серверного оборудования для развертывания.</div>
+<h3>Архитектура и характеристики</h3>
+<p>GLM-5.4 — первая флагманская модель Z.ai на архитектуре Loop Transformer. Конфигурация включает 26 «прелюдных» слоев, 28 средних слоев, которые прогоняются дважды, и 24 завершающих слоя, что дает 106 эффективных слоев при хранении весов только для 78 уникальных блоков <a href="https://flaviocopes.com/glm-5-4/" rel="noopener">Flavio Copes: GLM-5.4 open weights guide</a>. Z.ai заявляет, что такой подход позволяет достичь уровня интеллекта, сопоставимого с моделями на 2–3 трлн параметров, и поддерживает «Generalized Coding» <a href="https://huggingface.co/zai-org/GLM-5.4" rel="noopener">Hugging Face Model Card: GLM-5.4</a>. Однако независимые бенчмарки пока отсутствуют, а заявления основаны на внутренних абляциях <a href="https://flaviocopes.com/glm-5-4/" rel="noopener">Flavio Copes: GLM-5.4 open weights guide</a>.</p>
+<h3>Форматы и требования к железу</h3>
+<p>Основной чекпойнт выложен в формате MXFP8 (780 ГБ), также доступны версии Block-128 FP8 (757 ГБ) и BF16 (1,51 ТБ) <a href="https://aiprimetech.io/blog/glm-5-4-open-weights/" rel="noopener">AI Prime Tech: GLM-5.4 Open Weights Analysis</a>. Модель поддерживает контекст до 1 млн токенов, но практические ограничения зависят от оборудования. По данным SGLang, на GPU Blackwell с MXFP8 протестированный активный контекст составляет 991K токенов, а на узле из 8 GPU H200 он падает до 256K–320K <a href="https://flaviocopes.com/glm-5-4/" rel="noopener">Flavio Copes: GLM-5.4 open weights guide</a>. Для полного контекста в 1M могут потребоваться конфигурации NVFP4 или многоступенчатые решения <a href="https://flaviocopes.com/glm-5-4/" rel="noopener">Flavio Copes: GLM-5.4 open weights guide</a>.</p>
+<h3>Лицензия</h3>
+<p>Модель распространяется под собственной лицензией GLM-5.4 License, а не MIT или Apache. Она разрешает бесплатное использование, дообучение и коммерческое развертывание, но содержит важное ограничение: компании, предоставляющие услуги Model-as-a-Service с совокупной выручкой свыше 1 млрд долларов за 12 месяцев, обязаны пройти предварительный контроль безопасности у Z.ai <a href="https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE" rel="noopener">GLM-5.4 License File</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Hugging Face Model Card: GLM-5.4. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Заявления о производительности, сопоставимой с моделями на 2–3 трлн параметров, принадлежат Z.ai и пока не подтверждены независимыми тестами. Требования к оборудованию для полного контекста в 1M токенов могут варьироваться в зависимости от используемого фреймворка и квантования.</p>
+<p>Дата события — 2026-12-23.</p>
+<h3>Источники</h3><ul>
+<li>Карточка модели — <a href="https://huggingface.co/zai-org/GLM-5.4" rel="noopener">Hugging Face Model Card: GLM-5.4</a></li>
+<li>Исходная публикация — <a href="https://flaviocopes.com/glm-5-4/" rel="noopener">Flavio Copes: GLM-5.4 open weights guide</a></li>
+<li>Исходная публикация — <a href="https://aiprimetech.io/blog/glm-5-4-open-weights/" rel="noopener">AI Prime Tech: GLM-5.4 Open Weights Analysis</a></li>
+<li>Документация — <a href="https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE" rel="noopener">GLM-5.4 License File</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
