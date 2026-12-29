@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Anthropic отключила скрытый модуль проверки компьютеров в Claude Desktop после скандала</title>
+<meta name="description" content="В приложении Claude Desktop нашли зашифрованный модуль Umber Finch, который тайно собирал данные о железе, сети и активности пользователя. Anthropic подтвердила, что это был тест против перепродавцов доступа, и отключила его. Переписку модуль не читал, но объём собранных системных данных вызвал вопросы к политике конфиденциальности.">
+<meta property="og:title" content="⚡ Anthropic отключила скрытый модуль проверки компьютеров в Claude Desktop после скандала">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/claude-umber-finch-modul-20261229.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Anthropic отключила скрытый модуль проверки компьютеров в Claude Desktop после скандала</h1>
+<div class="meta">29.12.2026 · публикация</div>
+<img class="cover" src="claude-umber-finch-modul-20261229.cover.png" alt="">
+<div class="lead">В приложении Claude Desktop нашли зашифрованный модуль Umber Finch, который тайно собирал данные о железе, сети и активности пользователя. Anthropic подтвердила, что это был тест против перепродавцов доступа, и отключила его. Переписку модуль не читал, но объём собранных системных данных вызвал вопросы к политике конфиденциальности.</div>
+<h3>Что нашли исследователи</h3>
+<p>Проект LiteLoaderCC опубликовал разбор, в котором описал модуль Umber Finch, встроенный в десктопное приложение Claude. Модуль хранился в зашифрованном виде, а ключ для его расшифровки приходил с серверов Anthropic. Отдельного переключателя для отключения проверки в настройках приложения не было <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" rel="noopener">LiteLoaderCC</a>.</p>
+<p>В ходе офлайн-теста на Windows модуль выполнил 153 системных запроса и сформировал отчёт из 136 полей. Среди собираемых данных: уникальные идентификаторы устройства, характеристики процессора и видеокарты, настройки сети и прокси, наличие антивируса, признаки виртуальных машин, а также счётчик нажатий клавиш и движений мыши за пять секунд. При этом содержимое ввода (какие именно клавиши нажимались) не записывалось <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" rel="noopener">LiteLoaderCC</a><a href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/" rel="noopener">Digital Trends</a>.</p>
+<h3>Позиция Anthropic</h3>
+<p>Сотрудник команды Claude Code Эдди Османи подтвердил, что модуль тестировался на части аккаунтов для выявления «ферм аккаунтов» и перепродавцов доступа, что запрещено правилами сервиса. Он заявил, что модуль не читал переписку пользователей, и что тест уже отключён <a href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/" rel="noopener">Digital Trends</a><a href="https://kod.ru/anthropic-claude-proverka-slezhka" rel="noopener">Код.ру</a>.</p>
+<p>Компания не раскрыла, сколько пользователей было затронуто и как долго хранились собранные данные. В политике конфиденциальности Anthropic упоминается сбор идентификаторов устройств для борьбы с мошенничеством, но конкретные методы, такие как подсчёт нажатий клавиш или проверка антивирусов, там не описаны <a href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/" rel="noopener">Digital Trends</a><a href="https://hi-tech.mail.ru/news/164838-anthropic-otklyuchila-skrytuyu-proverku-kompyuterov-v-claude/" rel="noopener">Hi-Tech Mail</a>.</p>
+<h3>Значение инцидента</h3>
+<p>Ситуация выявила конфликт между антифрод-инструментами и приватностью: пользователи не могли узнать о скрытой проверке или отказаться от неё. Хотя утечки переписки не зафиксировано, сам факт сбора широкого спектра системных данных без явного информирования ставит под сомнение прозрачность практик компании. Anthropic пообещала дать более подробные разъяснения, если решит сделать подобные проверки постоянными <a href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/" rel="noopener">Digital Trends</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — LiteLoaderCC. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Данные о 153 запросах и 136 полях получены в ходе независимого офлайн-теста LiteLoaderCC и отражают возможности модуля, а не гарантированный объём данных, отправленных на серверы Anthropic в реальных условиях.</p>
+<p>Дата события — 2026-12-27.</p>
+<h3>Источники</h3><ul>
+<li>Исходная публикация — <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md" rel="noopener">LiteLoaderCC</a></li>
+<li>Пересказ — <a href="https://kod.ru/anthropic-claude-proverka-slezhka" rel="noopener">Код.ру</a></li>
+<li>Пересказ — <a href="https://rb.ru/news/anthropic-priznala-chto-claude-tajno-proveryal-kompyutery-polzovatelej-slezhku-uzhe-otklyuchili/" rel="noopener">rb.ru</a></li>
+<li>Пересказ — <a href="https://vc.ru/ai/3359137-anthropic-otklyuchila-sistemu-proverki-kompyuterov-cherez-claude-desktop" rel="noopener">vc.ru</a></li>
+<li>Пересказ — <a href="https://hi-tech.mail.ru/news/164838-anthropic-otklyuchila-skrytuyu-proverku-kompyuterov-v-claude/" rel="noopener">Hi-Tech Mail</a></li>
+<li>Пересказ — <a href="https://www.digitaltrends.com/computing/anthropic-quietly-spied-on-claude-desktop-accounts-to-hunt-resellers-and-now-its-in-damage-control-mode/" rel="noopener">Digital Trends</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
