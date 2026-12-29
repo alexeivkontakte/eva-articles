@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Halo перевела облачную платформу в офлайн из-за нулевого дня Halo2Shell</title>
+<meta name="description" content="Вендор Halo перевёл все облачные инстансы HaloPSA в офлайн 27 декабря в 22:37 UTC после публикации эксплойта Halo2Shell. 28 декабря компания подтвердила активную атаку на не обновлённые self-hosted серверы и рекомендовала клиентам отключить их до установки патча. Уязвимость позволяет без аутентификации получить права администратора и выполнить код на сервере.">
+<meta property="og:title" content="⚡⚡ Halo перевела облачную платформу в офлайн из-за нулевого дня Halo2Shell">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/halo2shell-halopsa-zero-day-20261229.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Halo перевела облачную платформу в офлайн из-за нулевого дня Halo2Shell</h1>
+<div class="meta">29.12.2026 · публикация</div>
+<img class="cover" src="halo2shell-halopsa-zero-day-20261229.cover.png" alt="">
+<div class="lead">Вендор Halo перевёл все облачные инстансы HaloPSA в офлайн 27 декабря в 22:37 UTC после публикации эксплойта Halo2Shell. 28 декабря компания подтвердила активную атаку на не обновлённые self-hosted серверы и рекомендовала клиентам отключить их до установки патча. Уязвимость позволяет без аутентификации получить права администратора и выполнить код на сервере.</div>
+<h3>Суть инцидента</h3>
+<p>27 декабря исследователь Шен Бейлс опубликовал цепочку эксплойтов Halo2Shell, позволяющую обойти аутентификацию в системе HaloPSA. Уязвимость даёт возможность создать административные API-ключи, сбросить пароль администратора и повысить привилегии до уровня SYSTEM <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>. Хотя вендор не присвоил уязвимости официальный CVE-идентификатор, он подтвердил её критический характер и активную эксплуатацию <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>.</p>
+<p>В качестве меры предосторожности Halo перевела все свои облачные инстансы в офлайн 27 декабря в 22:37 UTC <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>. К утру 28 декабря сервис был восстановлен, однако компания заявила, что атаки на не пропатченные self-hosted серверы уже идут, и настоятельно рекомендовала таким клиентам вывести инстансы из сети <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>.</p>
+<h3>Риски для MSP-провайдеров</h3>
+<p>HaloPSA используется управляемыми сервис-провайдерами (MSP) для управления тикетами, биллингом и коммуникациями с клиентами. Серверы этой системы часто хранят интеграции с инструментами удалённого мониторинга (RMM) и сохранённые учётные данные для доступа к инфраструктуре заказчиков <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>.</p>
+<p>Компрометация одного такого сервера может открыть атакующим путь к сетям клиентов провайдера <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a>. Именно поэтому требование «уйти в офлайн» является стандартной мерой для предотвращения масштабных вторжений в цепочку поставок услуг, пока не будет выпущен стабильный патч.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — BleepingComputer. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>На момент публикации CVE-идентификаторы для исправленных уязвимостей не были присвоены. Получение привилегий SYSTEM зависит от конфигурации прав доступа к базе данных и специфических привилегий Windows.</p>
+<p>Дата события — 2026-12-27.</p>
+<h3>Источники</h3><ul>
+<li>Документация — <a href="https://www.usehalo.com/security" rel="noopener">Halo Security Page</a></li>
+<li>Исходная публикация — <a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" rel="noopener">BleepingComputer</a></li>
+<li>Исходная публикация — <a href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" rel="noopener">The Hacker News</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
