@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Ansible Galaxy отключен из-за взлома через zero-day: утечки коснулись токенов и данных администраторов</title>
+<meta name="description" content="Red Hat держит публичный реестр Ansible Galaxy отключенным с 26 декабря после того, как компания Lava сообщила об эксплуатации zero-day уязвимости. По данным исследователей, атака произошла 7 декабря: злоумышленник загрузил вредоносные коллекции, код которых собирал секреты, включая токены GitHub и данные администраторов. Команда Ansible подтвердила инцидент, отключила сайт, сменила секреты и аннулировала все сессии.">
+<meta property="og:title" content="⚡ Ansible Galaxy отключен из-за взлома через zero-day: утечки коснулись токенов и данных администраторов">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/ansible-galaxy-zeroday-vzlom-20261230.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Ansible Galaxy отключен из-за взлома через zero-day: утечки коснулись токенов и данных администраторов</h1>
+<div class="meta">30.12.2026 · публикация</div>
+<img class="cover" src="ansible-galaxy-zeroday-vzlom-20261230.cover.png" alt="">
+<div class="lead">Red Hat держит публичный реестр Ansible Galaxy отключенным с 26 декабря после того, как компания Lava сообщила об эксплуатации zero-day уязвимости. По данным исследователей, атака произошла 7 декабря: злоумышленник загрузил вредоносные коллекции, код которых собирал секреты, включая токены GitHub и данные администраторов. Команда Ansible подтвердила инцидент, отключила сайт, сменила секреты и аннулировала все сессии.</div>
+<h3>Хронология и детали атаки</h3>
+<p>По данным Lava, атака произошла 7 декабря. Злоумышленник загрузил коллекции с именами вроде `exfilpoc` и `exfilprobe`, код которых выполнялся на серверах Galaxy в момент импорта и собирал секреты. Lava сообщила о компрометации Red Hat 26 декабря, в тот же день Galaxy ушла в офлайн. 28 декабря команда Ansible публично подтвердила инцидент, сообщив о принятых мерах сдерживания, включая отключение сайта, ротацию учетных данных и аннулирование всех сессий <a href="https://lava.security/blog/ansible-galaxy-compromise" rel="noopener">Lava Security</a><a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" rel="noopener">BleepingComputer</a>.</p>
+<h3>Что видели исследователи</h3>
+<p>В открытых логах Lava нашла 31 API-токен Galaxy, 62 GitHub-токена пользователей, пароль продакшн-базы, пару ключей доступа AWS, client secret GitHub-приложения OAuth, секретный ключ Django и пароль Redis, а также хэши паролей четырех администраторов. Код атакующего также «посчитал» содержимое базы: 38 215 учетных записей, 6 686 API-токенов и 20 432 привязанных GitHub-аккаунта. Конфигурация Galaxy запрашивала у GitHub право читать адреса почты и членство в организациях, поэтому токены пользователей потенциально давали доступ и к этому. Оценки Lava — это выводы внешней компании, Red Hat их пока не подтверждала <a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" rel="noopener">BleepingComputer</a>.</p>
+<h3>Рекомендации пользователям</h3>
+<p>Организациям, скачивавшим коллекции с Ansible Galaxy с 7 декабря, рекомендуется проверить их целостность, сверив исходники с доверенной копией из прошлых сборок или проверив подпись манифеста. Также следует аудировать CI/CD-конвейеры и внутренние реестры пакетов. Если вы когда-либо логинились в Galaxy через GitHub, необходимо заменить токены Galaxy и пересмотреть выданные GitHub-разрешения <a href="https://lava.security/blog/ansible-galaxy-compromise" rel="noopener">Lava Security</a><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" rel="noopener">The Hacker News</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Lava Security. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Детали украденных данных и хронология атаки основаны на отчете Lava; Red Hat официально подтвердила факт взлома и меры реагирования, но не публиковала полный список скомпрометированных данных.</p>
+<p>Дата события — 2026-12-26.</p>
+<h3>Источники</h3><ul>
+<li>Исходная публикация — <a href="https://lava.security/blog/ansible-galaxy-compromise" rel="noopener">Lava Security</a></li>
+<li>Пересказ — <a href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" rel="noopener">BleepingComputer</a></li>
+<li>Пересказ — <a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" rel="noopener">The Hacker News</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
