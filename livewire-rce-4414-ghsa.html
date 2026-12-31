@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Livewire закрыла критическую RCE: обновление до 4.4.14 обязательно</title>
+<meta name="description" content="Команда Livewire выпустила версию 4.4.14 с исправлением критической уязвимости, позволяющей неаутентифицированному атакующему выполнить произвольный PHP-код на сервере. Опасны версии с 4.3.2 по 4.4.13, и обходного пути, кроме обновления, не существует. Если приложение могло быть атаковано, разработчики рекомендуют заменить APP_KEY и все учетные данные в конфигурации.">
+<meta property="og:title" content="⚡⚡ Livewire закрыла критическую RCE: обновление до 4.4.14 обязательно">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/livewire-rce-4414-ghsa.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Livewire закрыла критическую RCE: обновление до 4.4.14 обязательно</h1>
+<div class="meta">31.12.2026 · публикация</div>
+<img class="cover" src="livewire-rce-4414-ghsa.cover.png" alt="">
+<div class="lead">Команда Livewire выпустила версию 4.4.14 с исправлением критической уязвимости, позволяющей неаутентифицированному атакующему выполнить произвольный PHP-код на сервере. Опасны версии с 4.3.2 по 4.4.13, и обходного пути, кроме обновления, не существует. Если приложение могло быть атаковано, разработчики рекомендуют заменить APP_KEY и все учетные данные в конфигурации.</div>
+<h3>Суть уязвимости</h3>
+<p>В Livewire версий 4.3.2–4.4.13 обнаружена критическая уязвимость, позволяющая неаутентифицированному атакующему получить от сервера подпись специально подготовленных данных. Livewire доверяла этим данным как «информации о типе» при обновлении компонента, что позволяло создавать объекты произвольных классов. Используя классы, входящие в состав Laravel, атакующий мог получить доступ к APP_KEY, конфигурации приложения, читать записи базы данных и выполнять произвольный PHP-код на сервере <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a>.</p>
+<h3>Кого касается</h3>
+<p>Приложение уязвимо, если атакующий может достучаться хотя бы до одного Livewire-компонента с трейтом `WithPagination`, в том числе размещенного за открытой регистрацией. Никаких особых настроек для срабатывания не требуется, боевой режим продакшена тоже под ударом <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a>. Версии Livewire 3.x и 4.0.0–4.3.1 не затронуты <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a>.</p>
+<h3>Что делать владельцам сайтов</h3>
+<p>Единственный способ защиты — обновление до Livewire 4.4.14 или новее <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a>. Если есть подозрение, что приложение атаковали до обновления, вендор рекомендует заменить `APP_KEY` и все учетные данные, хранящиеся в конфигурации: доступы к базе данных, почте и сторонним сервисам <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a>. CVE номер уязвимости пока не назначен, об эксплуатациях в дикой природе официально не сообщалось <a href="https://laravel-news.com/livewire-rce-vulnerability" rel="noopener">Laravel News</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — GitHub Security Advisory GHSA-cj62-77f8-5j8p. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Уязвимость устранена в версии 4.4.14. CVE не назначен. Обходного пути, кроме обновления, не существует.</p>
+<p>Дата события — 2026-12-29.</p>
+<h3>Источники</h3><ul>
+<li>Бюллетень безопасности — <a href="https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p" rel="noopener">GitHub Security Advisory GHSA-cj62-77f8-5j8p</a></li>
+<li>Пересказ — <a href="https://laravel-news.com/livewire-rce-vulnerability" rel="noopener">Laravel News</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
