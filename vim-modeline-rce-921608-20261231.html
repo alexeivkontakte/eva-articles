@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡ Vim закрыл критическую уязвимость CVE-2026-160591: выполнение команд через modeline</title>
+<meta name="description" content="Разработчики Vim выпустили патч 9.2.1608, устраняющий уязвимость CVE-2026-160591 с оценкой 8,5 (High). Специально подготовленный текстовый файл мог выполнить системные команды с правами пользователя при открытии в терминальном Vim, даже если включен строгий режим modelinestrict. GUI-версия редактора не затронута.">
+<meta property="og:title" content="⚡ Vim закрыл критическую уязвимость CVE-2026-160591: выполнение команд через modeline">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/vim-modeline-rce-921608-20261231.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡ Vim закрыл критическую уязвимость CVE-2026-160591: выполнение команд через modeline</h1>
+<div class="meta">31.12.2026 · публикация</div>
+<img class="cover" src="vim-modeline-rce-921608-20261231.cover.png" alt="">
+<div class="lead">Разработчики Vim выпустили патч 9.2.1608, устраняющий уязвимость CVE-2026-160591 с оценкой 8,5 (High). Специально подготовленный текстовый файл мог выполнить системные команды с правами пользователя при открытии в терминальном Vim, даже если включен строгий режим modelinestrict. GUI-версия редактора не затронута.</div>
+<h3>Суть проблемы</h3>
+<p>Уязвимость CVE-2026-160591 затрагивает терминальные версии Vim до патча 9.2.1608. Механизм modeline позволяет файлам задавать настройки редактора, и обычно их ограничивает параметр `modelinestrict`. Однако в уязвимых версиях через modeline можно было передать коды клавиш терминала (например, `t_xx`). Ответы терминала на эти запросы интерпретировались Vim как нажатия клавиш, что приводило к выполнению произвольных команд без участия пользователя <a href="https://www.vim.org/security-advisories.php" rel="noopener">Vim Security Advisories</a><a href="https://access.redhat.com/security/cve/cve-2026-160591" rel="noopener">Red Hat Security CVE-2026-160591</a>.</p>
+<h3>Условия эксплуатации и ограничения</h3>
+<p>Для атаки необходимо открыть специально созданный текстовый файл в терминальном Vim с включенной обработкой modelines. Это локальный вектор атаки, требующий взаимодействия с файлом, а не сетевое вторжение. Важно отметить, что графическая версия Vim (GUI) не подвержена этой уязвимости <a href="https://access.redhat.com/security/cve/cve-2026-160591" rel="noopener">Red Hat Security CVE-2026-160591</a>.</p>
+<h3>Статус и рекомендации</h3>
+<p>Патч 9.2.1608 вышел 27 декабря 2026 года. На момент публикации информации о подтвержденных случаях эксплуатации в дикой природе или наличии публичных эксплойтов нет <a href="https://securityarsenal.com/blog/cve-2026-160591-patch-vim-to-921608-and-detect-command-execution-from-crafted-text-files" rel="noopener">Security Arsenal Blog</a>.</p>
+<p>Рекомендуется обновить Vim до версии 9.2.1608 или новее. Если обновление невозможно, следует отключить обработку modelines (`:set nomodeline`) и избегать открытия недоверенных файлов в терминальном редакторе. Корпоративным администраторам стоит проверить версии Vim в инвентаризации, так как дистрибутивы могут поставлять исправления в виде бэкпортов без изменения основной версии пакета <a href="https://securityarsenal.com/blog/cve-2026-160591-patch-vim-to-921608-and-detect-command-execution-from-crafted-text-files" rel="noopener">Security Arsenal Blog</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Vim Security Advisories. Сверены фрагменты, относящиеся к публикации.</p>
+<p>В проверенных материалах независимое подтверждение не установлено.</p>
+<p>Оценки участников события приведены с атрибуцией.</p>
+<p>Уязвимость затрагивает только терминальный Vim; GUI-версия не подвержена риску. Требуется открытие специально созданного файла.</p>
+<p>Дата события — 2026-12-27.</p>
+<h3>Источники</h3><ul>
+<li>Бюллетень безопасности — <a href="https://www.vim.org/security-advisories.php" rel="noopener">Vim Security Advisories</a></li>
+<li>Бюллетень безопасности — <a href="https://access.redhat.com/security/cve/cve-2026-160591" rel="noopener">Red Hat Security CVE-2026-160591</a></li>
+<li>Пересказ — <a href="https://securityarsenal.com/blog/cve-2026-160591-patch-vim-to-921608-and-detect-command-execution-from-crafted-text-files" rel="noopener">Security Arsenal Blog</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
