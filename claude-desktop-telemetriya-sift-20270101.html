@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⚡⚡ Anthropic признала передачу названий чатов Sift через замаскированный поддомен</title>
+<meta name="description" content="Anthropic подтвердила, что названия чатов и проектов ошибочно передавались сервису антифрода Sift. Данные шли через поддомен s-cdn.anthropic.com, замаскированный под инфраструктуру компании с помощью CNAME-записи. Утечка затронула веб-версию и десктоп-приложение Claude с июня 2024 по декабрь 2026 года, но не коснулась API и CLI.">
+<meta property="og:title" content="⚡⚡ Anthropic признала передачу названий чатов Sift через замаскированный поддомен">
+<meta property="og:image" content="https://alexeivkontakte.github.io/eva-articles/claude-desktop-telemetriya-sift-20270101.cover.png">
+<style>
+body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;max-width:740px;margin:0 auto;padding:26px 18px;color:#d9dde6;line-height:1.7;background:#0d1117}
+h1{font-size:27px;line-height:1.3;margin:10px 0 14px;color:#f2f5fa} h2{font-size:20px;color:#e8ecf4} h3{font-size:17px;color:#e8ecf4}
+.meta{color:#7d8590;font-size:13px;margin-bottom:20px}
+.lead{font-size:18px;color:#c9d1d9;border-left:4px solid #58a6ff;padding-left:14px;margin:18px 0}
+img.cover{width:100%;border-radius:12px;margin:14px 0 6px;border:1px solid #21262d}
+.src{background:#161b22;border:1px solid #21262d;border-radius:10px;padding:12px 16px;margin-top:30px;font-size:14px;color:#9aa4b2}
+a{color:#58a6ff} .brand{font-weight:800;letter-spacing:.5px;color:#58a6ff;font-size:14px}
+p{margin:13px 0} li{margin:6px 0} strong{color:#f2f5fa}
+</style></head><body>
+<div class="brand">DAY ZERO NEWS</div>
+<h1>⚡⚡ Anthropic признала передачу названий чатов Sift через замаскированный поддомен</h1>
+<div class="meta">01.01.2027 · публикация</div>
+<img class="cover" src="claude-desktop-telemetriya-sift-20270101.cover.png" alt="">
+<div class="lead">Anthropic подтвердила, что названия чатов и проектов ошибочно передавались сервису антифрода Sift. Данные шли через поддомен s-cdn.anthropic.com, замаскированный под инфраструктуру компании с помощью CNAME-записи. Утечка затронула веб-версию и десктоп-приложение Claude с июня 2024 по декабрь 2026 года, но не коснулась API и CLI.</div>
+<h3>Суть инцидента</h3>
+<p>Anthropic опубликовала официальное заявление, в котором признала, что названия чатов, проектов и артефактов, а в отдельных случаях и геоданные мобильных устройств, ошибочно передавались провайдеру антифрода Sift <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>. Компания уточнила, что полные тексты бесед не передавались, а Sift обязалась удалить полученные данные и не использовать их для обучения моделей <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>.</p>
+<h3>Техническая маскировка</h3>
+<p>Исследование Дэвида Беллами выявило, что передача данных осуществлялась через поддомен `s-cdn.anthropic.com`. Этот домен использовал CNAME-запись, ведущую на сеть Sift (`b-0.hexagon-cdn.com`), создавая видимость first-party инфраструктуры Anthropic <a href="https://github.com/davidbellamy/Claude-Sift-Beacon-Evidence" rel="noopener">David Bellamy (GitHub)</a>. В кэше приложения были обнаружены открытые текстом заголовки чатов, URL с UUID, ID аккаунта и около 75 параметров отпечатка устройства <a href="https://github.com/davidbellamy/Claude-Sift-Beacon-Evidence" rel="noopener">David Bellamy (GitHub)</a>. Независимый аудит разработчика Приеша подтвердил наличие трекинга на macOS и Windows, а также отсутствие исключений для корпоративных клиентов, за исключением сотрудников с домена `@anthropic.com` <a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers" rel="noopener">Tom&#x27;s Hardware</a>.</p>
+<h3>Затронутые продукты</h3>
+<p>Согласно официальному списку, утечка затронула:</p>
+<p>*   Claude на вебе и Claude Desktop (все тарифы): июнь 2024 — декабрь 2026 <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>.</p>
+<p>*   Claude Code в десктоп-приложении: январь — декабрь 2026 <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>.</p>
+<p>*   Claude Duet: сентябрь — декабрь 2026 <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>.</p>
+<p>API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, терминальный CLI и правительственная версия не затронуты <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>. Anthropic выпустила обновления, отключающие передачу названий чатов, и рекомендовала пользователям обновить приложения <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a>.</p>
+<section class="src"><h2>Проверка редакции</h2>
+<p>Первоисточник — Anthropic Help Center. Сверены фрагменты, относящиеся к публикации.</p>
+<p>Самостоятельные подтверждения отдельных утверждений — David Bellamy (GitHub).</p>
+<p>Полные тексты переписки не передавались; затронуты только названия чатов, проекты, артефакты и метаданные.</p>
+<p>Дата события — 2026-12-31.</p>
+<h3>Источники</h3><ul>
+<li>Бюллетень безопасности — <a href="https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider" rel="noopener">Anthropic Help Center</a></li>
+<li>Исходная публикация — <a href="https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers" rel="noopener">Tom&#x27;s Hardware</a></li>
+<li>Независимая проверка — <a href="https://github.com/davidbellamy/Claude-Sift-Beacon-Evidence" rel="noopener">David Bellamy (GitHub)</a></li>
+<li>Пересказ — <a href="https://chipdispatch.com/articles/anthropic-cut-claude-desktop-chat-titles-after-sift-tracker-audit" rel="noopener">Chip Dispatch</a></li>
+</ul><a href="https://t.me/Zero_day_newss">DAY ZERO NEWS в Telegram</a></section>
+</body></html>
